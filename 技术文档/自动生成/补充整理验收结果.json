@@ -1,0 +1,174 @@
+{
+  "recorded_on": "2026-12-07",
+  "recorded_at": "2026-12-07T18:46:13.288414+08:00",
+  "status": "passed",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "base_commit": "a037e2a452d200832afff37a9a51c62205a3eb1e",
+  "scope": "Technical handoff, minimal HTTP services, records-path fix and existing balanced-model regression",
+  "llm_external_calls": false,
+  "cloud_deployment": false,
+  "training_performed": false,
+  "installed_versions": {
+    "torch": "2.12.0",
+    "torchvision": "0.27.0",
+    "fastapi": "0.139.0",
+    "pydantic": "2.13.5",
+    "pytest": "9.0.3",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0"
+  },
+  "checks": [
+    {
+      "name": "source-index-and-openapi",
+      "command": [
+        "D:\\python\\ancadan\\python.exe",
+        "scripts/technical_audit.py",
+        "--write",
+        "--openapi"
+      ],
+      "exit_code": 0,
+      "seconds": 13.39,
+      "output_tail": [
+        "{",
+        "  \"source_modules\": 181,",
+        "  \"runtime_assets_in_git\": 5,",
+        "  \"json_files\": 164,",
+        "  \"checked_links\": 181,",
+        "  \"mcp_tools\": 8,",
+        "  \"errors\": []",
+        "}"
+      ]
+    },
+    {
+      "name": "pytest-balanced",
+      "command": [
+        "D:\\python\\ancadan\\python.exe",
+        "-m",
+        "pytest",
+        "tests/",
+        "-q",
+        "--tb=short",
+        "--junitxml=D:\\华为ICT\\整理记录\\20261207-GitHub同步\\continued-pytest.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 111.59,
+      "output_tail": [
+        "........................................................................ [ 41%]",
+        "........................................................................ [ 83%]",
+        ".............................                                            [100%]",
+        "============================== warnings summary ===============================",
+        "..\\..\\..\\..\\..\\python\\ancadan\\Lib\\site-packages\\starlette\\testclient.py:53",
+        "  D:\\python\\ancadan\\Lib\\site-packages\\starlette\\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.",
+        "    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "173 passed, 1 warning in 105.67s (0:01:45)"
+      ]
+    },
+    {
+      "name": "api-environment-dependencies",
+      "command": [
+        "D:\\华为ICT\\整理记录\\20261207-GitHub同步\\venv-api\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "seconds": 2.7,
+      "output_tail": [
+        "No broken requirements found."
+      ]
+    },
+    {
+      "name": "numeric-evidence",
+      "command": [
+        "D:\\python\\ancadan\\python.exe",
+        "scripts/audit_numbers.py",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "seconds": 1.07,
+      "output_tail": [
+        "  [OK ]   99.57%  ← MODEL_CARD.md:38",
+        "  [OK ]   99.80%  ← 06-评测报告与评分自查表.md:45",
+        "  [OK ]   99.91%  ← 06-评测报告与评分自查表.md:45, 09-社会效益量化测算.md:36, 11-性能基准.md:50",
+        "  [OK ]   99.99%  ← 06-评测报告与评分自查表.md:46",
+        "  [???]  119.00%  ← 08-答辩问答题库.md:121, 17-方法理论依据与域差实证分析.md:114, 17-方法理论依据与域差实证分析.md:119",
+        "  [???]  149.60%  ← 17-方法理论依据与域差实证分析.md:100, 17-方法理论依据与域差实证分析.md:117",
+        "",
+        "==========================================================================",
+        "未直接命中（需人工判定：派生值/历史消融/跨仓来源）：",
+        "   28.42%  (13 处)",
+        "   54.24%  (9 处)",
+        "   54.42%  (1 处)",
+        "   61.73%  (1 处)",
+        "   119.00%  (3 处)",
+        "   149.60%  (2 处)",
+        "",
+        "✅ 全部未命中项均已在 ALLOWED_UNBACKED 登记（见 results/EVIDENCE.md §6）。",
+        "AUDIT_DONE"
+      ]
+    },
+    {
+      "name": "diff-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.62,
+      "output_tail": [
+        "warning: in the working copy of '技术文档/自动生成/源码清单.json', CRLF will be replaced by LF the next time Git touches it",
+        "warning: in the working copy of '技术文档/自动生成/环境变量清单.json', CRLF will be replaced by LF the next time Git touches it",
+        "warning: in the working copy of '禾医910B/app/main.py', CRLF will be replaced by LF the next time Git touches it",
+        "warning: in the working copy of '禾医910B/tests/test_api_e2e.py', CRLF will be replaced by LF the next time Git touches it"
+      ]
+    },
+    {
+      "name": "technical-audit-final",
+      "command": [
+        "D:\\python\\ancadan\\python.exe",
+        "scripts/technical_audit.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.58,
+      "output_tail": [
+        "{",
+        "  \"source_modules\": 181,",
+        "  \"runtime_assets_in_git\": 5,",
+        "  \"json_files\": 164,",
+        "  \"checked_links\": 181,",
+        "  \"mcp_tools\": 8,",
+        "  \"errors\": []",
+        "}"
+      ]
+    }
+  ],
+  "http_examples": {
+    "requests": 23,
+    "json_payloads": 15,
+    "multipart_files": 3,
+    "mcp_tools_covered": 8
+  },
+  "pytest": {
+    "tests": 173,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "minimal_api": {
+    "python": "3.13.5",
+    "dependencies": {
+      "fastapi": "0.165.2",
+      "uvicorn": "0.55.0",
+      "pydantic": "2.14.4",
+      "python-multipart": "0.0.34",
+      "numpy": "2.5.5",
+      "Pillow": "13.0.0"
+    },
+    "passed": 36,
+    "failed": 0
+  }
+}

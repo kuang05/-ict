@@ -30,3 +30,30 @@ jobs:
         run: python -m unittest discover -s 禾医910B/tests -p test_technical_index.py -v
       - name: Audit reported numbers
         run: python 禾医910B/scripts/audit_numbers.py --strict
+
+  minimal-api:
+    name: Minimal API on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: 禾医910B
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install API dependencies without model frameworks
+        run: python -m pip install -r requirements-api.txt
+      - name: Exercise real application, REST tools and Runtime processes
+        run: python scripts/smoke_api_minimal.py --report logs/minimal-api.json
+      - name: Upload API verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: minimal-api-${{ runner.os }}
+          path: 禾医910B/logs/minimal-api.json
+          if-no-files-found: warn

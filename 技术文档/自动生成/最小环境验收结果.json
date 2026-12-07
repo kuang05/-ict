@@ -1,0 +1,198 @@
+{
+  "recorded_at": "2026-12-07T18:40:42.137111+08:00",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "scope": "isolated sources; no weights, API keys or model downloads",
+  "dependencies": {
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0",
+    "pydantic": "2.14.4",
+    "python-multipart": "0.0.34",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0"
+  },
+  "passed": 36,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "app.health.template_mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.pwa_manifest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.service_worker",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.records.token_required",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.export.token_required",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.records.initially_empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.export.initially_missing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.chat.required_question",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.chat.traceable_diagnosis",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.chat.unknown_drug_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.diagnose_json.text",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.diagnose.form",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.diagnose_json.invalid_image",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.diagnose_json.no_weights",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.diagnose.invalid_upload",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.diagnose.no_weights",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.followup.deterministic",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.sse.frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.sse.answer_and_sources",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.openapi.manifest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.kb_search",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.get_prescription",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.treatment_plan",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.escalation_check",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.image_diagnose.input_error",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.dose_calc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.safety_check",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tools.record_diagnosis",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.records.includes_tool_record",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app.export.includes_tool_record",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "runtime.ping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "runtime.invocations",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "records.shared_file_valid_jsonl",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "records.default_files_untouched",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "services.stopped",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

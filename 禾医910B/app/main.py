@@ -167,7 +167,7 @@ def _read_records(limit: int):
     at_start = False
 
     try:
-        with open(RECORDS_PATH, "rb") as f:
+        with open(os.environ.get("HEYI_RECORDS_PATH") or RECORDS_PATH, "rb") as f:
             position = f.seek(0, os.SEEK_END)
             while position > 0 and newline_count <= record_limit and bytes_read < max_read_bytes:
                 size = min(chunk_size, position, max_read_bytes - bytes_read)

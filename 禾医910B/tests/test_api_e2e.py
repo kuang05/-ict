@@ -403,6 +403,33 @@ def test_records_missing_file_is_empty_not_500(client, records_file):
     assert client.get("/export").status_code == 404
 
 
+def test_custom_records_path_is_shared_with_tools_and_export(client, tmp_path, monkeypatch):
+    path = tmp_path / "shared.jsonl"
+    monkeypatch.setenv("HEYI_RECORDS_PATH", str(path))
+    monkeypatch.syspath_prepend(os.path.join(ROOT, "agentarts"))
+    import mcp_server
+
+    with TestClient(mcp_server.build_http()) as tools:
+        response = tools.post("/tools/record_diagnosis", json={
+            "class_id": "Tomato___Late_blight", "confidence": 0.8,
+            "report": "shared-record-regression",
+        })
+    assert response.status_code == 200
+    record_id = response.json()["record_id"]
+    assert json.loads(path.read_text(encoding="utf-8").strip())["record_id"] == record_id
+    assert [row["record_id"] for row in client.get("/records").json()] == [record_id]
+    exported = client.get("/export")
+    assert exported.status_code == 200
+    assert record_id in exported.text and "shared-record-regression" in exported.text
+
+
+def test_custom_missing_records_path_does_not_read_default(client, records_file, tmp_path, monkeypatch):
+    _seed_records(records_file)
+    monkeypatch.setenv("HEYI_RECORDS_PATH", str(tmp_path / "missing.jsonl"))
+    assert client.get("/records").json() == []
+    assert client.get("/export").status_code == 404
+
+
 def test_records_limit_is_clamped(client, records_file):
     _seed_records(records_file)
     assert client.get("/records", params={"limit": 0}).status_code == 200

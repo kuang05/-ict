@@ -66,6 +66,12 @@
     "default_expression": "'1'"
   },
   {
+    "name": "HEYI_RECORDS_PATH",
+    "path": "禾医910B/app/main.py",
+    "line": 170,
+    "default_expression": "None"
+  },
+  {
     "name": "HEYI_VISION_CKPT",
     "path": "禾医910B/app/vision.py",
     "line": 112,
@@ -440,13 +446,13 @@
   {
     "name": "HEYI_API_TOKEN",
     "path": "禾医910B/tests/test_api_e2e.py",
-    "line": 415,
+    "line": 442,
     "default_expression": "None"
   },
   {
     "name": "HEYI_API_TOKEN",
     "path": "禾医910B/tests/test_api_e2e.py",
-    "line": 425,
+    "line": 452,
     "default_expression": "None"
   }
 ]

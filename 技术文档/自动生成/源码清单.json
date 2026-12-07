@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "module_count": 180,
+  "module_count": 181,
   "modules": [
     {
       "path": "禾医910B/app/agent_core.py",
@@ -95,7 +95,7 @@
     {
       "path": "禾医910B/app/main.py",
       "lines": 373,
-      "sha256_lf_utf8": "c1351c8ad01416f49c56fc49d56f7694c7cfcc838b8262f2582d2b0dee973241",
+      "sha256_lf_utf8": "047544a4e6b45cb40452c02d196df253058eb1bda055f898e48fc07c9073bf95",
       "classes": [
         "ChatIn",
         "DiagnoseIn"
@@ -2105,6 +2105,18 @@
       ]
     },
     {
+      "path": "禾医910B/scripts/smoke_api_minimal.py",
+      "lines": 249,
+      "sha256_lf_utf8": "198c2dae940449c31015d4418e59907cb76b2211acf30bbd24db1ee9f09c8aa9",
+      "classes": [],
+      "functions": [
+        "request",
+        "unused_port",
+        "multipart",
+        "run"
+      ]
+    },
+    {
       "path": "禾医910B/scripts/smoke_app_e2e.py",
       "lines": 220,
       "sha256_lf_utf8": "b30aef366c4f8ceaae928e37fd7a2c3531b00b18c9540f69404e1600530f086e",
@@ -2236,8 +2248,8 @@
     },
     {
       "path": "禾医910B/tests/test_api_e2e.py",
-      "lines": 503,
-      "sha256_lf_utf8": "e164d4511a495bcedd97b12a7f87a74988497f76b14e45dc05f024f640ece035",
+      "lines": 530,
+      "sha256_lf_utf8": "9132e321b96d3fe467e43d69b3c5fd770610f8ebcfbd6be2c66573b0088310dd",
       "classes": [],
       "functions": [
         "_png_bytes",
@@ -2280,6 +2292,8 @@
         "test_export_tolerates_truncated_last_line",
         "test_records_and_export_when_only_corrupt_line",
         "test_records_missing_file_is_empty_not_500",
+        "test_custom_records_path_is_shared_with_tools_and_export",
+        "test_custom_missing_records_path_does_not_read_default",
         "test_records_limit_is_clamped",
         "test_endpoints_open_when_token_unset",
         "test_token_guard_requires_import_time_reload",

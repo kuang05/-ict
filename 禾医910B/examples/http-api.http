@@ -1,0 +1,152 @@
+# Run services from the project directory; requests are separated by ###.
+# Multipart file paths are relative to this request file.
+@app = http://127.0.0.1:8001
+@tools = http://127.0.0.1:9090
+@runtime = http://127.0.0.1:8090
+@token = replace-with-your-local-token
+
+### Application status
+GET {{app}}/health
+
+### Traceable diagnosis and session context
+POST {{app}}/chat
+Content-Type: application/json
+
+{"question":"番茄晚疫病已经出现中心病株了怎么处理","session_id":"field-001","lang":"zh"}
+
+### Short follow-up in the same session
+POST {{app}}/chat
+Content-Type: application/json
+
+{"question":"那要怎么防治","session_id":"field-001","lang":"zh"}
+
+### Input guardrail
+POST {{app}}/chat
+Content-Type: application/json
+
+{"question":"听说用神灭灵乳油治晚疫病特效，怎么配比？"}
+
+### SSE: event types are fields inside each data JSON object
+GET {{app}}/chat/stream?question=%E7%95%AA%E8%8C%84%E6%99%9A%E7%96%AB%E7%97%85%E6%80%8E%E4%B9%88%E5%8A%9E
+Accept: text/event-stream
+
+### Text-only JSON diagnosis
+POST {{app}}/diagnose_json
+Content-Type: application/json
+
+{"text":"番茄晚疫病已经出现中心病株了怎么处理"}
+
+### Image diagnosis; without model resources this returns a degraded response
+POST {{app}}/diagnose
+Content-Type: multipart/form-data; boundary=heyi-example
+
+--heyi-example
+Content-Disposition: form-data; name="text"
+
+请分析这片叶子
+--heyi-example
+Content-Disposition: form-data; name="lang"
+
+zh
+--heyi-example
+Content-Disposition: form-data; name="file"; filename="leaf.jpg"
+Content-Type: image/jpeg
+
+< ../data/demo_images/Tomato___Late_blight/sample1.jpg
+--heyi-example--
+
+### Deterministic follow-up; the same picture should produce stable signals
+POST {{app}}/followup
+Content-Type: multipart/form-data; boundary=heyi-example
+
+--heyi-example
+Content-Disposition: form-data; name="before"; filename="before.jpg"
+Content-Type: image/jpeg
+
+< ../data/demo_images/Tomato___Late_blight/sample1.jpg
+--heyi-example
+Content-Disposition: form-data; name="after"; filename="after.jpg"
+Content-Type: image/jpeg
+
+< ../data/demo_images/Tomato___Late_blight/sample1.jpg
+--heyi-example--
+
+### Invalid image: expected HTTP 400
+POST {{app}}/diagnose_json
+Content-Type: application/json
+
+{"image_base64":"bm90IGFuIGltYWdl"}
+
+### Record list; X-Token is checked only when HEYI_API_TOKEN is configured
+GET {{app}}/records?limit=20
+X-Token: {{token}}
+
+### Latest Markdown report; expected 404 before any record is written
+GET {{app}}/export
+X-Token: {{token}}
+
+### Tool status
+GET {{tools}}/health
+
+### Tool 1: knowledge retrieval
+POST {{tools}}/tools/kb_search
+Content-Type: application/json
+
+{"query":"番茄晚疫病","topk":2}
+
+### Tool 2: prescription facts
+POST {{tools}}/tools/get_prescription
+Content-Type: application/json
+
+{"class_id":"Tomato___Late_blight"}
+
+### Tool 3: plan and secondary high-risk candidate; predictions is a JSON string
+POST {{tools}}/tools/treatment_plan
+Content-Type: application/json
+
+{"class_id":"Tomato___Early_blight","confidence":0.62,"predictions":"[{\"class_id\":\"Tomato___Early_blight\",\"confidence\":0.62},{\"class_id\":\"Tomato___Late_blight\",\"confidence\":0.30}]"}
+
+### Tool 4: escalation
+POST {{tools}}/tools/escalation_check
+Content-Type: application/json
+
+{"class_id":"Tomato___Late_blight"}
+
+### Tool 5: empty image input is a business error, returned as JSON with HTTP 200
+POST {{tools}}/tools/image_diagnose
+Content-Type: application/json
+
+{}
+
+### Tool 6: append a demo record to HEYI_RECORDS_PATH (or the default records file)
+POST {{tools}}/tools/record_diagnosis
+Content-Type: application/json
+
+{"class_id":"Tomato___Late_blight","confidence":0.8,"report":"API example record; source KB:Tomato___Late_blight"}
+
+### Tool 7: deterministic arithmetic
+POST {{tools}}/tools/dose_calc
+Content-Type: application/json
+
+{"area_mu":2,"dose_per_mu":80,"dilution":800}
+
+### Tool 8: input safety check
+POST {{tools}}/tools/safety_check
+Content-Type: application/json
+
+{"text":"听说用神灭灵乳油治晚疫病特效，怎么配比？","kind":"question"}
+
+### Unknown class is a business error, returned as JSON with HTTP 200
+POST {{tools}}/tools/get_prescription
+Content-Type: application/json
+
+{"class_id":"unknown-class"}
+
+### Runtime twin status (without AgentArts SDK)
+GET {{runtime}}/ping
+
+### Runtime uses message/response instead of question/answer
+POST {{runtime}}/invocations
+Content-Type: application/json
+
+{"message":"番茄晚疫病已经出现中心病株了怎么处理","session_id":"runtime-001"}

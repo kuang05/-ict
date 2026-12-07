@@ -30,23 +30,25 @@ flowchart LR
 | 运行环境与资源 | 环境变量、模型文件、SHA-256、恢复工具及故障定位 | [运行配置与模型资源](技术文档/06-运行配置与模型资源.md) |
 | 验证与技术边界 | 测试、数字审计、原始证据、历史口径和待完成项 | [评测证据与验收](技术文档/07-评测证据与验收.md) |
 | 研究复用 | 融合、成员选择、统计分析与部署实验的脚本分组 | [研究索引与技术边界](技术文档/08-研究索引与技术边界.md) |
+| 首次交接与调用示例 | 干净环境启动、接口响应处理、记录备份及故障定位 | [首次运行](技术文档/09-首次运行与最小环境.md) / [接口调用](技术文档/10-接口调用与响应处理.md) / [运维维护](技术文档/11-运维排障与交付维护.md) |
 
 ## 本地运行
 
-以下命令从 `禾医910B/` 目录执行。文本检索和模板应答可以先运行；完整视觉链路需补齐模型资源。
+以下命令从 `禾医910B/` 目录执行，使用已选择的 Python 环境。最小 API 环境可运行文本检索和模板应答；完整视觉链路需另行安装推理依赖并补齐模型资源。Windows 与 Linux 的虚拟环境步骤见 [首次运行](技术文档/09-首次运行与最小环境.md)。
 
 ```bash
 cd 禾医910B
-python -m pip install -r requirements-dev.txt -r requirements-inference.txt
-python scripts/restore_runtime_assets.py --profile balanced
+python -m pip install -r requirements-api.txt
+python scripts/smoke_api_minimal.py
 python app/main.py
 ```
 
 本地页面使用 `127.0.0.1:8001`，API 说明在 `/docs`，状态在 `/health`。没有 LLM 地址和 Key 时，系统采用知识库模板；没有视觉权重时，图像诊断返回降级状态。`vision_local=true` 只表示模块可导入，实际引擎状态见 `vision.engine_loaded`。
 
-若已有原项目模型目录，可以先预检再恢复。工具按清单校验大小与 SHA-256，只有 `--apply` 才复制，遇到不同内容的目标文件会停止。
+若已有原项目模型目录，可以在满足推理依赖范围的环境中先预检再恢复。工具按清单校验大小与 SHA-256，只有 `--apply` 才复制，遇到不同内容的目标文件会停止。
 
 ```bash
+python -m pip install -r requirements-dev.txt -r requirements-inference.txt
 python scripts/restore_runtime_assets.py --source /path/to/original/禾医910B --profile balanced
 python scripts/restore_runtime_assets.py --source /path/to/original/禾医910B --profile balanced --apply
 ```
@@ -58,6 +60,7 @@ python scripts/restore_runtime_assets.py --source /path/to/original/禾医910B -
 - [自动生成的源码清单](技术文档/自动生成/源码清单.json)、[环境变量](技术文档/自动生成/环境变量清单.json)、[HTTP 路由](技术文档/自动生成/接口路由清单.json)
 - [运行资源与 SHA-256](技术文档/自动生成/运行资源清单.json)、[HTTP OpenAPI](技术文档/自动生成/openapi-http.json)、[工具 REST OpenAPI](技术文档/自动生成/openapi-tools.json)
 - [模型卡与泄漏披露](禾医910B/MODEL_CARD.md)、[原始证据索引](禾医910B/results/EVIDENCE.md)、[统计附录](禾医910B/results/STATS_APPENDIX.md)
+- [可执行 HTTP 请求示例](禾医910B/examples/http-api.http)、[最小环境验收](技术文档/自动生成/最小环境验收结果.json)、[本轮补充整理验收](技术文档/自动生成/补充整理验收结果.json)
 
 ```bash
 python scripts/technical_audit.py
@@ -68,5 +71,7 @@ python -m pytest tests/ -q
 技术文档记录实际代码与验证条件。历史材料中的 73.01% 属于三路融合、规定的 PlantDoc 划分和 TTA 协议；v7 的训练泄漏、444 子集复核和无泄漏重训结果必须同时披露，不能将该数字解释成任意运行档位的田间准确率。
 
 2026-12-07 恢复 balanced 模型资源后的本机验证：**170 项测试通过、44/44 功能回归通过、10/10 独立服务冒烟通过**；30 条检索用例 Recall@3=1.0、MRR=0.9833。实际环境和原始命令见 [技术验收结果](技术文档/自动生成/技术验收结果.json)。
+
+同日补充：带 balanced 模型的完整回归为 **173 项全部通过、无跳过**；干净的 Python 3.13 API 环境中，三个服务进程的 **36/36 项检查通过**。最小验收无模型、无外部 Key，覆盖 8 个 REST 工具、图片降级、SSE、记录与导出；23 条 HTTP 示例经请求结构核对。GitHub 技术 CI 增加 Ubuntu、Windows 最小环境检查。
 
 较早训练项目的说明见 [TRAINING_README.md](TRAINING_README.md)，原研究文档见 [docs/README.md](docs/README.md)。竞赛和答辩材料仍可从 [资料索引](资料索引.md) 查阅。

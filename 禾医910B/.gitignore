@@ -30,6 +30,8 @@ logs/
 __pycache__/
 *.pyc
 .pytest_cache/
+.venv/
+.venv-*/
 
 # Separate research history and presentation render caches.
 研究与训练/

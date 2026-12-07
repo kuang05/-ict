@@ -1,0 +1,8 @@
+# HTTP, template retrieval, image validation and deterministic follow-up.
+# No model weights, torch, cloud SDK or external API credentials required.
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.5
+python-multipart>=0.0.9
+numpy
+Pillow
