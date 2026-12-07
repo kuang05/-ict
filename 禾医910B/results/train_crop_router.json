@@ -1,0 +1,63 @@
+{
+  "crops": [
+    "Apple",
+    "Blueberry",
+    "Cherry",
+    "Corn",
+    "Grape",
+    "Peach",
+    "Pepper,_bell",
+    "Potato",
+    "Raspberry",
+    "Rice",
+    "Soybean",
+    "Squash",
+    "Strawberry",
+    "Tomato"
+  ],
+  "best_val": 0.8634,
+  "history": [
+    {
+      "ep": 1,
+      "loss": 0.5663,
+      "val": 0.8162
+    },
+    {
+      "ep": 2,
+      "loss": 0.3867,
+      "val": 0.8228
+    },
+    {
+      "ep": 3,
+      "loss": 0.3626,
+      "val": 0.8315
+    },
+    {
+      "ep": 4,
+      "loss": 0.3452,
+      "val": 0.8402
+    },
+    {
+      "ep": 5,
+      "loss": 0.3362,
+      "val": 0.8525
+    },
+    {
+      "ep": 6,
+      "loss": 0.3241,
+      "val": 0.8546
+    },
+    {
+      "ep": 7,
+      "loss": 0.3203,
+      "val": 0.8634
+    },
+    {
+      "ep": 8,
+      "loss": 0.3178,
+      "val": 0.8634
+    }
+  ],
+  "n_train": 9972,
+  "n_val": 2291
+}

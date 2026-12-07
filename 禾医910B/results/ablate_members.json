@@ -1,0 +1,515 @@
+{
+ "started": "2026-11-01 12:31:31",
+ "single_member": {
+  "v7": {
+   "val": 0.6925,
+   "test": 0.6903
+  },
+  "dino": {
+   "val": 0.7497,
+   "test": 0.6681
+  },
+  "pn9": {
+   "val": 0.7614,
+   "test": 0.7146
+  },
+  "mean_mlp256": {
+   "val": 0.7765,
+   "test": 0.7257
+  }
+ },
+ "delivery": {
+  "members": [
+   "v7",
+   "dino",
+   "pn9"
+  ],
+  "weights": {
+   "v7": 0.3,
+   "dino": 0.4,
+   "pn9": 0.3
+  },
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "protocol": "全部非空子集（15 个）都按交付规矩：权重只在 val 搜 0.1 格点、并列取最接近均匀，test 每子集评一次并**全部列出**；采纳仍要求 Δtest≥1.5pp 且 CI 下界>0",
+ "subsets": [
+  {
+   "members": [
+    "v7",
+    "dino",
+    "mean_mlp256"
+   ],
+   "size": 3,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "mean_mlp256": 0.4
+   },
+   "val": 0.7964,
+   "test": 0.7279,
+   "delta_test_pp": -0.22,
+   "b": 13,
+   "c": 14,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    -2.43,
+    1.99
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "mean_mlp256"
+   ],
+   "size": 4,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "pn9": 0.0,
+    "mean_mlp256": 0.4
+   },
+   "val": 0.7964,
+   "test": 0.7279,
+   "delta_test_pp": -0.22,
+   "b": 13,
+   "c": 14,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    -2.43,
+    1.99
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "dino",
+    "mean_mlp256"
+   ],
+   "size": 2,
+   "weights": {
+    "dino": 0.5,
+    "mean_mlp256": 0.5
+   },
+   "val": 0.787,
+   "test": 0.7367,
+   "delta_test_pp": 0.66,
+   "b": 18,
+   "c": 15,
+   "p_exact": 0.7283,
+   "ci95_pp": [
+    -1.77,
+    3.1
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "dino",
+    "pn9",
+    "mean_mlp256"
+   ],
+   "size": 3,
+   "weights": {
+    "dino": 0.5,
+    "pn9": 0.0,
+    "mean_mlp256": 0.5
+   },
+   "val": 0.787,
+   "test": 0.7367,
+   "delta_test_pp": 0.66,
+   "b": 18,
+   "c": 15,
+   "p_exact": 0.7283,
+   "ci95_pp": [
+    -1.77,
+    3.1
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "v7",
+    "dino",
+    "pn9"
+   ],
+   "size": 3,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.4,
+    "pn9": 0.3
+   },
+   "val": 0.7841,
+   "test": 0.7301,
+   "delta_test_pp": 0.0,
+   "b": 0,
+   "c": 0,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    0.0,
+    0.0
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "v7",
+    "mean_mlp256"
+   ],
+   "size": 2,
+   "weights": {
+    "v7": 0.5,
+    "mean_mlp256": 0.5
+   },
+   "val": 0.7795,
+   "test": 0.7279,
+   "delta_test_pp": -0.22,
+   "b": 16,
+   "c": 17,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    -2.65,
+    2.21
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "v7",
+    "pn9",
+    "mean_mlp256"
+   ],
+   "size": 3,
+   "weights": {
+    "v7": 0.5,
+    "pn9": 0.0,
+    "mean_mlp256": 0.5
+   },
+   "val": 0.7795,
+   "test": 0.7279,
+   "delta_test_pp": -0.22,
+   "b": 16,
+   "c": 17,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    -2.65,
+    2.21
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "mean_mlp256"
+   ],
+   "size": 1,
+   "weights": {
+    "mean_mlp256": 1.0
+   },
+   "val": 0.7765,
+   "test": 0.7257,
+   "delta_test_pp": -0.44,
+   "b": 21,
+   "c": 23,
+   "p_exact": 0.8804,
+   "ci95_pp": [
+    -3.32,
+    2.43
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "dino",
+    "pn9"
+   ],
+   "size": 2,
+   "weights": {
+    "dino": 0.5,
+    "pn9": 0.5
+   },
+   "val": 0.7765,
+   "test": 0.7168,
+   "delta_test_pp": -1.33,
+   "b": 11,
+   "c": 17,
+   "p_exact": 0.3449,
+   "ci95_pp": [
+    -3.76,
+    0.88
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "pn9",
+    "mean_mlp256"
+   ],
+   "size": 2,
+   "weights": {
+    "pn9": 0.0,
+    "mean_mlp256": 1.0
+   },
+   "val": 0.7765,
+   "test": 0.7257,
+   "delta_test_pp": -0.44,
+   "b": 21,
+   "c": 23,
+   "p_exact": 0.8804,
+   "ci95_pp": [
+    -3.32,
+    2.43
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "v7",
+    "dino"
+   ],
+   "size": 2,
+   "weights": {
+    "v7": 0.4,
+    "dino": 0.6
+   },
+   "val": 0.7701,
+   "test": 0.719,
+   "delta_test_pp": -1.11,
+   "b": 6,
+   "c": 11,
+   "p_exact": 0.3323,
+   "ci95_pp": [
+    -2.88,
+    0.66
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "v7",
+    "pn9"
+   ],
+   "size": 2,
+   "weights": {
+    "v7": 0.5,
+    "pn9": 0.5
+   },
+   "val": 0.769,
+   "test": 0.7168,
+   "delta_test_pp": -1.33,
+   "b": 9,
+   "c": 15,
+   "p_exact": 0.3075,
+   "ci95_pp": [
+    -3.54,
+    0.88
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "pn9"
+   ],
+   "size": 1,
+   "weights": {
+    "pn9": 1.0
+   },
+   "val": 0.7614,
+   "test": 0.7146,
+   "delta_test_pp": -1.55,
+   "b": 20,
+   "c": 27,
+   "p_exact": 0.3817,
+   "ci95_pp": [
+    -4.65,
+    1.33
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "dino"
+   ],
+   "size": 1,
+   "weights": {
+    "dino": 1.0
+   },
+   "val": 0.7497,
+   "test": 0.6681,
+   "delta_test_pp": -6.19,
+   "b": 11,
+   "c": 39,
+   "p_exact": 0.0001,
+   "ci95_pp": [
+    -9.29,
+    -3.32
+   ],
+   "passes_A": false
+  },
+  {
+   "members": [
+    "v7"
+   ],
+   "size": 1,
+   "weights": {
+    "v7": 1.0
+   },
+   "val": 0.6925,
+   "test": 0.6903,
+   "delta_test_pp": -3.98,
+   "b": 20,
+   "c": 38,
+   "p_exact": 0.0247,
+   "ci95_pp": [
+    -7.3,
+    -0.88
+   ],
+   "passes_A": false
+  }
+ ],
+ "val_ranking_top5": [
+  [
+   "v7",
+   "dino",
+   "mean_mlp256"
+  ],
+  [
+   "v7",
+   "dino",
+   "pn9",
+   "mean_mlp256"
+  ],
+  [
+   "dino",
+   "mean_mlp256"
+  ],
+  [
+   "dino",
+   "pn9",
+   "mean_mlp256"
+  ],
+  [
+   "v7",
+   "dino",
+   "pn9"
+  ]
+ ],
+ "ablation_summary": {
+  "with_dino": {
+   "n_subsets": 7,
+   "mean_test": 0.7279
+  },
+  "without_dino": {
+   "n_subsets": 4,
+   "mean_test": 0.7246
+  }
+ },
+ "per_member_contribution": {
+  "v7": {
+   "含它的子集平均 test": 0.7254,
+   "不含它的子集平均 test": 0.729,
+   "去掉它掉多少_pp": -0.36
+  },
+  "dino": {
+   "含它的子集平均 test": 0.7279,
+   "不含它的子集平均 test": 0.7246,
+   "去掉它掉多少_pp": 0.33
+  },
+  "pn9": {
+   "含它的子集平均 test": 0.726,
+   "不含它的子集平均 test": 0.7279,
+   "去掉它掉多少_pp": -0.19
+  },
+  "mean_mlp256": {
+   "含它的子集平均 test": 0.7301,
+   "不含它的子集平均 test": 0.7207,
+   "去掉它掉多少_pp": 0.94
+  }
+ },
+ "val_vs_test_rank_correlation": 0.85,
+ "best_test_subset": {
+  "members": [
+   "dino",
+   "mean_mlp256"
+  ],
+  "size": 2,
+  "weights": {
+   "dino": 0.5,
+   "mean_mlp256": 0.5
+  },
+  "val": 0.787,
+  "test": 0.7367,
+  "delta_test_pp": 0.66,
+  "b": 18,
+  "c": 15,
+  "p_exact": 0.7283,
+  "ci95_pp": [
+   -1.77,
+   3.1
+  ],
+  "passes_A": false
+ },
+ "best_val_subset": {
+  "members": [
+   "v7",
+   "dino",
+   "mean_mlp256"
+  ],
+  "size": 3,
+  "weights": {
+   "v7": 0.3,
+   "dino": 0.3,
+   "mean_mlp256": 0.4
+  },
+  "val": 0.7964,
+  "test": 0.7279,
+  "delta_test_pp": -0.22,
+  "b": 13,
+  "c": 14,
+  "p_exact": 1.0,
+  "ci95_pp": [
+   -2.43,
+   1.99
+  ],
+  "passes_A": false
+ },
+ "multi_subset_test_spread_pp": 1.99,
+ "contrib_sorted": [
+  [
+   "mean_mlp256",
+   {
+    "含它的子集平均 test": 0.7301,
+    "不含它的子集平均 test": 0.7207,
+    "去掉它掉多少_pp": 0.94
+   }
+  ],
+  [
+   "dino",
+   {
+    "含它的子集平均 test": 0.7279,
+    "不含它的子集平均 test": 0.7246,
+    "去掉它掉多少_pp": 0.33
+   }
+  ],
+  [
+   "pn9",
+   {
+    "含它的子集平均 test": 0.726,
+    "不含它的子集平均 test": 0.7279,
+    "去掉它掉多少_pp": -0.19
+   }
+  ],
+  [
+   "v7",
+   {
+    "含它的子集平均 test": 0.7254,
+    "不含它的子集平均 test": 0.729,
+    "去掉它掉多少_pp": -0.36
+   }
+  ]
+ ],
+ "verdict": "15 个子集**没有一个过 A 判据**（Δtest≥1.5pp 且 CI 下界>0）。≥2 成员的子集 test 极差只有 **1.99pp**（最高 dino+mean_mlp256=0.7367，比交付 Δ+0.66pp，b18/c15，p=0.728，CI[-1.77,3.10]），也就是说**这个池子里可选择的空间本来就不到 1pp**，而 452 张的噪声是 ±4.4pp。val 与 test 的排序相关性是 **ρ=0.850（高）**——所以机制不是'val 完全读不到 test'，而是'val 能排序，但顶端差距小于噪声，且最优点不是同一个'：val 最高的 v7+dino+mean_mlp256（0.7964）test 只有 0.7279（Δ-0.22pp），test 最高的反而是 dino+mean_mlp256。另一条反直觉：**单路最差的 dino（test 0.6681，比交付低 6.19pp、p=0.0001 显著更差）在融合里是承重的**——含它 vs 不含它的子集平均 test 是 0.7279 vs 0.7246；各成员'去掉它掉多少 pp'见 per_member_contribution，没有一个成员可以安全摘掉。所以结论是：**这个成员池的融合层已经到顶**，再挑子集不会涨、把 pn9 换成更强的头也不会涨（`swap_a_layer.json`）；要涨只能引入与现有四路'误差不同源'的新成员或新数据。这一版交付口径 73.01% 不动。",
+ "secs": 9.4
+}

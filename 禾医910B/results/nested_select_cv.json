@@ -1,0 +1,203 @@
+{
+ "started": "2026-11-01 12:04:40",
+ "n": 8886,
+ "members": [
+  "maxv_linear",
+  "maxv_mlp128",
+  "maxv_mlp256",
+  "mean_linear",
+  "mean_mlp128",
+  "mean_mlp256"
+ ],
+ "k_max": 4,
+ "protocol": "嵌套 5 折：外折只评一次；成员与格点权重都只在内部 sel 半边选；对照用同一流程随机抽子集 20 次给分布",
+ "random_controls": 20,
+ "folds_detail": [
+  {
+   "fold": 0,
+   "members": [
+    "mean_mlp256",
+    "mean_mlp128",
+    "maxv_mlp128"
+   ],
+   "weights": [
+    0.4,
+    0.4,
+    0.2
+   ],
+   "sel_acc": 0.8537
+  },
+  {
+   "fold": 1,
+   "members": [
+    "mean_mlp256",
+    "mean_mlp128",
+    "maxv_mlp128"
+   ],
+   "weights": [
+    0.6,
+    0.3,
+    0.1
+   ],
+   "sel_acc": 0.8475
+  },
+  {
+   "fold": 2,
+   "members": [
+    "mean_mlp256",
+    "mean_mlp128",
+    "maxv_linear",
+    "maxv_mlp128"
+   ],
+   "weights": [
+    0.4,
+    0.3,
+    0.1,
+    0.2
+   ],
+   "sel_acc": 0.8492
+  },
+  {
+   "fold": 3,
+   "members": [
+    "mean_mlp256",
+    "maxv_mlp128",
+    "mean_mlp128",
+    "maxv_linear"
+   ],
+   "weights": [
+    0.4,
+    0.2,
+    0.3,
+    0.1
+   ],
+   "sel_acc": 0.8447
+  },
+  {
+   "fold": 4,
+   "members": [
+    "mean_mlp256",
+    "mean_mlp128",
+    "maxv_mlp128"
+   ],
+   "weights": [
+    0.4,
+    0.3,
+    0.3
+   ],
+   "sel_acc": 0.8484
+  }
+ ],
+ "scores": {
+  "select": {
+   "oof_acc": 0.8458,
+   "delta_vs_uniform_all_pp": 0.99,
+   "mcnemar_vs_uniform": "b227/c139",
+   "p_exact": 0.0,
+   "ci95_pp": [
+    0.57,
+    1.42
+   ]
+  },
+  "uniform_all": {
+   "oof_acc": 0.8359,
+   "delta_vs_uniform_all_pp": 0.0,
+   "mcnemar_vs_uniform": "b0/c0",
+   "p_exact": 1.0,
+   "ci95_pp": [
+    0.0,
+    0.0
+   ]
+  },
+  "two_linear": {
+   "oof_acc": 0.8196,
+   "delta_vs_uniform_all_pp": -1.63,
+   "mcnemar_vs_uniform": "b160/c305",
+   "p_exact": 0.0,
+   "ci95_pp": [
+    -2.13,
+    -1.17
+   ]
+  },
+  "rand_mean": {
+   "oof_acc": 0.8467,
+   "delta_vs_uniform_all_pp": 1.08,
+   "mcnemar_vs_uniform": "b225/c129",
+   "p_exact": 0.0,
+   "ci95_pp": [
+    0.68,
+    1.5
+   ]
+  },
+  "oracle_outer": {
+   "oof_acc": 0.8497,
+   "delta_vs_uniform_all_pp": 1.37,
+   "mcnemar_vs_uniform": "b270/c148",
+   "p_exact": 0.0,
+   "ci95_pp": [
+    0.93,
+    1.82
+   ]
+  },
+  "fixed_pair": {
+   "oof_acc": 0.8468,
+   "delta_vs_uniform_all_pp": 1.09,
+   "mcnemar_vs_uniform": "b293/c196",
+   "p_exact": 0.0,
+   "ci95_pp": [
+    0.61,
+    1.58
+   ]
+  }
+ },
+ "random_same_procedure": {
+  "trials": 20,
+  "per_fold": [
+   {
+    "fold": 0,
+    "k": 3,
+    "select_fold_acc": 0.8367,
+    "rand_mean": 0.8279,
+    "rand_p95": 0.84,
+    "above_own_p95": false
+   },
+   {
+    "fold": 1,
+    "k": 3,
+    "select_fold_acc": 0.8434,
+    "rand_mean": 0.8361,
+    "rand_p95": 0.8441,
+    "above_own_p95": false
+   },
+   {
+    "fold": 2,
+    "k": 4,
+    "select_fold_acc": 0.8559,
+    "rand_mean": 0.851,
+    "rand_p95": 0.8559,
+    "above_own_p95": false
+   },
+   {
+    "fold": 3,
+    "k": 4,
+    "select_fold_acc": 0.85,
+    "rand_mean": 0.8451,
+    "rand_p95": 0.8511,
+    "above_own_p95": false
+   },
+   {
+    "fold": 4,
+    "k": 3,
+    "select_fold_acc": 0.8431,
+    "rand_mean": 0.8392,
+    "rand_p95": 0.8431,
+    "above_own_p95": false
+   }
+  ],
+  "n_folds_above_own_p95": 0,
+  "note": "对照与选出项**逐折比较**（各折难度不同，把 20 次的分布跨折合并再比是错的）"
+ },
+ "fixed_vs_select_pp": 0.1,
+ "verdict": "把整个选择流程放进嵌套 CV：out-of-fold 选出的集合相对**全部成员均匀**是 +0.99pp （CI[0.57,1.42]，McNemar b227/c139 p=0.0000），相对两路线性 +2.62pp；把成员**一次性定死**成 mean_mlp128+mean_mlp256（不再每轮重选）是 0.8468（差 +0.10pp）；同流程随机子集逐折超过**自己那一折** p95 的折数 0/5；作弊上界 0.8497（还差 0.39pp 在桌上）。判读：选择过程在域内确实有正价值（CI 下界>0），但它**不比把成员一次性定死更好**（mean_mlp128+mean_mlp256 定死 0.8468 ≥ 每轮重选 0.8458）→ 值钱的是「用哪一族」这个一次性判断，不是每轮重选；而且这条增益回到官方 452 张只剩 +0.00~+0.44pp（`swap_a_layer.json`）→ 域内为真、跨域不兑现",
+ "secs": 20.0
+}

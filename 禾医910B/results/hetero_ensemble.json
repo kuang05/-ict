@@ -1,0 +1,105 @@
+{
+  "device": "npu",
+  "dinov2_probe": {
+    "val": 0.7404,
+    "test": 0.6792
+  },
+  "v7": {
+    "val": 0.6925,
+    "test": 0.6903
+  },
+  "v7_v11": {
+    "val": 0.7165,
+    "test": 0.7013
+  },
+  "error_corr_test": {
+    "v7_vs_v11": 0.7082,
+    "v7_vs_dinov2": 0.4827,
+    "v11_vs_dinov2": 0.5634
+  },
+  "fusion": {
+    "v7+dino_w0.0": {
+      "val": 0.6925,
+      "test": 0.6903
+    },
+    "v7+v11+dino_w0.0": {
+      "val": 0.7165,
+      "test": 0.7013
+    },
+    "v7+dino_w0.1": {
+      "val": 0.7083,
+      "test": 0.6969
+    },
+    "v7+v11+dino_w0.1": {
+      "val": 0.7299,
+      "test": 0.7013
+    },
+    "v7+dino_w0.2": {
+      "val": 0.7223,
+      "test": 0.6925
+    },
+    "v7+v11+dino_w0.2": {
+      "val": 0.745,
+      "test": 0.7035
+    },
+    "v7+dino_w0.3": {
+      "val": 0.7398,
+      "test": 0.6991
+    },
+    "v7+v11+dino_w0.3": {
+      "val": 0.7579,
+      "test": 0.708
+    },
+    "v7+dino_w0.4": {
+      "val": 0.7631,
+      "test": 0.7102
+    },
+    "v7+v11+dino_w0.4": {
+      "val": 0.7678,
+      "test": 0.7058
+    },
+    "v7+dino_w0.5": {
+      "val": 0.7701,
+      "test": 0.708
+    },
+    "v7+v11+dino_w0.5": {
+      "val": 0.7678,
+      "test": 0.7146
+    },
+    "v7+dino_w0.6": {
+      "val": 0.7637,
+      "test": 0.7013
+    },
+    "v7+v11+dino_w0.6": {
+      "val": 0.7643,
+      "test": 0.7058
+    },
+    "v7+dino_w0.7": {
+      "val": 0.7596,
+      "test": 0.6947
+    },
+    "v7+v11+dino_w0.7": {
+      "val": 0.7596,
+      "test": 0.6991
+    },
+    "v7+dino_w0.8": {
+      "val": 0.7491,
+      "test": 0.6858
+    },
+    "v7+v11+dino_w0.8": {
+      "val": 0.7491,
+      "test": 0.6814
+    }
+  },
+  "selected_by_val": "v7+dino_w0.5",
+  "selected": {
+    "val": 0.7701,
+    "test": 0.708
+  },
+  "best_on_test_only_observation": {
+    "v7+v11+dino_w0.5": {
+      "val": 0.7678,
+      "test": 0.7146
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "data_root": "/home/ma-user/work/data/pd_v3",
+  "splits": {
+    "train": 6720,
+    "val": 1714,
+    "test": 452
+  },
+  "pairwise_overlap": {
+    "train∩val": 0,
+    "train∩test": 0,
+    "val∩test": 0
+  },
+  "leaked_files": {},
+  "clean": true
+}

@@ -1,0 +1,64 @@
+{
+  "classes": [
+    "Rice___Bacterial_Leaf_Blight",
+    "Rice___Brown_Spot",
+    "Rice___Leaf_Blast",
+    "Rice___Leaf_Scald",
+    "Rice___Sheath_Blight",
+    "Rice___healthy"
+  ],
+  "best_val": 0.9913,
+  "history": [
+    {
+      "ep": 1,
+      "loss": 1.009,
+      "val": 0.8752
+    },
+    {
+      "ep": 2,
+      "loss": 0.4646,
+      "val": 0.9497
+    },
+    {
+      "ep": 3,
+      "loss": 0.3704,
+      "val": 0.9636
+    },
+    {
+      "ep": 4,
+      "loss": 0.3399,
+      "val": 0.974
+    },
+    {
+      "ep": 5,
+      "loss": 0.2954,
+      "val": 0.9844
+    },
+    {
+      "ep": 6,
+      "loss": 0.287,
+      "val": 0.9861
+    },
+    {
+      "ep": 7,
+      "loss": 0.269,
+      "val": 0.9879
+    },
+    {
+      "ep": 8,
+      "loss": 0.2646,
+      "val": 0.9879
+    },
+    {
+      "ep": 9,
+      "loss": 0.2601,
+      "val": 0.9896
+    },
+    {
+      "ep": 10,
+      "loss": 0.2589,
+      "val": 0.9913
+    }
+  ],
+  "n_train": 3252
+}

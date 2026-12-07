@@ -1,0 +1,556 @@
+{
+  "source": "OpenAlex filter=cites:W2989646980",
+  "total_citing": 794,
+  "with_abstract": 570,
+  "L1_mentions_plantdoc": 111,
+  "L2_classification_words": 93,
+  "L3_train_split_and_not_excluded": 18,
+  "L3_candidates": [
+    {
+      "doi": "10.1109/access.2023.3240100",
+      "title": "Toward Generalization of Deep Learning-Based Plant Disease Identification Under Controlled and Field Conditions",
+      "year": 2023,
+      "cited_by": 121,
+      "has_abstract": true,
+      "abstract_len": 2032
+    },
+    {
+      "doi": "10.1109/iccmc51019.2021.9418042",
+      "title": "Plant Leaf Disease Recognition Using Fastai Image Classification",
+      "year": 2021,
+      "cited_by": 77,
+      "has_abstract": true,
+      "abstract_len": 1030
+    },
+    {
+      "doi": "10.3389/fpls.2025.1522985",
+      "title": "Plant disease classification in the wild using vision transformers and mixture of experts",
+      "year": 2025,
+      "cited_by": 48,
+      "has_abstract": true,
+      "abstract_len": 1840
+    },
+    {
+      "doi": "10.3390/app13074348",
+      "title": "IBSA_Net: A Network for Tomato Leaf Disease Identification Based on Transfer Learning with Small Samples",
+      "year": 2023,
+      "cited_by": 25,
+      "has_abstract": true,
+      "abstract_len": 1256
+    },
+    {
+      "doi": "10.1038/s41598-026-45464-7",
+      "title": "Advancing plant disease classification using an attention-based CNN for intra-dataset and cross- dataset training",
+      "year": 2026,
+      "cited_by": 7,
+      "has_abstract": true,
+      "abstract_len": 1780
+    },
+    {
+      "doi": "10.1134/s1054661825700087",
+      "title": "Recognizing Plants and Their Diseases: Benchmarks for Multiclass and Multilabel Classification",
+      "year": 2025,
+      "cited_by": 5,
+      "has_abstract": true,
+      "abstract_len": 944
+    },
+    {
+      "doi": "10.1109/ijcnn54540.2023.10191302",
+      "title": "Multi-output Deep-Supervised Classifier Chains for Plant Pathology",
+      "year": 2023,
+      "cited_by": 4,
+      "has_abstract": true,
+      "abstract_len": 1350
+    },
+    {
+      "doi": "10.1109/iccct53315.2021.9711781",
+      "title": "Plant Disease Identification on Real-World Data using Deep Learning: A Comparative Study",
+      "year": 2021,
+      "cited_by": 1,
+      "has_abstract": true,
+      "abstract_len": 1999
+    },
+    {
+      "doi": "10.1109/eaic66483.2025.11101289",
+      "title": "Visual Question Answering of Plant Disease with BLIP and FLAN T5 Enhancement",
+      "year": 2025,
+      "cited_by": 1,
+      "has_abstract": true,
+      "abstract_len": 1722
+    },
+    {
+      "doi": "10.1109/comsnets67989.2026.11418211",
+      "title": "Tiny Yet Mighty: Quantized Deep Learning for Edge Plant Disease Detection",
+      "year": 2026,
+      "cited_by": 1,
+      "has_abstract": true,
+      "abstract_len": 1624
+    },
+    {
+      "doi": "10.23939/ujit2025.01.077",
+      "title": "IDENTIFYING GRAPE DISEASES BY IMAGES USING ARTIFICIAL INTELLIGENCE METHODS",
+      "year": 2025,
+      "cited_by": 0,
+      "has_abstract": true,
+      "abstract_len": 2368
+    },
+    {
+      "doi": "10.1111/exsy.70242",
+      "title": "ShiftingNet : Lightweight Crop Leaf Disease Classification Model With Channel‐Wise Feature Shifting",
+      "year": 2026,
+      "cited_by": 0,
+      "has_abstract": true,
+      "abstract_len": 1765
+    },
+    {
+      "doi": "10.3390/app16136380",
+      "title": "FAF-Net: A Lightweight Frequency-Auxiliary Fusion Network for Plant Disease Classification in Natural-Scene Images",
+      "year": 2026,
+      "cited_by": 0,
+      "has_abstract": true,
+      "abstract_len": 1621
+    },
+    {
+      "doi": "10.3390/agriculture16161790",
+      "title": "A Controlled Evaluation of Dual-Channel Feature Enhancement and Multi-Level Knowledge Distillation for Lightweight Plant Disease Recognition",
+      "year": 2026,
+      "cited_by": 0,
+      "has_abstract": true,
+      "abstract_len": 2000
+    },
+    {
+      "doi": "10.33693/2313-223x-2026-13-2-95-106",
+      "title": "Domain adaptation in the space of ontology-grounded concepts for cross-domain classification of biological-object images",
+      "year": 2026,
+      "cited_by": 0,
+      "has_abstract": true,
+      "abstract_len": 1205
+    },
+    {
+      "doi": "10.48084/etasr.20258",
+      "title": "A Graph Attention–Mamba Framework Utilizing Chinese Pangolin Optimization for Cross-Domain Plant Disease Recognition and Severity Estimation",
+      "year": 2026,
+      "cited_by": 0,
+      "has_abstract": true,
+      "abstract_len": 1340
+    },
+    {
+      "doi": "10.5281/zenodo.23347918",
+      "title": "Title: Code and results for \"Separating Acquisition Shift from Disease Novelty in Open-Set Plant Disease Recognition\"",
+      "year": 2026,
+      "cited_by": 0,
+      "has_abstract": true,
+      "abstract_len": 984
+    },
+    {
+      "doi": "10.1016/j.array.2026.101348",
+      "title": "Architecture-oriented benchmarking and weighted ensemble learning for multi-class plant disease classification",
+      "year": 2026,
+      "cited_by": 0,
+      "has_abstract": true,
+      "abstract_len": 2651
+    }
+  ],
+  "L2_top50_by_citations": [
+    {
+      "doi": "10.1109/access.2023.3263042",
+      "title": "FieldPlant: A Dataset of Field Plant Images for Plant Disease Detection and Classification With Deep Learning",
+      "year": 2023,
+      "cited_by": 292,
+      "has_abstract": true,
+      "abstract_len": 1647
+    },
+    {
+      "doi": "10.1109/access.2023.3324722",
+      "title": "Machine Learning and Deep Learning for Plant Disease Classification and Detection",
+      "year": 2023,
+      "cited_by": 184,
+      "has_abstract": true,
+      "abstract_len": 1322
+    },
+    {
+      "doi": "10.1109/access.2023.3240100",
+      "title": "Toward Generalization of Deep Learning-Based Plant Disease Identification Under Controlled and Field Conditions",
+      "year": 2023,
+      "cited_by": 121,
+      "has_abstract": true,
+      "abstract_len": 2032
+    },
+    {
+      "doi": "10.1016/j.compag.2024.108812",
+      "title": "Plant disease recognition in a low data scenario using few-shot learning",
+      "year": 2024,
+      "cited_by": 119,
+      "has_abstract": true,
+      "abstract_len": 2358
+    },
+    {
+      "doi": "10.34133/plantphenomics.0038",
+      "title": "From Laboratory to Field: Unsupervised Domain Adaptation for Plant Disease Recognition in the Wild",
+      "year": 2023,
+      "cited_by": 91,
+      "has_abstract": true,
+      "abstract_len": 1997
+    },
+    {
+      "doi": "10.3389/fpls.2024.1382802",
+      "title": "Tomato leaf disease detection based on attention mechanism and multi-scale feature fusion",
+      "year": 2024,
+      "cited_by": 89,
+      "has_abstract": true,
+      "abstract_len": 1729
+    },
+    {
+      "doi": "10.1145/3639816",
+      "title": "Deep Learning for Plant Identification and Disease Classification from Leaf Images: Multi-prediction Approaches",
+      "year": 2024,
+      "cited_by": 87,
+      "has_abstract": true,
+      "abstract_len": 1947
+    },
+    {
+      "doi": "10.1038/s41598-024-66543-7",
+      "title": "PND-Net: plant nutrition deficiency and disease classification using graph convolutional network",
+      "year": 2024,
+      "cited_by": 86,
+      "has_abstract": true,
+      "abstract_len": 2403
+    },
+    {
+      "doi": "10.1109/iccmc51019.2021.9418042",
+      "title": "Plant Leaf Disease Recognition Using Fastai Image Classification",
+      "year": 2021,
+      "cited_by": 77,
+      "has_abstract": true,
+      "abstract_len": 1030
+    },
+    {
+      "doi": "10.3389/fpls.2024.1514832",
+      "title": "SerpensGate-YOLOv8: an enhanced YOLOv8 model for accurate plant disease detection",
+      "year": 2025,
+      "cited_by": 70,
+      "has_abstract": true,
+      "abstract_len": 1302
+    },
+    {
+      "doi": "10.1016/j.cpb.2025.100459",
+      "title": "RTR_Lite_MobileNetV2: A lightweight and efficient model for plant disease detection and classification",
+      "year": 2025,
+      "cited_by": 66,
+      "has_abstract": true,
+      "abstract_len": 2168
+    },
+    {
+      "doi": "10.34133/plantphenomics.0062",
+      "title": "Knowledge Distillation Facilitates the Lightweight and Efficient Plant Diseases Detection Model",
+      "year": 2023,
+      "cited_by": 59,
+      "has_abstract": true,
+      "abstract_len": 1644
+    },
+    {
+      "doi": "10.3389/fpls.2025.1522985",
+      "title": "Plant disease classification in the wild using vision transformers and mixture of experts",
+      "year": 2025,
+      "cited_by": 48,
+      "has_abstract": true,
+      "abstract_len": 1840
+    },
+    {
+      "doi": "10.3389/fpls.2024.1493322",
+      "title": "Deep learning networks-based tomato disease and pest detection: a first review of research studies using real field datasets",
+      "year": 2024,
+      "cited_by": 46,
+      "has_abstract": true,
+      "abstract_len": 1492
+    },
+    {
+      "doi": "10.1109/access.2024.3433495",
+      "title": "Segment Anything Model and Fully Convolutional Data Description for Plant Multi-Disease Detection on Field Images",
+      "year": 2024,
+      "cited_by": 45,
+      "has_abstract": true,
+      "abstract_len": 1485
+    },
+    {
+      "doi": "10.1109/iccsce58721.2023.10237169",
+      "title": "Plant Disease Detection and Segmentation using End-to-End YOLOv8: A Comprehensive Approach",
+      "year": 2023,
+      "cited_by": 42,
+      "has_abstract": true,
+      "abstract_len": 1598
+    },
+    {
+      "doi": "10.1016/j.cpb.2025.100437",
+      "title": "Precision diagnosis of tomato diseases for sustainable agriculture through deep learning approach with hybrid data augmentation",
+      "year": 2025,
+      "cited_by": 41,
+      "has_abstract": true,
+      "abstract_len": 2121
+    },
+    {
+      "doi": "10.3390/agriculture12091499",
+      "title": "Multi-Granularity Feature Aggregation with Self-Attention and Spatial Reasoning for Fine-Grained Crop Disease Classification",
+      "year": 2022,
+      "cited_by": 40,
+      "has_abstract": true,
+      "abstract_len": 1513
+    },
+    {
+      "doi": "10.13164/mendel.2022.1.055",
+      "title": "Color-Aware Two-Branch DCNN for Efficient Plant Disease Classification",
+      "year": 2022,
+      "cited_by": 33,
+      "has_abstract": true,
+      "abstract_len": 748
+    },
+    {
+      "doi": "10.3390/math10173091",
+      "title": "Deep Learning-Based Plant-Image Classification Using a Small Training Dataset",
+      "year": 2022,
+      "cited_by": 31,
+      "has_abstract": true,
+      "abstract_len": 1437
+    },
+    {
+      "doi": "10.1109/iccisc52257.2021.9484957",
+      "title": "Plant Disease Detection using CNN and Transfer Learning",
+      "year": 2021,
+      "cited_by": 29,
+      "has_abstract": true,
+      "abstract_len": 1554
+    },
+    {
+      "doi": "10.3390/agriengineering7050159",
+      "title": "A Robust Ensemble Model for Plant Disease Detection Using Deep Learning Architectures",
+      "year": 2025,
+      "cited_by": 26,
+      "has_abstract": true,
+      "abstract_len": 1545
+    },
+    {
+      "doi": "10.3390/app13074348",
+      "title": "IBSA_Net: A Network for Tomato Leaf Disease Identification Based on Transfer Learning with Small Samples",
+      "year": 2023,
+      "cited_by": 25,
+      "has_abstract": true,
+      "abstract_len": 1256
+    },
+    {
+      "doi": "10.1038/s41598-025-08673-0",
+      "title": "ST-CFI: Swin Transformer with convolutional feature interactions for identifying plant diseases",
+      "year": 2025,
+      "cited_by": 22,
+      "has_abstract": true,
+      "abstract_len": 2046
+    },
+    {
+      "doi": "10.1109/fuzz52849.2023.10309803",
+      "title": "Explainable AI for Deep Learning Based Potato Leaf Disease Detection",
+      "year": 2023,
+      "cited_by": 22,
+      "has_abstract": true,
+      "abstract_len": 954
+    },
+    {
+      "doi": "10.3390/electronics14173410",
+      "title": "A Unified Self-Supervised Framework for Plant Disease Detection on Laboratory and In-Field Images",
+      "year": 2025,
+      "cited_by": 20,
+      "has_abstract": true,
+      "abstract_len": 1692
+    },
+    {
+      "doi": "10.1109/icar58858.2023.10436499",
+      "title": "Early and Accurate Detection of Tomato Leaf Diseases Using TomFormer",
+      "year": 2023,
+      "cited_by": 18,
+      "has_abstract": true,
+      "abstract_len": 1743
+    },
+    {
+      "doi": "10.1109/cises58720.2023.10183522",
+      "title": "Detection of Plant Disease and Pests using Coherent Deep Learning Algorithms",
+      "year": 2023,
+      "cited_by": 16,
+      "has_abstract": true,
+      "abstract_len": 1238
+    },
+    {
+      "doi": "10.1109/tafe.2024.3466561",
+      "title": "RAFA-Net: Region Attention Network for Food Items and Agricultural Stress Recognition",
+      "year": 2024,
+      "cited_by": 16,
+      "has_abstract": true,
+      "abstract_len": 1694
+    },
+    {
+      "doi": "10.1007/s10462-025-11323-6",
+      "title": "A lightweight few-shot learning model for crop pest and disease identification",
+      "year": 2025,
+      "cited_by": 15,
+      "has_abstract": true,
+      "abstract_len": 1329
+    },
+    {
+      "doi": "10.1109/wincom62286.2024.10656918",
+      "title": "Evaluating the Performance of YOLO Object Detectors for Plant Disease Detection",
+      "year": 2024,
+      "cited_by": 13,
+      "has_abstract": true,
+      "abstract_len": 1132
+    },
+    {
+      "doi": "10.1109/access.2025.3578486",
+      "title": "Plant Disease Detection Using an Innovative Swin-Axial Transformer",
+      "year": 2025,
+      "cited_by": 12,
+      "has_abstract": true,
+      "abstract_len": 1877
+    },
+    {
+      "doi": "10.1109/iccvw60793.2023.00061",
+      "title": "A new large dataset and a transfer learning methodology for plant phenotyping in Vertical Farms",
+      "year": 2023,
+      "cited_by": 10,
+      "has_abstract": true,
+      "abstract_len": 1374
+    },
+    {
+      "doi": "10.21015/vtse.v12i2.1869",
+      "title": "Efficient Real-Time Detection of Plant Leaf Diseases Using YOLOv8 and Raspberry Pi",
+      "year": 2024,
+      "cited_by": 7,
+      "has_abstract": true,
+      "abstract_len": 1009
+    },
+    {
+      "doi": "10.1186/s12870-025-07815-w",
+      "title": "Towards smart farming: a real-time diagnosis system for strawberry foliar diseases using deep learning",
+      "year": 2025,
+      "cited_by": 7,
+      "has_abstract": true,
+      "abstract_len": 2167
+    },
+    {
+      "doi": "10.1002/ece3.72823",
+      "title": "A Detection Method of Pine Wilt Disease Based on Improved YOLOv11 With UAV Remote Sensing Images",
+      "year": 2025,
+      "cited_by": 7,
+      "has_abstract": true,
+      "abstract_len": 1288
+    },
+    {
+      "doi": "10.1038/s41598-026-45464-7",
+      "title": "Advancing plant disease classification using an attention-based CNN for intra-dataset and cross- dataset training",
+      "year": 2026,
+      "cited_by": 7,
+      "has_abstract": true,
+      "abstract_len": 1780
+    },
+    {
+      "doi": "10.1109/access.2025.3648004",
+      "title": "Hierarchical Multi-Stage Framework for Robust and Explainable Tomato Leaf Disease Identification",
+      "year": 2025,
+      "cited_by": 6,
+      "has_abstract": true,
+      "abstract_len": 1578
+    },
+    {
+      "doi": "10.1134/s1054661825700087",
+      "title": "Recognizing Plants and Their Diseases: Benchmarks for Multiclass and Multilabel Classification",
+      "year": 2025,
+      "cited_by": 5,
+      "has_abstract": true,
+      "abstract_len": 944
+    },
+    {
+      "doi": "10.1109/ecti-con54298.2022.9795496",
+      "title": "EfficientNet based Convolutional Neural Network for Visual Plant Disease Detection",
+      "year": 2022,
+      "cited_by": 5,
+      "has_abstract": true,
+      "abstract_len": 644
+    },
+    {
+      "doi": "10.1038/s41598-026-38476-w",
+      "title": "A wavelet-based frequency-domain approach for accurate multi-crop disease detection",
+      "year": 2026,
+      "cited_by": 4,
+      "has_abstract": true,
+      "abstract_len": 1482
+    },
+    {
+      "doi": "10.1007/s43926-026-00310-0",
+      "title": "Evaluation of lightweight and efficient deep learning models for plant disease classification",
+      "year": 2026,
+      "cited_by": 4,
+      "has_abstract": true,
+      "abstract_len": 1994
+    },
+    {
+      "doi": "10.1145/3493700.3493719",
+      "title": "SEMFD-Net : A Stacked Ensemble for Multiple Foliar Disease Classification",
+      "year": 2022,
+      "cited_by": 4,
+      "has_abstract": true,
+      "abstract_len": 1524
+    },
+    {
+      "doi": "10.1109/ijcnn54540.2023.10191302",
+      "title": "Multi-output Deep-Supervised Classifier Chains for Plant Pathology",
+      "year": 2023,
+      "cited_by": 4,
+      "has_abstract": true,
+      "abstract_len": 1350
+    },
+    {
+      "doi": "10.1109/icaic60265.2024.10433841",
+      "title": "Addressing Data Imbalance in Plant Disease Recognition through Contrastive Learning",
+      "year": 2024,
+      "cited_by": 4,
+      "has_abstract": true,
+      "abstract_len": 1199
+    },
+    {
+      "doi": "10.1109/iceccme57830.2023.10252315",
+      "title": "Lightweight Custom CNNs Take on Corn Leaf Disease: Deep Learning for Plant Pathology",
+      "year": 2023,
+      "cited_by": 4,
+      "has_abstract": true,
+      "abstract_len": 1509
+    },
+    {
+      "doi": "10.3390/agriculture16080875",
+      "title": "Precise Identification of Tomato Leaf Diseases: A VMamba-FCS Classification Model Based on Multi-Mechanism Synergistic Enhancement",
+      "year": 2026,
+      "cited_by": 3,
+      "has_abstract": true,
+      "abstract_len": 1755
+    },
+    {
+      "doi": "10.1109/incet57972.2023.10170673",
+      "title": "Comparative Analysis of Convolutional Neural Network Techniques for Plant Disease Detection",
+      "year": 2023,
+      "cited_by": 3,
+      "has_abstract": true,
+      "abstract_len": 787
+    },
+    {
+      "doi": "10.3390/agronomy14081729",
+      "title": "PMLPNet: Classifying Multi-Class Pests in Wild Environment via a Novel Convolutional Neural Network",
+      "year": 2024,
+      "cited_by": 3,
+      "has_abstract": true,
+      "abstract_len": 1312
+    },
+    {
+      "doi": "10.1109/icvadv63329.2025.10961482",
+      "title": "Multi-Model Deep Learning Framework for Plant Disease Detection and Classification using YOLOv5, Xception, and DenseNet",
+      "year": 2025,
+      "cited_by": 3,
+      "has_abstract": true,
+      "abstract_len": 1085
+    }
+  ]
+}

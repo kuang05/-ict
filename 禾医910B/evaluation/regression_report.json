@@ -1,0 +1,77 @@
+{
+  "ts": "2026-10-17 02:10:44",
+  "steps": [
+    {
+      "name": "单元测试",
+      "code": 0,
+      "secs": 78.9,
+      "tail": [
+        "................................................                         [100%]",
+        "48 passed in 75.45s (0:01:15)"
+      ]
+    },
+    {
+      "name": "检索评测",
+      "code": 0,
+      "secs": 22.7,
+      "tail": [
+        "{",
+        "  \"n_cases\": 30,",
+        "  \"recall@3\": 1.0,",
+        "  \"MRR\": 0.9667,",
+        "  \"benchmark_ref\": \"agri-rag-agent: Hybrid Recall@3=1.000, MRR=0.944 (30条标注用例)\"",
+        "}"
+      ]
+    },
+    {
+      "name": "LLM回归",
+      "code": 0,
+      "secs": 520.9,
+      "tail": [
+        "  },",
+        "  \"antihallucination\": {",
+        "    \"n\": 10,",
+        "    \"avg_token_f1\": 0.9736",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "name": "KB缺口审计",
+      "code": 0,
+      "secs": 18.8,
+      "tail": [
+        "[audit] WRONG 用例 3 个 -> 候选 2 项",
+        "[audit] 覆盖病害 2 个 -> C:\\Users\\27740\\Desktop\\华为ICT\\new\\docs\\KB补充候选清单.md"
+      ]
+    }
+  ],
+  "metrics": {
+    "llm_judge_result.json": {
+      "n": 44,
+      "summary": {
+        "qa": {
+          "n": 14,
+          "avg_token_f1": 0.6069
+        },
+        "diagnose": {
+          "n": 12,
+          "avg_token_f1": 0.6493
+        },
+        "escalation": {
+          "n": 8,
+          "avg_token_f1": 0.6483
+        },
+        "antihallucination": {
+          "n": 10,
+          "avg_token_f1": 0.9736
+        }
+      }
+    },
+    "retrieval_eval_result.json": {
+      "n_cases": 30,
+      "recall@3": 1.0,
+      "MRR": 0.9667
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "protocol": "已知=pv_v3 test 452（同域真实类）；未知=Saon110 香蕉/花椰菜 780 张（真实田间、完全不在 27 类）",
+  "known_test": {
+    "n": 452,
+    "mean_sim": 0.7087,
+    "p5": 0.4504,
+    "p1": 0.3992
+  },
+  "ood_field": {
+    "n": 780,
+    "mean_sim": 0.4604,
+    "p50": 0.46
+  },
+  "sweep": {
+    "0.40": {
+      "ood_detect": 0.265,
+      "id_reject": 0.011
+    },
+    "0.45": {
+      "ood_detect": 0.522,
+      "id_reject": 0.049
+    },
+    "0.50": {
+      "ood_detect": 0.726,
+      "id_reject": 0.106
+    },
+    "0.55": {
+      "ood_detect": 0.862,
+      "id_reject": 0.19
+    },
+    "0.60": {
+      "ood_detect": 0.922,
+      "id_reject": 0.272
+    },
+    "0.65": {
+      "ood_detect": 0.955,
+      "id_reject": 0.369
+    },
+    "0.70": {
+      "ood_detect": 0.986,
+      "id_reject": 0.471
+    },
+    "0.75": {
+      "ood_detect": 0.996,
+      "id_reject": 0.555
+    }
+  },
+  "selected_under_10pct_reject": {
+    "thr": "0.50",
+    "ood_detect": 0.726,
+    "id_reject": 0.106
+  },
+  "critical_finding": "阈值 0.40 是在 PlantVillage 同域未知类上选的（那里检出 89.5%），但真实田间未知类的相似度分布（mean 0.460）与已知类 p5（0.450）几乎重叠，导致同一阈值下真实田间检出仅 26.5% —— 同域 OOD 高估真实能力 63.0pp。",
+  "source_log": "/tmp/oths2.log (train_field pipeline)"
+}

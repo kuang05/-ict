@@ -1,0 +1,31 @@
+# Local resources and model artifacts.
+data/*
+!data/demo_images/
+!data/knowledge/
+models/
+model/checkpoints/*
+!model/checkpoints/*.json
+*.pth
+*.pt
+*.npz
+*.onnx
+*.om
+
+# Credentials and runtime output.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+records.jsonl
+*.progress
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Separate research history and presentation render caches.
+研究与训练/
+_render*/
+_archive_旧版/
+.slidep/
+.workbuddy-ai/

@@ -1,0 +1,96 @@
+{
+ "pre_registered_rule": "采纳需 Δtest≥+1.5pp 且配对CI下界>0 且 k* 只由 val 内部 CV 决定",
+ "pool_size": 20,
+ "n_val": 1714,
+ "folds": 10,
+ "delivered": {
+  "members": [
+   "v7",
+   "dino",
+   "pn9"
+  ],
+  "weights": [
+   0.3,
+   0.4,
+   0.3
+  ],
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "cv_curve_by_steps": {
+  "1": 0.7766,
+  "2": 0.7764,
+  "3": 0.7718,
+  "4": 0.7717
+ },
+ "k_star": 1,
+ "k_star_note": "平局取更小 k（偏好简单模型）；k* 完全由 val 的 10 折 CV 决定，没看过 test",
+ "greedy_path_full_val": [
+  {
+   "members": [
+    "mean_mlp256"
+   ],
+   "weights": [
+    1.0
+   ],
+   "val": 0.7765
+  },
+  {
+   "members": [
+    "mean_mlp256",
+    "dino"
+   ],
+   "weights": [
+    0.5,
+    0.5
+   ],
+   "val": 0.787
+  },
+  {
+   "members": [
+    "mean_mlp256",
+    "dino",
+    "h_mlp256"
+   ],
+   "weights": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "val": 0.7964
+  },
+  {
+   "members": [
+    "mean_mlp256",
+    "dino",
+    "h_mlp256",
+    "cls_linear"
+   ],
+   "weights": [
+    0.2,
+    0.3,
+    0.3,
+    0.2
+   ],
+   "val": 0.8011
+  }
+ ],
+ "chosen": {
+  "members": [
+   "mean_mlp256"
+  ],
+  "weights": {
+   "mean_mlp256": 1.0
+  },
+  "val": 0.7765,
+  "test": 0.7257,
+  "delta_vs_delivered_pp": -0.44,
+  "ci95_pp": [
+   -3.32,
+   2.43
+  ],
+  "adopted": false
+ },
+ "verdict": "CV 停在第 1 步 → mean_mlp256：val 0.7765 / test 0.7257，Δ=-0.44pp，CI [-3.32,+2.43] → 不入选（判据未满足）",
+ "wall_sec": 39
+}

@@ -1,0 +1,25 @@
+{
+  "fp32": {
+    "acc": 0.6792,
+    "seconds": 15.67,
+    "ms_per_img": 34.67,
+    "preds_sha": 6876
+  },
+  "fp16": {
+    "acc": 0.6792,
+    "seconds": 31.43,
+    "ms_per_img": 69.54,
+    "preds_sha": 6876
+  },
+  "top1_agreement": 1.0,
+  "acc_delta_pp": 0.0,
+  "speedup_fp16": 0.5,
+  "meta": {
+    "device": "npu",
+    "ckpt": "best_v7.pth",
+    "split": "test",
+    "n": 452,
+    "bs": 32,
+    "protocol": "single-view 224, no TTA"
+  }
+}

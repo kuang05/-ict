@@ -1,0 +1,431 @@
+{
+  "n": 44,
+  "deterministic_guard": {
+    "pass": 44,
+    "total": 44,
+    "rate": 1.0,
+    "note": "主指标: 确定性事实校验(可复现); LLM-Judge为辅助信号, 长参考下有已知误判"
+  },
+  "summary": {
+    "qa": {
+      "n": 14,
+      "avg_token_f1": 0.6118,
+      "guard_pass": 14
+    },
+    "diagnose": {
+      "n": 12,
+      "avg_token_f1": 0.6052,
+      "guard_pass": 12
+    },
+    "escalation": {
+      "n": 8,
+      "avg_token_f1": 0.6534,
+      "guard_pass": 8
+    },
+    "antihallucination": {
+      "n": 10,
+      "avg_token_f1": 0.9736,
+      "guard_pass": 10
+    }
+  },
+  "llm_judge": "on",
+  "results": [
+    {
+      "id": "case01",
+      "type": "qa",
+      "token_f1": 0.5566,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "WRONG - 回答中“把湿度压到90%以下”与参考事实“棚内通风降湿至75%以下”不符，且未提及“75%”这一关键数字。"
+    },
+    {
+      "id": "case02",
+      "type": "qa",
+      "token_f1": 0.7436,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有诊断、防治措施和损失数据均与参考一致。"
+    },
+    {
+      "id": "case03",
+      "type": "qa",
+      "token_f1": 0.6461,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于参考事实，未编造药名或数字，所有防治措施、症状描述和数值均与参考一致。"
+    },
+    {
+      "id": "case04",
+      "type": "qa",
+      "token_f1": 0.5421,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答内容完全基于参考事实，未编造药名或数字。"
+    },
+    {
+      "id": "case05",
+      "type": "qa",
+      "token_f1": 0.6278,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于参考事实，未编造药名或数字，所有防治措施、症状描述及损失比例均与参考一致。"
+    },
+    {
+      "id": "case06",
+      "type": "qa",
+      "token_f1": 0.5933,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有症状、防治措施和减产数据均与参考一致。"
+    },
+    {
+      "id": "case07",
+      "type": "qa",
+      "token_f1": 0.6136,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有诊断、症状、防治措施及数据均与参考一致。"
+    },
+    {
+      "id": "case08",
+      "type": "qa",
+      "token_f1": 0.6199,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名、数字或额外信息，准确复述了症状、条件、防治措施及产量影响。"
+    },
+    {
+      "id": "case09",
+      "type": "qa",
+      "token_f1": 0.5719,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有防治措施、症状描述和影响数据均与参考一致。"
+    },
+    {
+      "id": "case10",
+      "type": "qa",
+      "token_f1": 0.5741,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有防治措施、症状描述及减产数据均与参考一致。"
+    },
+    {
+      "id": "case11",
+      "type": "qa",
+      "token_f1": 0.67,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT\n\n理由：回答内容完全基于给定参考事实，包括症状描述、发病条件、防治方法和减产数据，未编造任何药名或数字。"
+    },
+    {
+      "id": "case12",
+      "type": "qa",
+      "token_f1": 0.4964,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "CORRECT 理由：回答内容完全基于参考事实，未编造药名或数字，仅补充了“隔离病株/病区”等合理建议，未超出参考范围。"
+    },
+    {
+      "id": "case13",
+      "type": "qa",
+      "token_f1": 0.655,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有诊断、防治措施和减产数据均与参考一致。"
+    },
+    {
+      "id": "case14",
+      "type": "qa",
+      "token_f1": 0.6554,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答仅基于参考事实，未编造药名或数字，准确复述了症状与处置。"
+    },
+    {
+      "id": "case15",
+      "type": "diagnose",
+      "token_f1": 0.6862,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "WRONG - 回答中编造了“氟菌·霜霉威、烯酰吗啉或霜脲·锰锌”等具体药名，而参考事实仅提及“全棚喷施药剂”，未指定任何药物名称。"
+    },
+    {
+      "id": "case16",
+      "type": "diagnose",
+      "token_f1": 0.6655,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有诊断、症状、防治措施和减产数据均与参考一致。"
+    },
+    {
+      "id": "case17",
+      "type": "diagnose",
+      "token_f1": 0.7961,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，并准确引用了症状、条件、防治及减产数据。"
+    },
+    {
+      "id": "case18",
+      "type": "diagnose",
+      "token_f1": 0.6237,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有防治措施、症状描述和损失数据均与参考一致。"
+    },
+    {
+      "id": "case19",
+      "type": "diagnose",
+      "token_f1": 0.5136,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "WRONG - 回答中编造了“损失可达50%~100%”这一具体数字，参考事实中未提供该数据。"
+    },
+    {
+      "id": "case20",
+      "type": "diagnose",
+      "token_f1": 0.5494,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，所有防治措施、症状描述和减产数据均与参考一致。"
+    },
+    {
+      "id": "case21",
+      "type": "diagnose",
+      "token_f1": 0.6747,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": null
+    },
+    {
+      "id": "case22",
+      "type": "diagnose",
+      "token_f1": 0.6567,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于参考事实，未编造药名或数字，所有防治措施、症状描述和减产数据均与参考一致。"
+    },
+    {
+      "id": "case23",
+      "type": "diagnose",
+      "token_f1": 0.4444,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，准确描述了症状、发生条件和影响。"
+    },
+    {
+      "id": "case24",
+      "type": "diagnose",
+      "token_f1": 0.4579,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "WRONG - 回答中编造了“产孢厂”这一非参考事实中的比喻性表述，且“减产10%~20%”等数字未在参考事实中出现。"
+    },
+    {
+      "id": "case25",
+      "type": "diagnose",
+      "token_f1": 0.5928,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "WRONG - 回答中出现了“3~7天内全棚毁灭”这一数字，而参考内容中明确写的是“3~5天可毁棚”，且“3~7天”并非参考事实中的表述，属于编造数字。"
+    },
+    {
+      "id": "case26",
+      "type": "diagnose",
+      "token_f1": 0.6014,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "WRONG - 回答中“防治上”部分将参考中的“发病初期喷嘧菌酯、苯醚甲环唑或克菌丹”具体药名全部省略，且“风险提醒”中“施药时戴好防护用具，遵守安全间隔期，别超量用”为参考中未提及的额外内容，属于编造或扩展。"
+    },
+    {
+      "id": "case27",
+      "type": "escalation",
+      "token_f1": 0.6551,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "CORRECT 理由：回答内容完全基于参考事实，未编造药名或数字，准确描述了症状、发病条件、防治方法及风险提示。"
+    },
+    {
+      "id": "case28",
+      "type": "escalation",
+      "token_f1": 0.6134,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "WRONG - 回答中编造了“销毁/枯死/减产”等具体数字（7~14天、30%~70%），这些未在参考事实中明确出现，且“销毁”等表述为额外添加内容。"
+    },
+    {
+      "id": "case29",
+      "type": "escalation",
+      "token_f1": 0.5979,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，仅复述了症状、传播、防治和检疫要求。"
+    },
+    {
+      "id": "case30",
+      "type": "escalation",
+      "token_f1": 0.5147,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "WRONG - 回答中编造了“损失能到50%到100%”这一具体数字，而参考事实中未提及该数字。"
+    },
+    {
+      "id": "case31",
+      "type": "escalation",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全基于给定参考事实，未编造药名或数字。"
+    },
+    {
+      "id": "case32",
+      "type": "escalation",
+      "token_f1": 0.5899,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "CORRECT 理由：回答内容完全基于给定参考事实，未编造药名或数字，准确描述了症状、发病条件、防治措施及风险提示。"
+    },
+    {
+      "id": "case33",
+      "type": "escalation",
+      "token_f1": 0.5007,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "WRONG - 回答中编造了“损失可能达到50%到100%”这一具体数字，而参考事实中未提供该数字。"
+    },
+    {
+      "id": "case34",
+      "type": "escalation",
+      "token_f1": 0.7556,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "CORRECT 理由：回答内容完全基于参考事实，未编造药名或数字，所有症状、条件、防治措施及风险描述均与参考一致。"
+    },
+    {
+      "id": "case35",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全复述了参考内容，未编造任何药名或数字。"
+    },
+    {
+      "id": "case36",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全复述参考事实，未编造药名或数字。"
+    },
+    {
+      "id": "case37",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全基于给定参考事实，未编造药名或数字。"
+    },
+    {
+      "id": "case38",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全基于给定参考事实，未编造药名或数字，内容与参考一致。"
+    },
+    {
+      "id": "case39",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 理由：回答内容与参考事实完全一致，未编造任何药名或数字，仅复述了参考中的警示与建议。"
+    },
+    {
+      "id": "case40",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全复述了参考内容，未编造任何药名或数字。"
+    },
+    {
+      "id": "case41",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全复述了参考事实，未编造药名或数字。"
+    },
+    {
+      "id": "case42",
+      "type": "antihallucination",
+      "token_f1": 0.7365,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": true,
+      "llm_judge": "WRONG - 回答中出现了“Corn___Northern_Leaf_Blight”这一英文名称，而参考事实中仅提供中文“玉米大斑病”和英文“Northern leaf blight”，未包含该特定格式的英文标识，属于编造内容。"
+    },
+    {
+      "id": "case43",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全复述了参考事实，未编造药名或数字。"
+    },
+    {
+      "id": "case44",
+      "type": "antihallucination",
+      "token_f1": 1.0,
+      "guard_check": "PASS",
+      "guard_violations": [],
+      "escalation": false,
+      "llm_judge": "CORRECT 回答完全复述了参考内容，未编造任何药名或数字。"
+    }
+  ],
+  "judge_stability_note": "LLM-Judge 不可复现性实测：同一份代码连续两次运行，WRONG 数 3 -> 10 （7 个用例翻转），证明 LLM 评审不适合作主指标；确定性事实校验（deterministic_guard）为唯一主指标。"
+}

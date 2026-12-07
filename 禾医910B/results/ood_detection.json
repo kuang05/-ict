@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "ckpt": "best_v7.pth",
+    "method": "max cosine sim to 27 class centers (2048-d avgpool)",
+    "note": "unknown classes = PlantVillage classes absent from the 27-class output space"
+  },
+  "id": {
+    "val": {
+      "mean": 0.6764,
+      "p5": 0.434
+    },
+    "test": {
+      "mean": 0.7087,
+      "p5": 0.4504
+    }
+  },
+  "thresholds": {
+    "0.35": {
+      "id_val_reject": 0.0006,
+      "id_test_reject": 0.0022,
+      "unknown_detect": 0.8746
+    },
+    "0.4": {
+      "id_val_reject": 0.0181,
+      "id_test_reject": 0.0111,
+      "unknown_detect": 0.895
+    },
+    "0.45": {
+      "id_val_reject": 0.0718,
+      "id_test_reject": 0.0487,
+      "unknown_detect": 0.9115
+    },
+    "0.5": {
+      "id_val_reject": 0.1628,
+      "id_test_reject": 0.1062,
+      "unknown_detect": 0.9249
+    },
+    "0.55": {
+      "id_val_reject": 0.262,
+      "id_test_reject": 0.1903,
+      "unknown_detect": 0.9356
+    },
+    "0.6": {
+      "id_val_reject": 0.3501,
+      "id_test_reject": 0.2721,
+      "unknown_detect": 0.9445
+    }
+  },
+  "unknown": {
+    "n": 480,
+    "mean": 0.1522,
+    "p50": 0.0485,
+    "p95": 0.6362
+  }
+}

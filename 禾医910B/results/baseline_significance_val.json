@@ -1,0 +1,24 @@
+{
+ "split": "val",
+ "caveat": "val 参与过选点，对融合方偏乐观；只作效应量第二证据，不替代 test",
+ "baseline_recorded_val_tta": 0.6599,
+ "fusion_recorded_val": 0.7841,
+ "baseline_val_repro": 0.6593,
+ "result": {
+  "n": 1714,
+  "fusion_val": 0.7841,
+  "baseline_val": 0.6593,
+  "delta_pp": 12.49,
+  "discordant": {
+   "ours_right_baseline_wrong": 275,
+   "ours_wrong_baseline_right": 61
+  },
+  "mcnemar_exact_p": 1.388e-33,
+  "boot_ci95_pp": [
+   10.5,
+   14.47
+  ],
+  "wall_sec": 706
+ },
+ "verdict": "val(1714) 上融合 vs 基线 +12.49pp、McNemar p=1.388e-33、CI [+10.50,+14.47]；与 test 的 +5.53pp/p=0.008 同向且 CI 更窄——注意 val 参与选点，这个数只用来确认量级，不用来替代 test"
+}

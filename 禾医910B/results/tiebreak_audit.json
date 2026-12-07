@@ -1,0 +1,52 @@
+{
+  "n_configs": 66,
+  "best_val_correct": 1344,
+  "best_val": 0.7841,
+  "n_ties": 1,
+  "tie_keys": [
+    [
+      0.3,
+      0.4,
+      0.3
+    ]
+  ],
+  "tie_test_values": [
+    0.7301
+  ],
+  "tie_test_range_pp": 0.0,
+  "note": "并列按**正确样本数**判定（整数），因此不存在浮点误差导致的假并列。",
+  "rule_A_closest_to_uniform": {
+    "w": [
+      0.3,
+      0.4,
+      0.3
+    ],
+    "val_correct": 1344,
+    "val": 0.7841,
+    "test": 0.7301
+  },
+  "rule_B_avg_weights": {
+    "w": [
+      0.3,
+      0.4,
+      0.3
+    ],
+    "val": 0.7841,
+    "test": 0.7301,
+    "note": "平均权重**不一定**仍在并列最优集里（这里是概率单纯形上的线性平均，val 可能略高或略低），故需实测。"
+  },
+  "rule_C_lexicographic": {
+    "w": [
+      0.3,
+      0.4,
+      0.3
+    ],
+    "val_correct": 1344,
+    "val": 0.7841,
+    "test": 0.7301
+  },
+  "recommended": "A",
+  "selection_rule_impact_pp": 0.0,
+  "recommendation": "并列时统一采用**规则 A（最接近均匀）**。理由：均匀权重无先验偏好、完全确定、可复现。当前并列组的 test 跨度 0.00pp，说明'选哪个'本身就值这个量级——因此任何报告都必须声明所用规则。",
+  "errors_detected": []
+}

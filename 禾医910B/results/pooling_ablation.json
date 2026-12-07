@@ -1,0 +1,54 @@
+{
+  "layer": 9,
+  "input_size": 518,
+  "modes": {
+    "mean": {
+      "val_mean": 0.7575,
+      "test_mean": 0.7087,
+      "val_seeds": [
+        0.755,
+        0.7579,
+        0.7596
+      ],
+      "test_seeds": [
+        0.708,
+        0.7058,
+        0.7124
+      ]
+    },
+    "mix": {
+      "val_mean": 0.7513,
+      "test_mean": 0.6954,
+      "val_seeds": [
+        0.7515,
+        0.752,
+        0.7503
+      ],
+      "test_seeds": [
+        0.6925,
+        0.6947,
+        0.6991
+      ],
+      "alpha": 0.6783
+    },
+    "attn": {
+      "val_mean": 0.7608,
+      "test_mean": 0.7043,
+      "val_seeds": [
+        0.7608,
+        0.762,
+        0.7596
+      ],
+      "test_seeds": [
+        0.7013,
+        0.708,
+        0.7035
+      ]
+    }
+  },
+  "best_by_test_observation": {
+    "mode": "mean",
+    "test": 0.7087
+  },
+  "best_by_val": "attn"
+}

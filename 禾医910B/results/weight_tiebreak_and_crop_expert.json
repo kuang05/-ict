@@ -1,0 +1,61 @@
+{
+  "tiebreak": {
+    "best_val": 0.7841,
+    "n_weight_configs_total": 66,
+    "n_ties_at_best_val": 1,
+    "tied_weights": [
+      [
+        0.3,
+        0.4,
+        0.3
+      ]
+    ],
+    "per_config_test": [
+      {
+        "weights": [
+          0.3,
+          0.4,
+          0.3
+        ],
+        "val": 0.7841,
+        "test": 0.7301
+      }
+    ],
+    "test_range": [
+      0.7301,
+      0.7301
+    ],
+    "test_spread_pp": 0.0
+  },
+  "soup": {
+    "val": 0.7841,
+    "test": 0.7301
+  },
+  "deployed_0.3_0.4_0.3": {
+    "val": 0.7841,
+    "test": 0.7301
+  },
+  "crop_marginal": {
+    "val": 0.9049,
+    "test": 0.9137
+  },
+  "crop_expert_linear": {
+    "val": 0.8495,
+    "val_avg3": 0.8466,
+    "test": 0.8783
+  },
+  "crop_expert_mlp256": {
+    "val": 0.8493,
+    "val_avg3": 0.8448,
+    "test": 0.8827
+  },
+  "crop_expert_mlp512": {
+    "val": 0.8501,
+    "val_avg3": 0.8489,
+    "test": 0.8827
+  },
+  "best_crop_posterior": {
+    "val": 0.9049,
+    "test": 0.9137
+  }
+}

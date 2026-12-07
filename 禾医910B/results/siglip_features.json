@@ -1,0 +1,17 @@
+{
+  "model": "google/siglip-base-patch16-224",
+  "size": 224,
+  "protocol": "官方 split；零样本用文本原型；探针只用 train",
+  "results": {
+    "linear_probe": {
+      "val": 0.4667,
+      "test": 0.4712,
+      "seeds_val": [
+        0.4662,
+        0.4667,
+        0.4667
+      ]
+    }
+  },
+  "note": "概率已存 results/_siglip_probs.npz，供融合实验使用"
+}

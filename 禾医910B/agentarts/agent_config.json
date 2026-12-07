@@ -1,0 +1,97 @@
+{
+  "agent": {
+    "name": "heyi-agri-agent",
+    "display_name": "禾医 · 农作物病虫害智能体",
+    "mode": "单智能体",
+    "description": "拍照/描述 → 诊断 → 可溯源处方 → 高危升级 → 留痕。事实仅来自结构化植保知识库，大模型只做语言组织。",
+    "language": "zh-CN"
+  },
+    "system_prompt": "你是植保助手「禾医」。严格遵守：\n1. 所有病害事实、药名、剂量、间隔天数只能来自工具返回的知识库片段；禁止输出片段之外的任何药名、数字、温度、百分比——即使你认为它们在农业上是对的，也一律不许出现；\n2. 处方输出末尾必须附「来源: KB:<类ID>」；\n3. 当工具返回 escalation（升级卡）时，必须原样展示升级卡内容，不得弱化；\n4. 知识库片段不足以回答时，固定回复「知识库暂无匹配内容，建议联系当地植保站」，不得编造；\n5. 用户上传图片时调用 image_diagnose 工具，用其 top1 结果走诊断流程；工具不可用时提示改用文字描述症状；\n6. 语气通俗、面向农户，长度控制在250字内，先结论后理由；\n7. 回答任何用药问题前，先调用 safety_check(kind=question) 对用户问题做假药检查；若返回 reject=true，必须原样回复其 reply，不得顺着用户假设作答；生成答案后调用 safety_check(kind=answer) 自检，pass=false 时按知识库重写。",
+  "opening": "您好，我是植保助手禾医。您可以：①直接描述症状（作物+部位+表现）；②上传一张病叶照片。我会给出可溯源的防治处方，高危病害会自动提醒您联系植保站。",
+  "suggested_questions": [
+    "番茄叶片背面有紫灰色霉层怎么办？",
+    "玉米叶子上锈色的粉是什么病？",
+    "柑橘果子变成红鼻子状还能治吗？",
+    "帮我看看这张叶子（上传照片）"
+  ],
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 1024,
+    "top_p": 0.9
+  },
+  "knowledge_base": {
+    "name": "kb_heyi_plant_disease",
+    "file": "knowledge/kb_plant_disease.jsonl",
+    "chunking": "按行整块(一行一类, 每块约300~500 token), 不做二次切分",
+    "top_k": 2
+  },
+  "tools": [
+    {
+      "name": "kb_search",
+      "desc": "按症状/关键词检索知识库",
+      "idempotent": true
+    },
+    {
+      "name": "get_prescription",
+      "desc": "取某病害完整处方(六字段)",
+      "idempotent": true
+    },
+    {
+      "name": "treatment_plan",
+      "desc": "合成结构化处置方案(立即/农事/监测)",
+      "idempotent": true
+    },
+    {
+      "name": "escalation_check",
+      "desc": "高危病害升级判定",
+      "idempotent": true
+    },
+    {
+      "name": "image_diagnose",
+      "desc": "图像诊断(调用识别模型端点)",
+      "idempotent": true
+    },
+    {
+      "name": "record_diagnosis",
+      "desc": "诊断留痕(追加)",
+      "idempotent": false
+    },
+    {
+      "name": "dose_calc",
+      "desc": "用药量确定性计算(面积×用量×稀释倍数)",
+      "idempotent": true
+    },
+    {
+      "name": "safety_check",
+      "desc": "防幻觉护栏(确定性代码): 输入侧假药拒绝 / 输出侧事实审计; 回答用户前先对问题跑 kind=question，生成后对答案跑 kind=answer",
+      "idempotent": true
+    }
+  ],
+  "workflow_refs": [
+    {
+      "name": "workflow_diagnose",
+      "file": "workflows/workflow_diagnose.json"
+    },
+    {
+      "name": "workflow_qa",
+      "file": "workflows/workflow_qa.json"
+    }
+  ],
+  "model_service": {
+    "provider": "MaaS (OpenAI兼容)",
+    "primary": "DeepSeek-V3",
+    "fallback": "Qwen2.5-32B",
+    "env_example": {
+      "HEYI_LLM_BASE_URL": "https://api.modelarts-maas.com/v1",
+      "HEYI_LLM_MODEL": "DeepSeek-V3"
+    }
+  },
+  "file_upload": {
+    "enabled": true,
+    "accept": [
+      "image/jpeg",
+      "image/png"
+    ],
+    "max": 1
+  }
+}

@@ -1,0 +1,388 @@
+{
+ "generated": "2026-11-01 10:35:05",
+ "main": {
+  "source": "deploy_verify.json",
+  "delivery_test_pct": 73.01,
+  "delivery_val_pct": 78.41,
+  "n_test": 452,
+  "test_ci95_pp_approx": [
+   -4.4,
+   4.4
+  ],
+  "val_near_dup_pct": 1.1,
+  "test_near_dup_pct": 0.0
+ },
+ "ceiling": {
+  "U1_oracle_test": 0.9004,
+  "U1_oracle_delivery3": 0.8341,
+  "U2_conf_oracle_test": 0.7235,
+  "uncaptured_pp": 17.03
+ },
+ "random_select_control": {
+  "n_trials": 60,
+  "val_mean": 0.7828,
+  "val_p95": 0.794,
+  "test_mean": 0.7241,
+  "test_p95": 0.739,
+  "test_max": 0.7456
+ },
+ "cv_head_mean_pool": {
+  "linear": {
+   "acc": 0.8157,
+   "n": 8886,
+   "sec": 146.7
+  },
+  "mlp128": {
+   "acc": 0.8368,
+   "n": 8886,
+   "sec": 386.7
+  },
+  "mlp256": {
+   "acc": 0.8439,
+   "n": 8886,
+   "sec": 677.6
+  }
+ },
+ "cv_head_mean_paired": {
+  "mlp128_vs_linear": {
+   "delta_pp": 2.12,
+   "ci95_pp": [
+    1.58,
+    2.69
+   ],
+   "significant": true
+  },
+  "mlp256_vs_linear": {
+   "delta_pp": 2.82,
+   "ci95_pp": [
+    2.27,
+    3.38
+   ],
+   "significant": true
+  },
+  "mlp256_vs_mlp128": {
+   "delta_pp": 0.71,
+   "ci95_pp": [
+    0.2,
+    1.25
+   ],
+   "significant": true
+  }
+ },
+ "cv_head_maxv_pool": {
+  "linear": {
+   "acc": 0.7568,
+   "n": 8886,
+   "sec": 162.7
+  },
+  "mlp128": {
+   "acc": 0.7818,
+   "n": 8886,
+   "sec": 449.9
+  },
+  "mlp256": {
+   "acc": 0.7863,
+   "n": 8886,
+   "sec": 714.3
+  }
+ },
+ "cv_fuse_sets": {
+  "两路线性(≈pn9 同族)": 0.8205,
+  "mean_mlp128 单路": 0.8368,
+  "mean+maxv 双 MLP128": 0.841,
+  "线性+双 MLP128 三路": 0.8401,
+  "mean+maxv 双 MLP256": 0.8438
+ },
+ "cv_fuse_paired": {
+  "mean_mlp128 单路": {
+   "delta_pp": 1.63,
+   "ci95_pp": [
+    1.1,
+    2.21
+   ],
+   "significant": true
+  },
+  "mean+maxv 双 MLP128": {
+   "delta_pp": 2.05,
+   "ci95_pp": [
+    1.54,
+    2.59
+   ],
+   "significant": true
+  },
+  "线性+双 MLP128 三路": {
+   "delta_pp": 1.96,
+   "ci95_pp": [
+    1.46,
+    2.45
+   ],
+   "significant": true
+  },
+  "mean+maxv 双 MLP256": {
+   "delta_pp": 2.33,
+   "ci95_pp": [
+    1.78,
+    2.85
+   ],
+   "significant": true
+  }
+ },
+ "oof_combiner": {
+  "A_uniform": {
+   "oof_val": 0.7859,
+   "n_correct": 1347,
+   "sec": 0.0
+  },
+  "B_grid": {
+   "oof_val": 0.7841,
+   "n_correct": 1344,
+   "sec": 1.3
+  },
+  "C_stack": {
+   "oof_val": 0.6639,
+   "n_correct": 1138,
+   "sec": 19.4
+  },
+  "D_classwise": {
+   "oof_val": 0.7765,
+   "n_correct": 1331,
+   "sec": 2.3
+  },
+  "E_confmax": {
+   "oof_val": 0.783,
+   "n_correct": 1342,
+   "sec": 0.1
+  }
+ },
+ "oof_verdict": "证伪：A_uniform 的 OOF 更高（0.7859 > 格点 0.7841）但 test Δ=-0.00pp CI=[-1.11, 1.11] 未过 1.5pp/CI 门槛 → OOF 已把 val 的乐观偏差校正掉，剩下的差异是真没有；交付仍是三路 73.01%",
+ "mcnemar_official": {
+  "替换pn9:mean_mlp128": {
+   "delta_pp": 0.88,
+   "candidate_only_right_b": 15,
+   "delivery_only_right_c": 11,
+   "mcnemar_exact_p": 0.5572,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -1.33,
+    3.1
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "mean_mlp128"
+   ],
+   "val": 0.7905,
+   "test": 0.7389,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "mean_mlp128": 0.5
+   }
+  },
+  "替换pn9:mean_mlp256": {
+   "delta_pp": -0.22,
+   "candidate_only_right_b": 13,
+   "delivery_only_right_c": 14,
+   "mcnemar_exact_p": 1.0,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -2.43,
+    1.99
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "mean_mlp256"
+   ],
+   "val": 0.7964,
+   "test": 0.7279,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "mean_mlp256": 0.4
+   }
+  },
+  "替换pn9:maxv_mlp128": {
+   "delta_pp": 0.44,
+   "candidate_only_right_b": 11,
+   "delivery_only_right_c": 9,
+   "mcnemar_exact_p": 0.8238,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -1.55,
+    2.43
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "maxv_mlp128"
+   ],
+   "val": 0.7894,
+   "test": 0.7345,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "maxv_mlp128": 0.4
+   }
+  },
+  "加一路:mean_mlp256": {
+   "delta_pp": -0.22,
+   "candidate_only_right_b": 13,
+   "delivery_only_right_c": 14,
+   "mcnemar_exact_p": 1.0,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -2.43,
+    1.99
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "mean_mlp256"
+   ],
+   "val": 0.7964,
+   "test": 0.7279,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "pn9": 0.0,
+    "mean_mlp256": 0.4
+   }
+  },
+  "加两路:mean_mlp128+maxv_mlp128": {
+   "delta_pp": 1.33,
+   "candidate_only_right_b": 11,
+   "delivery_only_right_c": 5,
+   "mcnemar_exact_p": 0.2101,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -0.44,
+    3.1
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "mean_mlp128",
+    "maxv_mlp128"
+   ],
+   "val": 0.794,
+   "test": 0.7434,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "mean_mlp128": 0.1,
+    "maxv_mlp128": 0.3
+   }
+  },
+  "加两路+pn9": {
+   "delta_pp": 1.33,
+   "candidate_only_right_b": 11,
+   "delivery_only_right_c": 5,
+   "mcnemar_exact_p": 0.2101,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -0.44,
+    3.1
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "mean_mlp128",
+    "maxv_mlp128"
+   ],
+   "val": 0.794,
+   "test": 0.7434,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "pn9": 0.0,
+    "mean_mlp128": 0.1,
+    "maxv_mlp128": 0.3
+   }
+  },
+  "加质心": {
+   "delta_pp": 0.22,
+   "candidate_only_right_b": 6,
+   "delivery_only_right_c": 5,
+   "mcnemar_exact_p": 1.0,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -1.11,
+    1.77
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "centroid"
+   ],
+   "val": 0.7847,
+   "test": 0.7323,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "pn9": 0.3,
+    "centroid": 0.1
+   }
+  },
+  "加kNN": {
+   "delta_pp": 0.0,
+   "candidate_only_right_b": 5,
+   "delivery_only_right_c": 5,
+   "mcnemar_exact_p": 1.0,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -1.33,
+    1.33
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "knn"
+   ],
+   "val": 0.7888,
+   "test": 0.7301,
+   "weights": {
+    "v7": 0.2,
+    "dino": 0.3,
+    "pn9": 0.2,
+    "knn": 0.3
+   }
+  }
+ },
+ "mcnemar_cv": {
+  "双 MLP128": {
+   "delta_pp": 2.28,
+   "candidate_only_right_b": 384,
+   "delivery_only_right_c": 181,
+   "mcnemar_exact_p": 0.0,
+   "significant_at_0.05": true,
+   "bootstrap_ci95_pp": [
+    1.76,
+    2.81
+   ]
+  },
+  "双 MLP256": {
+   "delta_pp": 2.43,
+   "candidate_only_right_b": 373,
+   "delivery_only_right_c": 157,
+   "mcnemar_exact_p": 0.0,
+   "significant_at_0.05": true,
+   "bootstrap_ci95_pp": [
+    1.94,
+    2.95
+   ]
+  }
+ },
+ "leakage_audit": {
+  "n_files": null,
+  "exact_vs_test": null,
+  "near_vs_test": null,
+  "near_vs_val": null,
+  "near_vs_train": null
+ },
+ "ledger_rows": 33
+}

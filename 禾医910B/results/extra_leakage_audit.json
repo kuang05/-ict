@@ -1,0 +1,384 @@
+{
+ "protocol": "SHA256 精确 + 16x16 灰度 dHash 感知近似(256bit)，源域 vs pd_v3 各 split",
+ "hamming_threshold": 12,
+ "sources": {
+  "pv_extra": {
+   "n": 18547,
+   "exact_dup": {
+    "train": {
+     "n": 0,
+     "examples": []
+    },
+    "val": {
+     "n": 0,
+     "examples": []
+    },
+    "test": {
+     "n": 0,
+     "examples": []
+    }
+   },
+   "near": {
+    "train": {
+     "n": 47,
+     "min_dist_median": 87.0,
+     "dist_hist_16": [
+      58,
+      14,
+      16,
+      162,
+      3502,
+      13449,
+      1346,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "examples": [
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (20).jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i1429_c0.jpg",
+       "hamming": 6
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (30).jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i329_c0.jpg",
+       "hamming": 5
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (31).jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i613_c0.jpg",
+       "hamming": 5
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (32).jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i980_c0.jpg",
+       "hamming": 6
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (46).jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i1489_c0.jpg",
+       "hamming": 2
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (47).jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i554_c0.jpg",
+       "hamming": 5
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (7).jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i538_c0.jpg",
+       "hamming": 2
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_100916.jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i538_c0.jpg",
+       "hamming": 1
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_100926.jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i554_c0.jpg",
+       "hamming": 3
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_100929.jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i1429_c0.jpg",
+       "hamming": 6
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_100958.jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i613_c0.jpg",
+       "hamming": 3
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_100960.jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i980_c0.jpg",
+       "hamming": 7
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_100989.jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i1489_c0.jpg",
+       "hamming": 4
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_114043.jpg",
+       "target": "pd_v3/train/Corn___Cercospora_leaf_spot Gray_leaf_spot/i329_c0.jpg",
+       "hamming": 4
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (11).jpg",
+       "target": "pd_v3/train/Corn___Common_rust/i285_c0.jpg",
+       "hamming": 8
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (1271).jpg",
+       "target": "pd_v3/train/Corn___Common_rust/i316_c0.jpg",
+       "hamming": 5
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (1279).jpg",
+       "target": "pd_v3/train/Corn___Common_rust/i932_c0.jpg",
+       "hamming": 8
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (1285).jpg",
+       "target": "pd_v3/train/Corn___Common_rust/i813_c0.jpg",
+       "hamming": 12
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (1288).jpg",
+       "target": "pd_v3/train/Corn___Common_rust/i212_c0.jpg",
+       "hamming": 6
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (1294).jpg",
+       "target": "pd_v3/train/Corn___Common_rust/i880_c0.jpg",
+       "hamming": 9
+      }
+     ]
+    },
+    "val": {
+     "n": 19,
+     "min_dist_median": 91.0,
+     "dist_hist_16": [
+      20,
+      9,
+      3,
+      61,
+      2083,
+      11732,
+      4639,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "examples": [
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (22).jpg",
+       "target": "pd_v3/val/Corn___Cercospora_leaf_spot Gray_leaf_spot/i345_c0.jpg",
+       "hamming": 5
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/Corn_Gray_Spot (570).jpg",
+       "target": "pd_v3/val/Corn___Cercospora_leaf_spot Gray_leaf_spot/i1760_c0.jpg",
+       "hamming": 7
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_100977.jpg",
+       "target": "pd_v3/val/Corn___Cercospora_leaf_spot Gray_leaf_spot/i1760_c0.jpg",
+       "hamming": 9
+      },
+      {
+       "src": "pv_extra/Corn___Cercospora_leaf_spot Gray_leaf_spot/hftr_114033.jpg",
+       "target": "pd_v3/val/Corn___Cercospora_leaf_spot Gray_leaf_spot/i345_c0.jpg",
+       "hamming": 7
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (1284).jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i717_c0.jpg",
+       "hamming": 12
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (1306).jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i837_c0.jpg",
+       "hamming": 6
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (28).jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i1287_c0.jpg",
+       "hamming": 1
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (29).jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i1287_c0.jpg",
+       "hamming": 1
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (43).jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i1687_c0.jpg",
+       "hamming": 12
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (50).jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i939_c0.jpg",
+       "hamming": 4
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (55).jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i811_c0.jpg",
+       "hamming": 2
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/Corn_Common_Rust (61).jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i1403_c0.jpg",
+       "hamming": 4
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/hftr_100022.jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i1287_c0.jpg",
+       "hamming": 2
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/hftr_100057.jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i837_c0.jpg",
+       "hamming": 6
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/hftr_100060.jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i1287_c0.jpg",
+       "hamming": 2
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/hftr_100068.jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i1687_c0.jpg",
+       "hamming": 11
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/hftr_113770.jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i1403_c0.jpg",
+       "hamming": 3
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/hftr_113779.jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i939_c0.jpg",
+       "hamming": 4
+      },
+      {
+       "src": "pv_extra/Corn___Common_rust/hftr_113790.jpg",
+       "target": "pd_v3/val/Corn___Common_rust/i811_c0.jpg",
+       "hamming": 1
+      }
+     ]
+    },
+    "test": {
+     "n": 0,
+     "min_dist_median": 94.0,
+     "dist_hist_16": [
+      0,
+      4,
+      6,
+      8,
+      1244,
+      9819,
+      7466,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    }
+   }
+  },
+  "pv_cap600": {
+   "n": 21523,
+   "exact_dup": {
+    "train": {
+     "n": 0,
+     "examples": []
+    },
+    "val": {
+     "n": 0,
+     "examples": []
+    },
+    "test": {
+     "n": 0,
+     "examples": []
+    }
+   },
+   "near": {
+    "train": {
+     "n": 0,
+     "min_dist_median": 88.0,
+     "dist_hist_16": [
+      0,
+      0,
+      7,
+      168,
+      3306,
+      16628,
+      1414,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    "val": {
+     "n": 0,
+     "min_dist_median": 92.0,
+     "dist_hist_16": [
+      0,
+      0,
+      1,
+      73,
+      1825,
+      13747,
+      5877,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    "test": {
+     "n": 0,
+     "min_dist_median": 95.0,
+     "dist_hist_16": [
+      0,
+      0,
+      0,
+      14,
+      1166,
+      10670,
+      9673,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    }
+   }
+  }
+ },
+ "targets_n": {
+  "train": 6720,
+  "val": 1714,
+  "test": 452
+ }
+}

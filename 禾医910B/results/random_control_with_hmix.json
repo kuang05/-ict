@@ -1,0 +1,40 @@
+{
+ "pool_size": 19,
+ "pool": [
+  "centroid",
+  "cls_linear",
+  "cls_mlp128",
+  "cls_mlp256",
+  "dino",
+  "h_mix",
+  "h_mix.keep",
+  "knn",
+  "maxv_linear",
+  "maxv_mlp128",
+  "maxv_mlp256",
+  "mean_linear",
+  "mean_mlp128",
+  "mean_mlp256",
+  "pn9",
+  "pnS518",
+  "res630",
+  "res756",
+  "v7"
+ ],
+ "n_draws": 600,
+ "selected": {
+  "val": 0.8022,
+  "test": 0.7456
+ },
+ "random_6member_control": {
+  "test_median": 0.7235,
+  "test_p75": 0.7323,
+  "test_p90": 0.7389,
+  "test_p95": 0.7412,
+  "test_max": 0.7566,
+  "val_median": 0.776,
+  "test_percentile_of_selected": 98.33
+ },
+ "note": "同一池子、同为 6 成员、Dirichlet 随机权重；与正式选择的唯一差别是权重与成员不是 val 选的",
+ "verdict": "val 选出的 .7456 落在随机 6 成员对照的第 98.3 百分位；高于 p95 → 选择带信息，Δ+1.55pp 主要是 452 张功效不足"
+}

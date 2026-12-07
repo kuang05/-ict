@@ -1,0 +1,981 @@
+{
+ "started": "2026-11-01 09:52:22",
+ "secs": 3.3,
+ "gates": {
+  "label_order_train": true,
+  "label_order_val": true,
+  "label_order_test": true,
+  "member_rows_match": true,
+  "fusion_reproduced": {
+   "val": 0.7841,
+   "test": 0.7301,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.4,
+    "pn9": 0.3
+   }
+  }
+ },
+ "delivery": {
+  "val": 0.7841,
+  "test": 0.7301,
+  "weights": {
+   "v7": 0.3,
+   "dino": 0.4,
+   "pn9": 0.3
+  }
+ },
+ "high_risk_classes_n": 5,
+ "healthy_classes_n": 10,
+ "protocol": "盈亏线 = 融合在带内的精度（不是 1−它）；δ 与选哪个仲裁器只看 val，test 用同一配置评一次作描述性对照；质心/先验只用 pd_v3/train",
+ "val": {
+  "split": "val",
+  "n": 1714,
+  "acc_fusion_full": 0.7841,
+  "d0.05": {
+   "band_n": 107,
+   "band_frac": 0.0624,
+   "fusion_acc_in_band": 0.3645,
+   "arbiter_break_even": 0.3645,
+   "arbiter_acc_needed_for_1p5pp": 0.6048,
+   "oracle_headroom_pp": 3.97,
+   "arbiters": {
+    "P0_融合top1": {
+     "acc_in_band": 0.3645,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b0/c0",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7841,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 33
+    },
+    "P1_成员多数票": {
+     "acc_in_band": 0.3178,
+     "beats_break_even": false,
+     "margin_pp": -4.67,
+     "mcnemar": "b11/c6",
+     "p_exact": 0.3323,
+     "full_split_acc": 0.7812,
+     "delta_pp_vs_fusion": -0.29,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 33
+    },
+    "P2_单成员最大置信": {
+     "acc_in_band": 0.3738,
+     "beats_break_even": true,
+     "margin_pp": 0.93,
+     "mcnemar": "b15/c16",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7847,
+     "delta_pp_vs_fusion": 0.06,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 33
+    },
+    "P3_层9质心": {
+     "acc_in_band": 0.3178,
+     "beats_break_even": false,
+     "margin_pp": -4.67,
+     "mcnemar": "b19/c14",
+     "p_exact": 0.4869,
+     "full_split_acc": 0.7812,
+     "delta_pp_vs_fusion": -0.29,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 33
+    },
+    "P4_v7特征质心": {
+     "acc_in_band": 0.3645,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b15/c15",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7841,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 33
+    },
+    "P5_训练先验": {
+     "acc_in_band": 0.4299,
+     "beats_break_even": true,
+     "margin_pp": 6.54,
+     "mcnemar": "b15/c22",
+     "p_exact": 0.324,
+     "full_split_acc": 0.7882,
+     "delta_pp_vs_fusion": 0.41,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 33
+    },
+    "P6_成员概率和": {
+     "acc_in_band": 0.3832,
+     "beats_break_even": true,
+     "margin_pp": 1.87,
+     "mcnemar": "b8/c10",
+     "p_exact": 0.8145,
+     "full_split_acc": 0.7853,
+     "delta_pp_vs_fusion": 0.12,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 33
+    },
+    "P7_pn9单成员": {
+     "acc_in_band": 0.2804,
+     "beats_break_even": false,
+     "margin_pp": -8.41,
+     "mcnemar": "b26/c17",
+     "p_exact": 0.2221,
+     "full_split_acc": 0.7789,
+     "delta_pp_vs_fusion": -0.53,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 33
+    }
+   },
+   "best_over_line": "P5_训练先验"
+  },
+  "d0.10": {
+   "band_n": 187,
+   "band_frac": 0.1091,
+   "fusion_acc_in_band": 0.3636,
+   "arbiter_break_even": 0.3636,
+   "arbiter_acc_needed_for_1p5pp": 0.5011,
+   "oracle_headroom_pp": 6.94,
+   "arbiters": {
+    "P0_融合top1": {
+     "acc_in_band": 0.3636,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b0/c0",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7841,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 64
+    },
+    "P1_成员多数票": {
+     "acc_in_band": 0.3262,
+     "beats_break_even": false,
+     "margin_pp": -3.74,
+     "mcnemar": "b19/c12",
+     "p_exact": 0.281,
+     "full_split_acc": 0.78,
+     "delta_pp_vs_fusion": -0.41,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 64
+    },
+    "P2_单成员最大置信": {
+     "acc_in_band": 0.3797,
+     "beats_break_even": true,
+     "margin_pp": 1.6,
+     "mcnemar": "b18/c21",
+     "p_exact": 0.7493,
+     "full_split_acc": 0.7859,
+     "delta_pp_vs_fusion": 0.18,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 64
+    },
+    "P3_层9质心": {
+     "acc_in_band": 0.3422,
+     "beats_break_even": false,
+     "margin_pp": -2.14,
+     "mcnemar": "b29/c25",
+     "p_exact": 0.6835,
+     "full_split_acc": 0.7818,
+     "delta_pp_vs_fusion": -0.23,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 64
+    },
+    "P4_v7特征质心": {
+     "acc_in_band": 0.3316,
+     "beats_break_even": false,
+     "margin_pp": -3.21,
+     "mcnemar": "b29/c23",
+     "p_exact": 0.4885,
+     "full_split_acc": 0.7806,
+     "delta_pp_vs_fusion": -0.35,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 64
+    },
+    "P5_训练先验": {
+     "acc_in_band": 0.3957,
+     "beats_break_even": true,
+     "margin_pp": 3.21,
+     "mcnemar": "b27/c33",
+     "p_exact": 0.519,
+     "full_split_acc": 0.7876,
+     "delta_pp_vs_fusion": 0.35,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 64
+    },
+    "P6_成员概率和": {
+     "acc_in_band": 0.3797,
+     "beats_break_even": true,
+     "margin_pp": 1.6,
+     "mcnemar": "b8/c11",
+     "p_exact": 0.6476,
+     "full_split_acc": 0.7859,
+     "delta_pp_vs_fusion": 0.18,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 64
+    },
+    "P7_pn9单成员": {
+     "acc_in_band": 0.3155,
+     "beats_break_even": false,
+     "margin_pp": -4.81,
+     "mcnemar": "b37/c28",
+     "p_exact": 0.3211,
+     "full_split_acc": 0.7789,
+     "delta_pp_vs_fusion": -0.53,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 64
+    }
+   },
+   "best_over_line": "P5_训练先验"
+  },
+  "d0.15": {
+   "band_n": 245,
+   "band_frac": 0.1429,
+   "fusion_acc_in_band": 0.3878,
+   "arbiter_break_even": 0.3878,
+   "arbiter_acc_needed_for_1p5pp": 0.4927,
+   "oracle_headroom_pp": 8.75,
+   "arbiters": {
+    "P0_融合top1": {
+     "acc_in_band": 0.3878,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b0/c0",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7841,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 81
+    },
+    "P1_成员多数票": {
+     "acc_in_band": 0.351,
+     "beats_break_even": false,
+     "margin_pp": -3.67,
+     "mcnemar": "b23/c14",
+     "p_exact": 0.1877,
+     "full_split_acc": 0.7789,
+     "delta_pp_vs_fusion": -0.53,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 81
+    },
+    "P2_单成员最大置信": {
+     "acc_in_band": 0.3918,
+     "beats_break_even": true,
+     "margin_pp": 0.41,
+     "mcnemar": "b24/c25",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7847,
+     "delta_pp_vs_fusion": 0.06,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 81
+    },
+    "P3_层9质心": {
+     "acc_in_band": 0.3388,
+     "beats_break_even": false,
+     "margin_pp": -4.9,
+     "mcnemar": "b44/c32",
+     "p_exact": 0.2067,
+     "full_split_acc": 0.7771,
+     "delta_pp_vs_fusion": -0.7,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 81
+    },
+    "P4_v7特征质心": {
+     "acc_in_band": 0.3551,
+     "beats_break_even": false,
+     "margin_pp": -3.27,
+     "mcnemar": "b36/c28",
+     "p_exact": 0.3817,
+     "full_split_acc": 0.7795,
+     "delta_pp_vs_fusion": -0.47,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 81
+    },
+    "P5_训练先验": {
+     "acc_in_band": 0.351,
+     "beats_break_even": false,
+     "margin_pp": -3.67,
+     "mcnemar": "b44/c35",
+     "p_exact": 0.3682,
+     "full_split_acc": 0.7789,
+     "delta_pp_vs_fusion": -0.53,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 81
+    },
+    "P6_成员概率和": {
+     "acc_in_band": 0.4,
+     "beats_break_even": true,
+     "margin_pp": 1.22,
+     "mcnemar": "b8/c11",
+     "p_exact": 0.6476,
+     "full_split_acc": 0.7859,
+     "delta_pp_vs_fusion": 0.18,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 81
+    },
+    "P7_pn9单成员": {
+     "acc_in_band": 0.3184,
+     "beats_break_even": false,
+     "margin_pp": -6.94,
+     "mcnemar": "b51/c34",
+     "p_exact": 0.0821,
+     "full_split_acc": 0.7742,
+     "delta_pp_vs_fusion": -0.99,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 81
+    }
+   },
+   "best_over_line": "P6_成员概率和"
+  },
+  "d0.20": {
+   "band_n": 309,
+   "band_frac": 0.1803,
+   "fusion_acc_in_band": 0.4013,
+   "arbiter_break_even": 0.4013,
+   "arbiter_acc_needed_for_1p5pp": 0.4845,
+   "oracle_headroom_pp": 10.79,
+   "arbiters": {
+    "P0_融合top1": {
+     "acc_in_band": 0.4013,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b0/c0",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7841,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 101
+    },
+    "P1_成员多数票": {
+     "acc_in_band": 0.3689,
+     "beats_break_even": false,
+     "margin_pp": -3.24,
+     "mcnemar": "b26/c16",
+     "p_exact": 0.1641,
+     "full_split_acc": 0.7783,
+     "delta_pp_vs_fusion": -0.58,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 101
+    },
+    "P2_单成员最大置信": {
+     "acc_in_band": 0.4045,
+     "beats_break_even": true,
+     "margin_pp": 0.32,
+     "mcnemar": "b26/c27",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7847,
+     "delta_pp_vs_fusion": 0.06,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 101
+    },
+    "P3_层9质心": {
+     "acc_in_band": 0.3463,
+     "beats_break_even": false,
+     "margin_pp": -5.5,
+     "mcnemar": "b57/c40",
+     "p_exact": 0.1038,
+     "full_split_acc": 0.7742,
+     "delta_pp_vs_fusion": -0.99,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 101
+    },
+    "P4_v7特征质心": {
+     "acc_in_band": 0.3592,
+     "beats_break_even": false,
+     "margin_pp": -4.21,
+     "mcnemar": "b46/c33",
+     "p_exact": 0.1766,
+     "full_split_acc": 0.7765,
+     "delta_pp_vs_fusion": -0.76,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 101
+    },
+    "P5_训练先验": {
+     "acc_in_band": 0.3528,
+     "beats_break_even": false,
+     "margin_pp": -4.85,
+     "mcnemar": "b55/c40",
+     "p_exact": 0.1505,
+     "full_split_acc": 0.7754,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 101
+    },
+    "P6_成员概率和": {
+     "acc_in_band": 0.411,
+     "beats_break_even": true,
+     "margin_pp": 0.97,
+     "mcnemar": "b8/c11",
+     "p_exact": 0.6476,
+     "full_split_acc": 0.7859,
+     "delta_pp_vs_fusion": 0.18,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 101
+    },
+    "P7_pn9单成员": {
+     "acc_in_band": 0.3398,
+     "beats_break_even": false,
+     "margin_pp": -6.15,
+     "mcnemar": "b58/c39",
+     "p_exact": 0.0671,
+     "full_split_acc": 0.773,
+     "delta_pp_vs_fusion": -1.11,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 101
+    }
+   },
+   "best_over_line": "P6_成员概率和"
+  }
+ },
+ "test": {
+  "split": "test",
+  "n": 452,
+  "acc_fusion_full": 0.7301,
+  "d0.05": {
+   "band_n": 32,
+   "band_frac": 0.0708,
+   "fusion_acc_in_band": 0.3125,
+   "arbiter_break_even": 0.3125,
+   "arbiter_acc_needed_for_1p5pp": 0.5244,
+   "oracle_headroom_pp": 4.87,
+   "arbiters": {
+    "P0_融合top1": {
+     "acc_in_band": 0.3125,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b0/c0",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 6
+    },
+    "P1_成员多数票": {
+     "acc_in_band": 0.3125,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b2/c2",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 6
+    },
+    "P2_单成员最大置信": {
+     "acc_in_band": 0.1875,
+     "beats_break_even": false,
+     "margin_pp": -12.5,
+     "mcnemar": "b8/c4",
+     "p_exact": 0.3877,
+     "full_split_acc": 0.7212,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 6
+    },
+    "P3_层9质心": {
+     "acc_in_band": 0.2812,
+     "beats_break_even": false,
+     "margin_pp": -3.12,
+     "mcnemar": "b5/c4",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7279,
+     "delta_pp_vs_fusion": -0.22,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 6
+    },
+    "P4_v7特征质心": {
+     "acc_in_band": 0.25,
+     "beats_break_even": false,
+     "margin_pp": -6.25,
+     "mcnemar": "b5/c3",
+     "p_exact": 0.7266,
+     "full_split_acc": 0.7257,
+     "delta_pp_vs_fusion": -0.44,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 6
+    },
+    "P5_训练先验": {
+     "acc_in_band": 0.2812,
+     "beats_break_even": false,
+     "margin_pp": -3.12,
+     "mcnemar": "b6/c5",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7279,
+     "delta_pp_vs_fusion": -0.22,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 6
+    },
+    "P6_成员概率和": {
+     "acc_in_band": 0.3125,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b3/c3",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 6
+    },
+    "P7_pn9单成员": {
+     "acc_in_band": 0.3125,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b7/c7",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 6
+    }
+   },
+   "best_over_line": null
+  },
+  "d0.10": {
+   "band_n": 53,
+   "band_frac": 0.1173,
+   "fusion_acc_in_band": 0.3962,
+   "arbiter_break_even": 0.3962,
+   "arbiter_acc_needed_for_1p5pp": 0.5242,
+   "oracle_headroom_pp": 7.08,
+   "arbiters": {
+    "P0_融合top1": {
+     "acc_in_band": 0.3962,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b0/c0",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 10
+    },
+    "P1_成员多数票": {
+     "acc_in_band": 0.3208,
+     "beats_break_even": false,
+     "margin_pp": -7.55,
+     "mcnemar": "b6/c2",
+     "p_exact": 0.2891,
+     "full_split_acc": 0.7212,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 10
+    },
+    "P2_单成员最大置信": {
+     "acc_in_band": 0.2453,
+     "beats_break_even": false,
+     "margin_pp": -15.09,
+     "mcnemar": "b12/c4",
+     "p_exact": 0.0768,
+     "full_split_acc": 0.7124,
+     "delta_pp_vs_fusion": -1.77,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 10
+    },
+    "P3_层9质心": {
+     "acc_in_band": 0.3208,
+     "beats_break_even": false,
+     "margin_pp": -7.55,
+     "mcnemar": "b9/c5",
+     "p_exact": 0.424,
+     "full_split_acc": 0.7212,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 10
+    },
+    "P4_v7特征质心": {
+     "acc_in_band": 0.3208,
+     "beats_break_even": false,
+     "margin_pp": -7.55,
+     "mcnemar": "b8/c4",
+     "p_exact": 0.3877,
+     "full_split_acc": 0.7212,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 10
+    },
+    "P5_训练先验": {
+     "acc_in_band": 0.283,
+     "beats_break_even": false,
+     "margin_pp": -11.32,
+     "mcnemar": "b11/c5",
+     "p_exact": 0.2101,
+     "full_split_acc": 0.7168,
+     "delta_pp_vs_fusion": -1.33,
+     "new_high_risk_miss": 2,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 10
+    },
+    "P6_成员概率和": {
+     "acc_in_band": 0.3962,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b3/c3",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 10
+    },
+    "P7_pn9单成员": {
+     "acc_in_band": 0.2642,
+     "beats_break_even": false,
+     "margin_pp": -13.21,
+     "mcnemar": "b14/c7",
+     "p_exact": 0.1892,
+     "full_split_acc": 0.7146,
+     "delta_pp_vs_fusion": -1.55,
+     "new_high_risk_miss": 2,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 10
+    }
+   },
+   "best_over_line": null
+  },
+  "d0.15": {
+   "band_n": 76,
+   "band_frac": 0.1681,
+   "fusion_acc_in_band": 0.3816,
+   "arbiter_break_even": 0.3816,
+   "arbiter_acc_needed_for_1p5pp": 0.4708,
+   "oracle_headroom_pp": 10.4,
+   "arbiters": {
+    "P0_融合top1": {
+     "acc_in_band": 0.3816,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b0/c0",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 13
+    },
+    "P1_成员多数票": {
+     "acc_in_band": 0.3289,
+     "beats_break_even": false,
+     "margin_pp": -5.26,
+     "mcnemar": "b7/c3",
+     "p_exact": 0.3438,
+     "full_split_acc": 0.7212,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 13
+    },
+    "P2_单成员最大置信": {
+     "acc_in_band": 0.2763,
+     "beats_break_even": false,
+     "margin_pp": -10.53,
+     "mcnemar": "b13/c5",
+     "p_exact": 0.0963,
+     "full_split_acc": 0.7124,
+     "delta_pp_vs_fusion": -1.77,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 3,
+     "band_is_healthy_n": 13
+    },
+    "P3_层9质心": {
+     "acc_in_band": 0.3158,
+     "beats_break_even": false,
+     "margin_pp": -6.58,
+     "mcnemar": "b15/c10",
+     "p_exact": 0.4244,
+     "full_split_acc": 0.719,
+     "delta_pp_vs_fusion": -1.11,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 2,
+     "band_is_healthy_n": 13
+    },
+    "P4_v7特征质心": {
+     "acc_in_band": 0.3289,
+     "beats_break_even": false,
+     "margin_pp": -5.26,
+     "mcnemar": "b12/c8",
+     "p_exact": 0.5034,
+     "full_split_acc": 0.7212,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 2,
+     "band_is_healthy_n": 13
+    },
+    "P5_训练先验": {
+     "acc_in_band": 0.3158,
+     "beats_break_even": false,
+     "margin_pp": -6.58,
+     "mcnemar": "b14/c9",
+     "p_exact": 0.4049,
+     "full_split_acc": 0.719,
+     "delta_pp_vs_fusion": -1.11,
+     "new_high_risk_miss": 2,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 13
+    },
+    "P6_成员概率和": {
+     "acc_in_band": 0.3816,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b3/c3",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 13
+    },
+    "P7_pn9单成员": {
+     "acc_in_band": 0.3289,
+     "beats_break_even": false,
+     "margin_pp": -5.26,
+     "mcnemar": "b16/c12",
+     "p_exact": 0.5716,
+     "full_split_acc": 0.7212,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 2,
+     "recovered_high_risk_miss": 4,
+     "band_is_healthy_n": 13
+    }
+   },
+   "best_over_line": "P0_融合top1"
+  },
+  "d0.20": {
+   "band_n": 90,
+   "band_frac": 0.1991,
+   "fusion_acc_in_band": 0.3889,
+   "arbiter_break_even": 0.3889,
+   "arbiter_acc_needed_for_1p5pp": 0.4642,
+   "oracle_headroom_pp": 12.17,
+   "arbiters": {
+    "P0_融合top1": {
+     "acc_in_band": 0.3889,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b0/c0",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 0,
+     "band_is_healthy_n": 18
+    },
+    "P1_成员多数票": {
+     "acc_in_band": 0.3444,
+     "beats_break_even": false,
+     "margin_pp": -4.44,
+     "mcnemar": "b7/c3",
+     "p_exact": 0.3438,
+     "full_split_acc": 0.7212,
+     "delta_pp_vs_fusion": -0.88,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 18
+    },
+    "P2_单成员最大置信": {
+     "acc_in_band": 0.2889,
+     "beats_break_even": false,
+     "margin_pp": -10.0,
+     "mcnemar": "b14/c5",
+     "p_exact": 0.0636,
+     "full_split_acc": 0.7102,
+     "delta_pp_vs_fusion": -1.99,
+     "new_high_risk_miss": 2,
+     "recovered_high_risk_miss": 3,
+     "band_is_healthy_n": 18
+    },
+    "P3_层9质心": {
+     "acc_in_band": 0.3222,
+     "beats_break_even": false,
+     "margin_pp": -6.67,
+     "mcnemar": "b17/c11",
+     "p_exact": 0.3449,
+     "full_split_acc": 0.7168,
+     "delta_pp_vs_fusion": -1.33,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 2,
+     "band_is_healthy_n": 18
+    },
+    "P4_v7特征质心": {
+     "acc_in_band": 0.3556,
+     "beats_break_even": false,
+     "margin_pp": -3.33,
+     "mcnemar": "b13/c10",
+     "p_exact": 0.6776,
+     "full_split_acc": 0.7235,
+     "delta_pp_vs_fusion": -0.66,
+     "new_high_risk_miss": 1,
+     "recovered_high_risk_miss": 2,
+     "band_is_healthy_n": 18
+    },
+    "P5_训练先验": {
+     "acc_in_band": 0.3,
+     "beats_break_even": false,
+     "margin_pp": -8.89,
+     "mcnemar": "b18/c10",
+     "p_exact": 0.1849,
+     "full_split_acc": 0.7124,
+     "delta_pp_vs_fusion": -1.77,
+     "new_high_risk_miss": 3,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 18
+    },
+    "P6_成员概率和": {
+     "acc_in_band": 0.3889,
+     "beats_break_even": false,
+     "margin_pp": 0.0,
+     "mcnemar": "b3/c3",
+     "p_exact": 1.0,
+     "full_split_acc": 0.7301,
+     "delta_pp_vs_fusion": 0.0,
+     "new_high_risk_miss": 0,
+     "recovered_high_risk_miss": 1,
+     "band_is_healthy_n": 18
+    },
+    "P7_pn9单成员": {
+     "acc_in_band": 0.3222,
+     "beats_break_even": false,
+     "margin_pp": -6.67,
+     "mcnemar": "b18/c12",
+     "p_exact": 0.3616,
+     "full_split_acc": 0.7168,
+     "delta_pp_vs_fusion": -1.33,
+     "new_high_risk_miss": 3,
+     "recovered_high_risk_miss": 4,
+     "band_is_healthy_n": 18
+    }
+   },
+   "best_over_line": "P0_融合top1"
+  }
+ },
+ "val_selected": {
+  "0.05": {
+   "arbiter": "P5_训练先验",
+   "val_acc_in_band": 0.4299,
+   "val_delta_pp_on_val": 0.41,
+   "val_p_exact": 0.324,
+   "need_for_1p5pp": 0.6048,
+   "test_acc_in_band": 0.2812,
+   "test_delta_pp": -0.22,
+   "test_p_exact": 1.0,
+   "test_new_high_risk_miss": 1
+  },
+  "0.1": {
+   "arbiter": "P5_训练先验",
+   "val_acc_in_band": 0.3957,
+   "val_delta_pp_on_val": 0.35,
+   "val_p_exact": 0.519,
+   "need_for_1p5pp": 0.5011,
+   "test_acc_in_band": 0.283,
+   "test_delta_pp": -1.33,
+   "test_p_exact": 0.2101,
+   "test_new_high_risk_miss": 2
+  },
+  "0.15": {
+   "arbiter": "P6_成员概率和",
+   "val_acc_in_band": 0.4,
+   "val_delta_pp_on_val": 0.18,
+   "val_p_exact": 0.6476,
+   "need_for_1p5pp": 0.4927,
+   "test_acc_in_band": 0.3816,
+   "test_delta_pp": 0.0,
+   "test_p_exact": 1.0,
+   "test_new_high_risk_miss": 0
+  },
+  "0.2": {
+   "arbiter": "P6_成员概率和",
+   "val_acc_in_band": 0.411,
+   "val_delta_pp_on_val": 0.18,
+   "val_p_exact": 0.6476,
+   "need_for_1p5pp": 0.4845,
+   "test_acc_in_band": 0.3889,
+   "test_delta_pp": 0.0,
+   "test_p_exact": 1.0,
+   "test_new_high_risk_miss": 0
+  }
+ },
+ "best_val_arbiter": {
+  "delta": 0.05,
+  "arbiter": "P5_训练先验",
+  "acc_in_band": 0.4299,
+  "margin_pp": 6.54,
+  "delta_pp": 0.41,
+  "p_exact": 0.324
+ },
+ "best_test_arbiter": {
+  "delta": 0.05,
+  "arbiter": "P1_成员多数票",
+  "acc_in_band": 0.3125,
+  "margin_pp": 0.0,
+  "delta_pp": 0.0,
+  "p_exact": 1.0
+ },
+ "bar_for_external_arbiter": {
+  "fusion_in_band_val": [
+   0.3645,
+   0.3636,
+   0.3878,
+   0.4013
+  ],
+  "need_acc_in_band_for_1p5pp": [
+   0.6048,
+   0.5011,
+   0.4927,
+   0.4845
+  ],
+  "best_internal_reached": 0.4299,
+  "best_internal_at_d015": {
+   "arbiter": "P6_成员概率和",
+   "acc_in_band": 0.4,
+   "p_exact": 0.6476
+  }
+ },
+ "verdict": "免费信号没有落点：7 个内部仲裁器在 val 上最好的只比融合带内多 +6.54pp（P5_训练先验@δ=0.05，带内 43.0%，McNemar b15/c22 p=0.32，无一例 p<0.05），test 上没有一个仲裁器带内为正（最好的 +0.00pp：P1_成员多数票@δ=0.05）。在 δ=0.15 这个与线上触发率同量级的工作点上，带内融合 38.8% 是盈亏线，而满足 A 判据（Δtest≥1.5pp）要求仲裁器带内 ≥49.3%——同一 δ 上内部最好只到 40.0%（P6_成员概率和）。所以外部 VLM 仲裁要过的不是'融合带内精度'这条软线，而是'带内 ≥49.3%'这条硬线；拿不出这个水平的实测证据就不该花钱。",
+ "n_sig_on_val": 0
+}

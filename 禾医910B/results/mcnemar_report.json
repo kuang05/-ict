@@ -1,0 +1,241 @@
+{
+ "started": "2026-11-01 07:40:48",
+ "note": "McNemar 精确检验是同一批样本上比较两个分类器的标准做法；本表不替代 A/B/C 采纳判据，只把“到底有没有看出差别”说准确",
+ "delivery_baseline": {
+  "members": [
+   "v7",
+   "dino",
+   "pn9"
+  ],
+  "weights": {
+   "v7": 0.3,
+   "dino": 0.4,
+   "pn9": 0.3
+  },
+  "n_ties": 1,
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "official_452": {
+  "替换pn9:mean_mlp128": {
+   "delta_pp": 0.88,
+   "candidate_only_right_b": 15,
+   "delivery_only_right_c": 11,
+   "mcnemar_exact_p": 0.5572,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -1.33,
+    3.1
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "mean_mlp128"
+   ],
+   "val": 0.7905,
+   "test": 0.7389,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "mean_mlp128": 0.5
+   }
+  },
+  "替换pn9:mean_mlp256": {
+   "delta_pp": -0.22,
+   "candidate_only_right_b": 13,
+   "delivery_only_right_c": 14,
+   "mcnemar_exact_p": 1.0,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -2.43,
+    1.99
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "mean_mlp256"
+   ],
+   "val": 0.7964,
+   "test": 0.7279,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "mean_mlp256": 0.4
+   }
+  },
+  "替换pn9:maxv_mlp128": {
+   "delta_pp": 0.44,
+   "candidate_only_right_b": 11,
+   "delivery_only_right_c": 9,
+   "mcnemar_exact_p": 0.8238,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -1.55,
+    2.43
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "maxv_mlp128"
+   ],
+   "val": 0.7894,
+   "test": 0.7345,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "maxv_mlp128": 0.4
+   }
+  },
+  "加一路:mean_mlp256": {
+   "delta_pp": -0.22,
+   "candidate_only_right_b": 13,
+   "delivery_only_right_c": 14,
+   "mcnemar_exact_p": 1.0,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -2.43,
+    1.99
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "mean_mlp256"
+   ],
+   "val": 0.7964,
+   "test": 0.7279,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "pn9": 0.0,
+    "mean_mlp256": 0.4
+   }
+  },
+  "加两路:mean_mlp128+maxv_mlp128": {
+   "delta_pp": 1.33,
+   "candidate_only_right_b": 11,
+   "delivery_only_right_c": 5,
+   "mcnemar_exact_p": 0.2101,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -0.44,
+    3.1
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "mean_mlp128",
+    "maxv_mlp128"
+   ],
+   "val": 0.794,
+   "test": 0.7434,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "mean_mlp128": 0.1,
+    "maxv_mlp128": 0.3
+   }
+  },
+  "加两路+pn9": {
+   "delta_pp": 1.33,
+   "candidate_only_right_b": 11,
+   "delivery_only_right_c": 5,
+   "mcnemar_exact_p": 0.2101,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -0.44,
+    3.1
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "mean_mlp128",
+    "maxv_mlp128"
+   ],
+   "val": 0.794,
+   "test": 0.7434,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "pn9": 0.0,
+    "mean_mlp128": 0.1,
+    "maxv_mlp128": 0.3
+   }
+  },
+  "加质心": {
+   "delta_pp": 0.22,
+   "candidate_only_right_b": 6,
+   "delivery_only_right_c": 5,
+   "mcnemar_exact_p": 1.0,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -1.11,
+    1.77
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "centroid"
+   ],
+   "val": 0.7847,
+   "test": 0.7323,
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "pn9": 0.3,
+    "centroid": 0.1
+   }
+  },
+  "加kNN": {
+   "delta_pp": 0.0,
+   "candidate_only_right_b": 5,
+   "delivery_only_right_c": 5,
+   "mcnemar_exact_p": 1.0,
+   "significant_at_0.05": false,
+   "bootstrap_ci95_pp": [
+    -1.33,
+    1.33
+   ],
+   "members": [
+    "v7",
+    "dino",
+    "pn9",
+    "knn"
+   ],
+   "val": 0.7888,
+   "test": 0.7301,
+   "weights": {
+    "v7": 0.2,
+    "dino": 0.3,
+    "pn9": 0.2,
+    "knn": 0.3
+   }
+  }
+ },
+ "cv_8886": {
+  "双 MLP128": {
+   "delta_pp": 2.28,
+   "candidate_only_right_b": 384,
+   "delivery_only_right_c": 181,
+   "mcnemar_exact_p": 0.0,
+   "significant_at_0.05": true,
+   "bootstrap_ci95_pp": [
+    1.76,
+    2.81
+   ]
+  },
+  "双 MLP256": {
+   "delta_pp": 2.43,
+   "candidate_only_right_b": 373,
+   "delivery_only_right_c": 157,
+   "mcnemar_exact_p": 0.0,
+   "significant_at_0.05": true,
+   "bootstrap_ci95_pp": [
+    1.94,
+    2.95
+   ]
+  }
+ }
+}

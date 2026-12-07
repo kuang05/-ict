@@ -1,0 +1,7 @@
+{
+  "pd_test_n": 452,
+  "pd_misroute_to_rice": 2,
+  "pd_misroute_rate": 0.0044,
+  "rice_routed_correctly": 1.0,
+  "rice_holdout_n": 544
+}

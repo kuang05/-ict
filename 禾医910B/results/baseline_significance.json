@@ -1,0 +1,59 @@
+{
+ "started": "2026-11-01 08:26:45",
+ "device": "cpu",
+ "protocol": "同一 eval_tta(TTA 224/288×翻转) 逐样本判定；先复现两端点估计再配对；McNemar 精确二项 + 配对 bootstrap 4000 次",
+ "expected": {
+  "baseline_mobilenet_v2": 0.6748,
+  "fusion": 0.7301
+ },
+ "baseline": {
+  "acc": 0.6748,
+  "recorded": 0.6748,
+  "ckpt_val": 0.6645,
+  "ckpt_ep": 16
+ },
+ "fusion": {
+  "acc": 0.7301,
+  "recorded": 0.7301
+ },
+ "vs_baseline": {
+  "delta_pp": 5.53,
+  "mcnemar_b_ours_right_theirs_wrong": 54,
+  "mcnemar_c_ours_wrong_theirs_right": 29,
+  "mcnemar_exact_p": 0.008037,
+  "boot_ci95_pp": [
+   1.55,
+   9.51
+  ],
+  "significant": true
+ },
+ "members_vs_baseline": {
+  "v7": {
+   "acc": 0.6903,
+   "delta_vs_baseline_pp": 1.55,
+   "b": 44,
+   "c": 37,
+   "mcnemar_exact_p": 0.5052
+  },
+  "dino": {
+   "acc": 0.6681,
+   "delta_vs_baseline_pp": -0.66,
+   "b": 50,
+   "c": 53,
+   "mcnemar_exact_p": 0.8439
+  },
+  "pn9": {
+   "acc": 0.7146,
+   "delta_vs_baseline_pp": 3.98,
+   "b": 53,
+   "c": 35,
+   "mcnemar_exact_p": 0.06935
+  }
+ },
+ "headline_pair": {
+  "ours_acc": 0.7301,
+  "baseline_acc": 0.6748,
+  "n_test": 452
+ },
+ "claim": "对最强同协议基线 +5.53pp；McNemar 精确 p=0.008037；配对 95% CI [+1.55, +9.51]pp；显著：可以写\"稳定高于最强同协议基线\""
+}

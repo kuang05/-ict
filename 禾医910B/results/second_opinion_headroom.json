@@ -1,0 +1,154 @@
+{
+ "protocol": "只用缓存概率；带=融合 top1−top2<δ；给上限(oracle)与盈亏线 α*=1−q；参数一律 val 视角报告，test 只作描述性对照",
+ "delivered": {
+  "val": 0.7841,
+  "test": 0.7301,
+  "app_trigger_rate": 0.1416
+ },
+ "rows": [
+  {
+   "val": [
+    {
+     "delta": 0.02,
+     "band_frac": 0.0233,
+     "band_acc_fusion": 0.375,
+     "band_wrong_share": 0.625,
+     "need_arbiter_acc_above": 0.375,
+     "acc_if_oracle_arbiter": 0.7987,
+     "headroom_pp": 1.46
+    },
+    {
+     "delta": 0.05,
+     "band_frac": 0.0624,
+     "band_acc_fusion": 0.3645,
+     "band_wrong_share": 0.6355,
+     "need_arbiter_acc_above": 0.3645,
+     "acc_if_oracle_arbiter": 0.8238,
+     "headroom_pp": 3.97
+    },
+    {
+     "delta": 0.1,
+     "band_frac": 0.1091,
+     "band_acc_fusion": 0.3636,
+     "band_wrong_share": 0.6364,
+     "need_arbiter_acc_above": 0.3636,
+     "acc_if_oracle_arbiter": 0.8536,
+     "headroom_pp": 6.94
+    },
+    {
+     "delta": 0.15,
+     "band_frac": 0.1429,
+     "band_acc_fusion": 0.3878,
+     "band_wrong_share": 0.6122,
+     "need_arbiter_acc_above": 0.3878,
+     "acc_if_oracle_arbiter": 0.8716,
+     "headroom_pp": 8.75
+    },
+    {
+     "delta": 0.2,
+     "band_frac": 0.1803,
+     "band_acc_fusion": 0.4013,
+     "band_wrong_share": 0.5987,
+     "need_arbiter_acc_above": 0.4013,
+     "acc_if_oracle_arbiter": 0.8921,
+     "headroom_pp": 10.79
+    },
+    {
+     "delta": 0.3,
+     "band_frac": 0.2719,
+     "band_acc_fusion": 0.4506,
+     "band_wrong_share": 0.5494,
+     "need_arbiter_acc_above": 0.4506,
+     "acc_if_oracle_arbiter": 0.9335,
+     "headroom_pp": 14.94
+    },
+    {
+     "delta": 0.5,
+     "band_frac": 0.4125,
+     "band_acc_fusion": 0.5502,
+     "band_wrong_share": 0.4498,
+     "need_arbiter_acc_above": 0.5502,
+     "acc_if_oracle_arbiter": 0.9697,
+     "headroom_pp": 18.55
+    }
+   ]
+  },
+  {
+   "test": [
+    {
+     "delta": 0.02,
+     "band_frac": 0.0398,
+     "band_acc_fusion": 0.3333,
+     "band_wrong_share": 0.6667,
+     "need_arbiter_acc_above": 0.3333,
+     "acc_if_oracle_arbiter": 0.7566,
+     "headroom_pp": 2.65
+    },
+    {
+     "delta": 0.05,
+     "band_frac": 0.0708,
+     "band_acc_fusion": 0.3125,
+     "band_wrong_share": 0.6875,
+     "need_arbiter_acc_above": 0.3125,
+     "acc_if_oracle_arbiter": 0.7788,
+     "headroom_pp": 4.87
+    },
+    {
+     "delta": 0.1,
+     "band_frac": 0.1173,
+     "band_acc_fusion": 0.3962,
+     "band_wrong_share": 0.6038,
+     "need_arbiter_acc_above": 0.3962,
+     "acc_if_oracle_arbiter": 0.8009,
+     "headroom_pp": 7.08
+    },
+    {
+     "delta": 0.15,
+     "band_frac": 0.1681,
+     "band_acc_fusion": 0.3816,
+     "band_wrong_share": 0.6184,
+     "need_arbiter_acc_above": 0.3816,
+     "acc_if_oracle_arbiter": 0.8341,
+     "headroom_pp": 10.4
+    },
+    {
+     "delta": 0.2,
+     "band_frac": 0.1991,
+     "band_acc_fusion": 0.3889,
+     "band_wrong_share": 0.6111,
+     "need_arbiter_acc_above": 0.3889,
+     "acc_if_oracle_arbiter": 0.8518,
+     "headroom_pp": 12.17
+    },
+    {
+     "delta": 0.3,
+     "band_frac": 0.292,
+     "band_acc_fusion": 0.4318,
+     "band_wrong_share": 0.5682,
+     "need_arbiter_acc_above": 0.4318,
+     "acc_if_oracle_arbiter": 0.896,
+     "headroom_pp": 16.59
+    },
+    {
+     "delta": 0.5,
+     "band_frac": 0.4513,
+     "band_acc_fusion": 0.5245,
+     "band_wrong_share": 0.4755,
+     "need_arbiter_acc_above": 0.5245,
+     "acc_if_oracle_arbiter": 0.9447,
+     "headroom_pp": 21.46
+    }
+   ]
+  }
+ ],
+ "operating_point_matching_app_trigger": {
+  "delta_on_val": 0.1451,
+  "test_band_frac": 0.1659,
+  "test_band_fusion_acc": 0.3867,
+  "test_outside_band_acc": 0.7984,
+  "test_acc_if_arbiter_perfect": 0.8319,
+  "test_headroom_pp": 10.18,
+  "arbiter_must_beat": 0.3867
+ },
+ "verdict": "线上 14.16% 触发率对应 δ=0.145：带内融合只有 38.7% 正确率，仲裁器必须强于这个数才不亏；带外 79.8% 已接近天花板，所以**复核的全部上限约 +10.18pp**（仲裁器 100% 正确时）——这就是该创新点能兑现的最大价值，对外别说超过它"
+}

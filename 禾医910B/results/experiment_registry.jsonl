@@ -1,0 +1,12 @@
+{"tag": "v10", "hypothesis": "高分辨率提升细粒度区分", "levers": "224→288（同预算）", "prediction": "+1~3pp", "test_top1": 0.6504, "test_top3": 0.8296, "test_crop_acc": 0.8363}
+{"tag": "v11", "hypothesis": "更大容量提升精度", "levers": "ResNet101", "prediction": "+1pp", "test_top1": 0.6792, "test_top3": 0.8518, "test_crop_acc": 0.8673, "hr_recall@1": 0.5526, "hr_missed_as_healthy": 0.114, "pdval": 0.7086, "best_epoch": 20}
+{"tag": "v12", "hypothesis": "EMA+MixUp+40轮提升", "levers": "EMA0.999+MixUp0.2+40ep", "prediction": "≥71%"}
+{"tag": "v13", "hypothesis": "30类扩展+全部杠杆组合=世界级", "levers": "30类+224+EMA+MixUp+×1重复+40ep", "prediction": "70~73%", "test_top1": 0.6438, "test_top3": 0.792, "test_crop_acc": 0.8584, "hr_recall@1": 0.5702, "hr_missed_as_healthy": 0.0877}
+{"tag": "v3_hr", "hypothesis": "代价敏感加权降低高危漏诊", "levers": "+高危加权×3", "pdval": 0.6958, "best_epoch": 15}
+{"tag": "v3_npu", "hypothesis": "基线复现（历史权重遗失后 NPU 重建）", "levers": "ResNet50@224, PV600/类+PD×3, 20ep", "hr_recall@1": 0.6228, "hr_missed_as_healthy": 0.0702, "pdval": 0.708, "best_epoch": 20, "test_top1": 0.6593, "test_top3": 0.8407, "test_crop_acc": 0.8673}
+{"tag": "v4a", "hypothesis": "实验室数据扩容有效", "levers": "PV 600→3000/类（×2.2）", "prediction": "增益<1pp", "test_top1": 0.6615, "test_top3": 0.8274, "test_crop_acc": 0.8673, "pdval": 0.6975, "best_epoch": 19}
+{"tag": "v4b", "hypothesis": "补数据+加权双优", "levers": "v4a+高危加权×3", "prediction": "漏诊率下降", "test_top1": 0.6438, "test_top3": 0.8296, "test_crop_acc": 0.8429, "pdval": 0.7068, "best_epoch": 17}
+{"tag": "v5", "hypothesis": "外部田间数据(Kaggle玉米)有效", "levers": "+田间1,880张", "test_top1": 0.6527, "test_top3": 0.8341, "test_crop_acc": 0.8341}
+{"tag": "v6", "hypothesis": "HF田间数据(test)有效", "levers": "+HF 1,976张", "test_top1": 0.6615, "test_top3": 0.8407, "test_crop_acc": 0.8518}
+{"tag": "v7", "hypothesis": "目标域数据存在规模阈值(≥2万突破)", "levers": "+HF train/valid 17,691 张（计21,627）", "prediction": "突破平台期", "test_top1": 0.6903, "test_top3": 0.854, "test_crop_acc": 0.8761, "hr_recall@1": 0.5965, "hr_missed_as_healthy": 0.0614, "pdval": 0.6917, "best_epoch": 20}
+{"tag": "v8", "hypothesis": "规模化后加权转为有效", "levers": "v7+高危加权×3", "prediction": "漏诊率下降", "test_top1": 0.6637, "test_top3": 0.8518, "test_crop_acc": 0.8606, "hr_recall@1": 0.5877, "hr_missed_as_healthy": 0.0789, "pdval": 0.6975, "best_epoch": 17}

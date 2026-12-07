@@ -1,0 +1,17 @@
+{
+  "model": "dinov2-small (frozen backbone)",
+  "feat_dim": 384,
+  "n": {
+    "train": 6720,
+    "val": 1714,
+    "test": 452
+  },
+  "device": "npu",
+  "knn_val": 0.6196,
+  "knn_test": 0.5752,
+  "probe_best": {
+    "val": 0.7351,
+    "test": 0.6858,
+    "ep": 15
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "root_cause": "v3_hr 27类输出空间不含 Corn___healthy — 健康玉米在架构上不可判",
+  "protocol": "AgML corn per-class 50/50 split; T1 = fc 27→28 + field-healthy class finetune (layer4+fc, lr3e-5, 4ep, 全量病害回放)",
+  "T0_baseline": {
+    "disease_acc": 0.9822,
+    "healthy_recall": 0.0,
+    "note": "按构造为0: 输出空间无该类"
+  },
+  "T1_extended": {
+    "disease_acc": 0.3622,
+    "healthy_recall": 0.4406
+  },
+  "n_test": {
+    "diseases": 1513,
+    "healthy": 581
+  },
+  "limitation": "仅玉米类回放, 其余23类未复测(生产化需全量回放); 同源语料重打包协议"
+}

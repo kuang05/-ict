@@ -1,0 +1,10 @@
+# 运行时必需(最小集)
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.5
+python-multipart>=0.0.9   # /diagnose 的 multipart 表单依赖(缺失会导致启动后 500)
+# 注意: torch 2.7+ 加载本项目用 torch 2.1 保存的 .pth 会报
+#   "record size ... does not match expected size ... for dtype Byte"
+# (zip storage 校验变严)。实测 2.6.0 正常, 故钉住上限。
+torch>=2.1,<2.7
+torchvision>=0.16,<0.22

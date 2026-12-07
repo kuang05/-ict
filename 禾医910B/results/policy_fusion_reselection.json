@@ -1,0 +1,612 @@
+{
+  "note": "现行 τ/t 在 v7 单模型上选；本脚本在**融合输出**上重选",
+  "fusion_weights": {
+    "v7": 0.3,
+    "dino": 0.4,
+    "plantnet": 0.3
+  },
+  "old_thresholds": {
+    "tau": 0.15,
+    "gate_t": 0.81
+  },
+  "sweep": {
+    "0.00_0.60": {
+      "val": {
+        "review_rate": 0.0251,
+        "auto_share": 0.9749,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7876
+      }
+    },
+    "0.00_0.65": {
+      "val": {
+        "review_rate": 0.0239,
+        "auto_share": 0.9761,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7878
+      }
+    },
+    "0.00_0.70": {
+      "val": {
+        "review_rate": 0.0228,
+        "auto_share": 0.9772,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7875
+      }
+    },
+    "0.00_0.75": {
+      "val": {
+        "review_rate": 0.021,
+        "auto_share": 0.979,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7872
+      }
+    },
+    "0.00_0.81": {
+      "val": {
+        "review_rate": 0.0175,
+        "auto_share": 0.9825,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7856
+      }
+    },
+    "0.00_0.85": {
+      "val": {
+        "review_rate": 0.0169,
+        "auto_share": 0.9831,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7852
+      }
+    },
+    "0.00_0.90": {
+      "val": {
+        "review_rate": 0.0158,
+        "auto_share": 0.9842,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7854
+      }
+    },
+    "0.05_0.60": {
+      "val": {
+        "review_rate": 0.0251,
+        "auto_share": 0.9749,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7876
+      }
+    },
+    "0.05_0.65": {
+      "val": {
+        "review_rate": 0.0239,
+        "auto_share": 0.9761,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7878
+      }
+    },
+    "0.05_0.70": {
+      "val": {
+        "review_rate": 0.0228,
+        "auto_share": 0.9772,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7875
+      }
+    },
+    "0.05_0.75": {
+      "val": {
+        "review_rate": 0.021,
+        "auto_share": 0.979,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7872
+      }
+    },
+    "0.05_0.81": {
+      "val": {
+        "review_rate": 0.0175,
+        "auto_share": 0.9825,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7856
+      }
+    },
+    "0.05_0.85": {
+      "val": {
+        "review_rate": 0.0169,
+        "auto_share": 0.9831,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7852
+      }
+    },
+    "0.05_0.90": {
+      "val": {
+        "review_rate": 0.0158,
+        "auto_share": 0.9842,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7854
+      }
+    },
+    "0.10_0.60": {
+      "val": {
+        "review_rate": 0.0251,
+        "auto_share": 0.9749,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7876
+      }
+    },
+    "0.10_0.65": {
+      "val": {
+        "review_rate": 0.0239,
+        "auto_share": 0.9761,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7878
+      }
+    },
+    "0.10_0.70": {
+      "val": {
+        "review_rate": 0.0228,
+        "auto_share": 0.9772,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7875
+      }
+    },
+    "0.10_0.75": {
+      "val": {
+        "review_rate": 0.021,
+        "auto_share": 0.979,
+        "hr_miss_on_auto": 0.0118,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7872
+      }
+    },
+    "0.10_0.81": {
+      "val": {
+        "review_rate": 0.0175,
+        "auto_share": 0.9825,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7856
+      }
+    },
+    "0.10_0.85": {
+      "val": {
+        "review_rate": 0.0169,
+        "auto_share": 0.9831,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7852
+      }
+    },
+    "0.10_0.90": {
+      "val": {
+        "review_rate": 0.0158,
+        "auto_share": 0.9842,
+        "hr_miss_on_auto": 0.0147,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7854
+      }
+    },
+    "0.15_0.60": {
+      "val": {
+        "review_rate": 0.0257,
+        "auto_share": 0.9743,
+        "hr_miss_on_auto": 0.0119,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.788
+      }
+    },
+    "0.15_0.65": {
+      "val": {
+        "review_rate": 0.0245,
+        "auto_share": 0.9755,
+        "hr_miss_on_auto": 0.0119,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7883
+      }
+    },
+    "0.15_0.70": {
+      "val": {
+        "review_rate": 0.0233,
+        "auto_share": 0.9767,
+        "hr_miss_on_auto": 0.0119,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7879
+      }
+    },
+    "0.15_0.75": {
+      "val": {
+        "review_rate": 0.0216,
+        "auto_share": 0.9784,
+        "hr_miss_on_auto": 0.0119,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7877
+      }
+    },
+    "0.15_0.81": {
+      "val": {
+        "review_rate": 0.0181,
+        "auto_share": 0.9819,
+        "hr_miss_on_auto": 0.0148,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7861
+      }
+    },
+    "0.15_0.85": {
+      "val": {
+        "review_rate": 0.0175,
+        "auto_share": 0.9825,
+        "hr_miss_on_auto": 0.0148,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7856
+      }
+    },
+    "0.15_0.90": {
+      "val": {
+        "review_rate": 0.0163,
+        "auto_share": 0.9837,
+        "hr_miss_on_auto": 0.0148,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7859
+      }
+    },
+    "0.20_0.60": {
+      "val": {
+        "review_rate": 0.0274,
+        "auto_share": 0.9726,
+        "hr_miss_on_auto": 0.0119,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7894
+      }
+    },
+    "0.20_0.65": {
+      "val": {
+        "review_rate": 0.0263,
+        "auto_share": 0.9737,
+        "hr_miss_on_auto": 0.0119,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7897
+      }
+    },
+    "0.20_0.70": {
+      "val": {
+        "review_rate": 0.0251,
+        "auto_share": 0.9749,
+        "hr_miss_on_auto": 0.0119,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7893
+      }
+    },
+    "0.20_0.75": {
+      "val": {
+        "review_rate": 0.0233,
+        "auto_share": 0.9767,
+        "hr_miss_on_auto": 0.0119,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7891
+      }
+    },
+    "0.20_0.81": {
+      "val": {
+        "review_rate": 0.0198,
+        "auto_share": 0.9802,
+        "hr_miss_on_auto": 0.0148,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7875
+      }
+    },
+    "0.20_0.85": {
+      "val": {
+        "review_rate": 0.0193,
+        "auto_share": 0.9807,
+        "hr_miss_on_auto": 0.0148,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.787
+      }
+    },
+    "0.20_0.90": {
+      "val": {
+        "review_rate": 0.0181,
+        "auto_share": 0.9819,
+        "hr_miss_on_auto": 0.0148,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.7873
+      }
+    },
+    "0.30_0.60": {
+      "val": {
+        "review_rate": 0.0706,
+        "auto_share": 0.9294,
+        "hr_miss_on_auto": 0.0121,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8117
+      }
+    },
+    "0.30_0.65": {
+      "val": {
+        "review_rate": 0.0694,
+        "auto_share": 0.9306,
+        "hr_miss_on_auto": 0.0121,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8119
+      }
+    },
+    "0.30_0.70": {
+      "val": {
+        "review_rate": 0.0683,
+        "auto_share": 0.9317,
+        "hr_miss_on_auto": 0.0121,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8115
+      }
+    },
+    "0.30_0.75": {
+      "val": {
+        "review_rate": 0.0665,
+        "auto_share": 0.9335,
+        "hr_miss_on_auto": 0.0121,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8113
+      }
+    },
+    "0.30_0.81": {
+      "val": {
+        "review_rate": 0.063,
+        "auto_share": 0.937,
+        "hr_miss_on_auto": 0.0151,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8095
+      }
+    },
+    "0.30_0.85": {
+      "val": {
+        "review_rate": 0.0624,
+        "auto_share": 0.9376,
+        "hr_miss_on_auto": 0.0151,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.809
+      }
+    },
+    "0.30_0.90": {
+      "val": {
+        "review_rate": 0.0613,
+        "auto_share": 0.9387,
+        "hr_miss_on_auto": 0.0151,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8092
+      }
+    },
+    "0.40_0.60": {
+      "val": {
+        "review_rate": 0.1511,
+        "auto_share": 0.8489,
+        "hr_miss_on_auto": 0.0097,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8522
+      }
+    },
+    "0.40_0.65": {
+      "val": {
+        "review_rate": 0.1499,
+        "auto_share": 0.8501,
+        "hr_miss_on_auto": 0.0097,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8524
+      }
+    },
+    "0.40_0.70": {
+      "val": {
+        "review_rate": 0.1488,
+        "auto_share": 0.8512,
+        "hr_miss_on_auto": 0.0097,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.852
+      }
+    },
+    "0.40_0.75": {
+      "val": {
+        "review_rate": 0.147,
+        "auto_share": 0.853,
+        "hr_miss_on_auto": 0.0097,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8516
+      }
+    },
+    "0.40_0.81": {
+      "val": {
+        "review_rate": 0.1447,
+        "auto_share": 0.8553,
+        "hr_miss_on_auto": 0.0097,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8506
+      }
+    },
+    "0.40_0.85": {
+      "val": {
+        "review_rate": 0.1447,
+        "auto_share": 0.8553,
+        "hr_miss_on_auto": 0.0097,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8506
+      }
+    },
+    "0.40_0.90": {
+      "val": {
+        "review_rate": 0.1435,
+        "auto_share": 0.8565,
+        "hr_miss_on_auto": 0.0097,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8508
+      }
+    },
+    "0.50_0.60": {
+      "val": {
+        "review_rate": 0.2602,
+        "auto_share": 0.7398,
+        "hr_miss_on_auto": 0.0072,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8912
+      }
+    },
+    "0.50_0.65": {
+      "val": {
+        "review_rate": 0.2596,
+        "auto_share": 0.7404,
+        "hr_miss_on_auto": 0.0072,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8913
+      }
+    },
+    "0.50_0.70": {
+      "val": {
+        "review_rate": 0.259,
+        "auto_share": 0.741,
+        "hr_miss_on_auto": 0.0072,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8913
+      }
+    },
+    "0.50_0.75": {
+      "val": {
+        "review_rate": 0.2585,
+        "auto_share": 0.7415,
+        "hr_miss_on_auto": 0.0072,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8914
+      }
+    },
+    "0.50_0.81": {
+      "val": {
+        "review_rate": 0.2567,
+        "auto_share": 0.7433,
+        "hr_miss_on_auto": 0.0072,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8909
+      }
+    },
+    "0.50_0.85": {
+      "val": {
+        "review_rate": 0.2567,
+        "auto_share": 0.7433,
+        "hr_miss_on_auto": 0.0072,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.8909
+      }
+    },
+    "0.50_0.90": {
+      "val": {
+        "review_rate": 0.2561,
+        "auto_share": 0.7439,
+        "hr_miss_on_auto": 0.0072,
+        "hr_miss_all": 0.0176,
+        "top1": 0.7841,
+        "top1_on_auto": 0.891
+      }
+    }
+  },
+  "old_thresholds_on_fusion": {
+    "val": {
+      "review_rate": 0.0181,
+      "auto_share": 0.9819,
+      "hr_miss_on_auto": 0.0148,
+      "hr_miss_all": 0.0176,
+      "top1": 0.7841,
+      "top1_on_auto": 0.7861
+    },
+    "test": {
+      "review_rate": 0.0221,
+      "auto_share": 0.9779,
+      "hr_miss_on_auto": 0.0648,
+      "hr_miss_all": 0.114,
+      "top1": 0.7301,
+      "top1_on_auto": 0.7443
+    }
+  },
+  "selected": {
+    "tau": 0.0,
+    "gate_t": 0.75,
+    "val": {
+      "review_rate": 0.021,
+      "auto_share": 0.979,
+      "hr_miss_on_auto": 0.0118,
+      "hr_miss_all": 0.0176,
+      "top1": 0.7841,
+      "top1_on_auto": 0.7872
+    }
+  },
+  "test_at_selected": {
+    "review_rate": 0.0243,
+    "auto_share": 0.9757,
+    "hr_miss_on_auto": 0.0648,
+    "hr_miss_all": 0.114,
+    "top1": 0.7301,
+    "top1_on_auto": 0.7438
+  }
+}

@@ -1,0 +1,253 @@
+{
+ "started": "2026-11-01 10:27:20",
+ "delivery_baseline": {
+  "members": [
+   "v7",
+   "dino",
+   "pn9"
+  ],
+  "weights": {
+   "v7": 0.3,
+   "dino": 0.4,
+   "pn9": 0.3
+  },
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "protocol": "候选由 B 层 cv_set_swap 预先指定；pn9 换成该组合，v7/dino 保留；权重照旧只在 val 用 0.1 格点搜（并列取最接近均匀）；test 评一次；采纳只看 A 判据 Δtest≥1.5pp 且 CI 下界>0",
+ "candidates": [
+  {
+   "cv_members": [
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "cv_delta_pp": 2.63,
+   "cv_ci95_pp": [
+    2.12,
+    3.13
+   ],
+   "cv_p_exact": 0.0,
+   "official_members": [
+    "v7",
+    "dino",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "mean_mlp128": 0.2,
+    "mean_mlp256": 0.3
+   },
+   "val": 0.7964,
+   "test": 0.7301,
+   "delta_test_pp": 0.0,
+   "b": 13,
+   "c": 13,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    -2.21,
+    2.21
+   ],
+   "passes_A": false,
+   "val_gain_pp": 1.23
+  },
+  {
+   "cv_members": [
+    "mean_linear",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "cv_delta_pp": 2.63,
+   "cv_ci95_pp": [
+    2.12,
+    3.13
+   ],
+   "cv_p_exact": 0.0,
+   "official_members": [
+    "v7",
+    "dino",
+    "mean_linear",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "mean_linear": 0.0,
+    "mean_mlp128": 0.2,
+    "mean_mlp256": 0.3
+   },
+   "val": 0.7964,
+   "test": 0.7301,
+   "delta_test_pp": 0.0,
+   "b": 13,
+   "c": 13,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    -2.21,
+    2.21
+   ],
+   "passes_A": false,
+   "val_gain_pp": 1.23
+  },
+  {
+   "cv_members": [
+    "maxv_linear",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "cv_delta_pp": 2.6,
+   "cv_ci95_pp": [
+    2.13,
+    3.09
+   ],
+   "cv_p_exact": 0.0,
+   "official_members": [
+    "v7",
+    "dino",
+    "maxv_linear",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "maxv_linear": 0.2,
+    "mean_mlp128": 0.0,
+    "mean_mlp256": 0.3
+   },
+   "val": 0.797,
+   "test": 0.7345,
+   "delta_test_pp": 0.44,
+   "b": 12,
+   "c": 10,
+   "p_exact": 0.8318,
+   "ci95_pp": [
+    -1.55,
+    2.43
+   ],
+   "passes_A": false,
+   "val_gain_pp": 1.29
+  },
+  {
+   "cv_members": [
+    "maxv_mlp128",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "cv_delta_pp": 2.58,
+   "cv_ci95_pp": [
+    2.09,
+    3.09
+   ],
+   "cv_p_exact": 0.0,
+   "official_members": [
+    "v7",
+    "dino",
+    "maxv_mlp128",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "maxv_mlp128": 0.0,
+    "mean_mlp128": 0.2,
+    "mean_mlp256": 0.3
+   },
+   "val": 0.7964,
+   "test": 0.7301,
+   "delta_test_pp": 0.0,
+   "b": 13,
+   "c": 13,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    -2.21,
+    2.21
+   ],
+   "passes_A": false,
+   "val_gain_pp": 1.23
+  },
+  {
+   "cv_members": [
+    "maxv_mlp256",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "cv_delta_pp": 2.45,
+   "cv_ci95_pp": [
+    1.98,
+    2.97
+   ],
+   "cv_p_exact": 0.0,
+   "official_members": [
+    "v7",
+    "dino",
+    "maxv_mlp256",
+    "mean_mlp128",
+    "mean_mlp256"
+   ],
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "maxv_mlp256": 0.1,
+    "mean_mlp128": 0.1,
+    "mean_mlp256": 0.3
+   },
+   "val": 0.7975,
+   "test": 0.7345,
+   "delta_test_pp": 0.44,
+   "b": 14,
+   "c": 12,
+   "p_exact": 0.845,
+   "ci95_pp": [
+    -1.77,
+    2.65
+   ],
+   "passes_A": false,
+   "val_gain_pp": 1.34
+  },
+  {
+   "cv_members": [
+    "maxv_linear",
+    "maxv_mlp256",
+    "mean_mlp256"
+   ],
+   "cv_delta_pp": 2.42,
+   "cv_ci95_pp": [
+    1.9,
+    2.94
+   ],
+   "cv_p_exact": 0.0,
+   "official_members": [
+    "v7",
+    "dino",
+    "maxv_linear",
+    "maxv_mlp256",
+    "mean_mlp256"
+   ],
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "maxv_linear": 0.1,
+    "maxv_mlp256": 0.1,
+    "mean_mlp256": 0.3
+   },
+   "val": 0.7981,
+   "test": 0.7301,
+   "delta_test_pp": 0.0,
+   "b": 12,
+   "c": 12,
+   "p_exact": 1.0,
+   "ci95_pp": [
+    -2.21,
+    2.21
+   ],
+   "passes_A": false,
+   "val_gain_pp": 1.4
+  }
+ ],
+ "cv_reference_acc": 0.8205,
+ "verdict": "B 层选出的 6 个组合回到官方 452 张：过 A 判据 0 个；Δtest 为正的 2 个（最好 +0.44pp）。结论：CV 上 +2~3pp 的效应回到跨域口径后掉到噪声带（±4.4pp）以内——这说明限制交付的不是探针容量，而是域差；换头的收益在跨域上不兑现，交付口径保持 73.01% 不动。"
+}

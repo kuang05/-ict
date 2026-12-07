@@ -1,0 +1,62 @@
+{
+  "mode": "多智能体协作",
+  "display_name": "禾医多智能体编排（诊断-处方-审计-升级）",
+  "orchestrator": "heyi-orchestrator",
+  "agents": [
+    {
+      "name": "triage-agent",
+      "role": "分诊",
+      "model_ref": "MaaS.primary",
+      "duty": "意图识别与信息补全(作物/部位/症状/图片)，路由到诊断或问答；**输入侧假药识别**：先调 safety_check(kind=question)，reject=true 时直接原样返回其 reply、不进入诊断/处方流程（程序化护栏，不依赖提示词自觉）",
+      "tools": [
+        "kb_search",
+        "safety_check"
+      ]
+    },
+    {
+      "name": "diagnosis-agent",
+      "role": "识别",
+      "model_ref": "MaaS.primary",
+      "duty": "调用 image_diagnose 工具或症状匹配，输出候选病害与置信度",
+      "tools": [
+        "image_diagnose",
+        "kb_search"
+      ]
+    },
+    {
+      "name": "prescription-agent",
+      "role": "处方",
+      "model_ref": "MaaS.primary",
+      "duty": "从知识库字段组装处方(禁新增事实)，附来源标注",
+      "tools": [
+        "get_prescription",
+        "treatment_plan",
+        "dose_calc"
+      ]
+    },
+    {
+      "name": "audit-agent",
+      "role": "审计",
+      "model_ref": "MaaS.fallback",
+      "duty": "校验输出与知识库片段一致性(药名/数字白名单核对)，拦截外溢内容；**含退化输出检测**(重复/乱码即回退模板)；调 safety_check(kind=answer) 做确定性审计，pass=false 打回处方Agent 重写",
+      "tools": [
+        "kb_search",
+        "get_prescription",
+        "safety_check"
+      ]
+    },
+    {
+      "name": "escalation-agent",
+      "role": "升级",
+      "model_ref": "MaaS.primary",
+      "duty": "高危病害升级卡注入与植保站指引(不可被下游弱化)；输出定稿后调 record_diagnosis 留痕，闭合「拍照→诊断→开方→留痕」溯源链",
+      "tools": [
+        "escalation_check",
+        "record_diagnosis"
+      ]
+    }
+  ],
+  "flow": "triage → diagnosis → prescription → audit → escalation → 输出",
+  "audit_rule": "审计Agent比对照处方Agent输入的知识库片段与最终文本，发现片段外药名/数字即打回重写(最多2次)，仍失败则降级为纯知识库模板输出",
+  "notes": "多智能体模式为AgentArts三种构建模式的完整覆盖；单智能体/工作流形态见 agent_config.json 与 workflows/"
+}

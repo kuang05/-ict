@@ -1,0 +1,29 @@
+{
+  "protocol": "AgML corn (PlantDoc-derived repack) → v3_hr CPU inference, 每类≤40张",
+  "positioning": "跨打包一致性验证(同源语料), NOT 独立泛化",
+  "n": 160,
+  "top1": 0.7438,
+  "top1_with_corn_gate": 0.9688,
+  "per_class": {
+    "Corn___Cercospora_leaf_spot Gray_leaf_spot": {
+      "acc": 1.0,
+      "acc_with_gate": 1.0,
+      "n": 40
+    },
+    "Corn___Common_rust": {
+      "acc": 0.975,
+      "acc_with_gate": 0.975,
+      "n": 40
+    },
+    "Corn___Northern_Leaf_Blight": {
+      "acc": 1.0,
+      "acc_with_gate": 1.0,
+      "n": 40
+    },
+    "Corn___healthy": {
+      "acc": 0.0,
+      "acc_with_gate": 0.9,
+      "n": 40
+    }
+  }
+}

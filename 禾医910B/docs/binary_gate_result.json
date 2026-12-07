@@ -1,0 +1,7 @@
+{
+  "protocol": "AgML corn binary gate (frozen v3_hr features + linear), balanced train/test",
+  "n_test": 1128,
+  "healthy_recall": 1.0,
+  "disease_recall": 0.9982,
+  "binary_acc": 0.9991
+}

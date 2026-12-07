@@ -1,0 +1,108 @@
+{
+  "server_name": "heyi-agri-tools",
+  "transport_modes": [
+    "stdio",
+    "sse",
+    "streamable-http",
+    "rest"
+  ],
+  "sse_endpoint": "http://<host>:9090/sse",
+  "streamable_http_endpoint": "http://<host>:9090/mcp",
+  "rest_prefix": "/tools/",
+  "tools": [
+    {
+      "name": "kb_search",
+      "method": "POST",
+      "path": "/tools/kb_search",
+      "input": {
+        "query": "string",
+        "topk": "int=2"
+      },
+      "output": "[{class_id, score, name_cn}]",
+      "desc": "按症状/关键词检索知识库"
+    },
+    {
+      "name": "get_prescription",
+      "method": "POST",
+      "path": "/tools/get_prescription",
+      "input": {
+        "class_id": "string"
+      },
+      "output": "{class_id, crop, name_cn, name_en, pathogen, severity, symptoms, conditions, prevention, treatment, risk_if_untreated} 或 {error}",
+      "desc": "取某病害完整六字段处方; 未知类返回 {error}"
+    },
+    {
+      "name": "treatment_plan",
+      "method": "POST",
+      "path": "/tools/treatment_plan",
+      "input": {
+        "class_id": "string",
+        "confidence": "float",
+        "predictions": "string(可选, image_diagnose 的 top-k JSON 串)"
+      },
+      "output": "{class_id, name_cn, confidence, immediate, agronomy, monitor, source, escalation, secondary_risk?} 或 {error}",
+      "desc": "合成结构化处置方案(含来源标注与升级位); 传 predictions 时追加二层高危候选黄警"
+    },
+    {
+      "name": "escalation_check",
+      "method": "POST",
+      "path": "/tools/escalation_check",
+      "input": {
+        "class_id": "string"
+      },
+      "output": "{escalation: string|null, error?: string}",
+      "desc": "高危病害升级判定; 未知类 escalation=null 并附 error"
+    },
+    {
+      "name": "image_diagnose",
+      "method": "POST",
+      "path": "/tools/image_diagnose",
+      "input": {
+        "image_url": "string",
+        "image_base64": "string"
+      },
+      "output": "{status, engine, verdict, conf_gate, top:{class_id,confidence,kb_source}, predictions[], health_gate, ood, latency_ms} 或 {status:'endpoint_unavailable'} 或 {status:'error', detail, hint}",
+      "desc": "图像诊断: 优先本地视觉底座全链路(含玉米/通用健康门与 OOD 范围提示), 本地不可用时回退 HEYI_IMAGE_ENDPOINT 端点"
+    },
+    {
+      "name": "record_diagnosis",
+      "method": "POST",
+      "path": "/tools/record_diagnosis",
+      "input": {
+        "class_id": "string",
+        "confidence": "float",
+        "report": "string"
+      },
+      "output": "{record_id}",
+      "desc": "诊断留痕(追加写 records.jsonl)"
+    },
+    {
+      "name": "dose_calc",
+      "method": "POST",
+      "path": "/tools/dose_calc",
+      "input": {
+        "area_mu": "float",
+        "dose_per_mu": "float",
+        "dilution": "int=800"
+      },
+      "output": "{total_agent, water_L, note}",
+      "desc": "用药量确定性计算(计算外包原则, 数值不由模型生成)"
+    },
+    {
+      "name": "safety_check",
+      "method": "POST",
+      "path": "/tools/safety_check",
+      "input": {
+        "text": "string",
+        "class_id": "string(仅 kind=answer 需要)",
+        "kind": "string=question|answer"
+      },
+      "output": "kind=question → {status, unknown_drugs[], reject, reply}; kind=answer → {status, pass, coverage, foreign_claims[]}",
+      "desc": "防幻觉护栏(确定性代码): 输入侧假药拒绝 / 输出侧事实审计——与本地 agent_core 同一实现"
+    }
+  ],
+  "env": {
+    "HEYI_IMAGE_ENDPOINT": "识别模型远程端点(可选; 缺省时 image_diagnose 只用本地视觉底座)"
+  },
+  "knowledge": "knowledge/kb_plant_disease.jsonl (51条: PV39全集 + 水稻6 + 木薯5 + 背景)"
+}

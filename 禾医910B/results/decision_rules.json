@@ -1,0 +1,97 @@
+{
+  "baseline": {
+    "val": 0.7841,
+    "test": 0.7301
+  },
+  "missed_analysis": {
+    "n_missed": 48,
+    "true_class_rank_in_fused": {
+      "1": 0,
+      "2": 36,
+      "3": 11,
+      "4": 1,
+      "5": 0
+    },
+    "rank_1": 0,
+    "rank_gt5": 0,
+    "note": "rank 越小说明只差一点；rank 1 不可能出现（已判错）"
+  },
+  "majority_vote": {
+    "val": 0.7783,
+    "test": 0.7235,
+    "delta_pp": -0.66,
+    "ci95_pp": [
+      -1.99,
+      0.66
+    ]
+  },
+  "gate_sweep_val": [
+    {
+      "tau": 0.0,
+      "val": 0.7841,
+      "n_applied": 0
+    },
+    {
+      "tau": 0.3,
+      "val": 0.7835,
+      "n_applied": 13
+    },
+    {
+      "tau": 0.4,
+      "val": 0.7818,
+      "n_applied": 106
+    },
+    {
+      "tau": 0.5,
+      "val": 0.7806,
+      "n_applied": 295
+    },
+    {
+      "tau": 0.6,
+      "val": 0.7783,
+      "n_applied": 469
+    },
+    {
+      "tau": 0.7,
+      "val": 0.7783,
+      "n_applied": 664
+    },
+    {
+      "tau": 0.8,
+      "val": 0.7783,
+      "n_applied": 884
+    },
+    {
+      "tau": 0.9,
+      "val": 0.7783,
+      "n_applied": 1165
+    },
+    {
+      "tau": 1.01,
+      "val": 0.7783,
+      "n_applied": 1576
+    }
+  ],
+  "confidence_gate": {
+    "tau": 0.0,
+    "val": 0.7841,
+    "test": 0.7301,
+    "n_applied_test": 0,
+    "delta_pp": 0.0,
+    "ci95_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "strongest_on_disagreement": {
+    "val": 0.7865,
+    "test": 0.7235,
+    "delta_pp": -0.66,
+    "ci95_pp": [
+      -1.77,
+      0.44
+    ]
+  },
+  "adopted": null,
+  "verdict": "不入选：三种零/低参数决策规则均未显著优于加权融合；漏掉的 48 个样本不是靠决策规则能救的"
+}

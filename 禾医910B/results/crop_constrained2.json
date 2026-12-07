@@ -1,0 +1,39 @@
+{
+  "note": "用独立作物后验裁剪；第一版空操作的教训见 docstring。权重仅在 val 上搜一次并固定（早期版本误在 test 上搜，属泄漏，已修）",
+  "val": {
+    "weights": [
+      0.3,
+      0.4,
+      0.3
+    ],
+    "crop_posterior_acc": 0.9049,
+    "baseline": 0.7841,
+    "crop_constrained": 0.78,
+    "delta_pp": -0.41,
+    "n_fixed": 5,
+    "n_clipped_correct": 12,
+    "n_still_wrong": 377,
+    "oracle_crop_upper_bound": 0.8565
+  },
+  "test": {
+    "weights": [
+      0.3,
+      0.4,
+      0.3
+    ],
+    "crop_posterior_acc": 0.9137,
+    "baseline": 0.7301,
+    "crop_constrained": 0.7367,
+    "delta_pp": 0.66,
+    "n_fixed": 4,
+    "n_clipped_correct": 1,
+    "n_still_wrong": 119,
+    "delta_ci95_pp": [
+      -0.22,
+      1.77
+    ],
+    "oracle_crop_upper_bound": 0.8031
+  },
+  "verdict": "不入选：作物后验不够准，裁剪会误伤正确答案",
+  "key_finding": "oracle 上界说明该路线的天花板：若作物完全判对，约束能到 80.31%（test），比基线 73.01% 高 7.30pp。实际只有 0.66ppg，差距全部来自作物后验的 8.6% 错误率。"
+}

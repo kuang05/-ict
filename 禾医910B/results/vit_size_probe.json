@@ -1,0 +1,44 @@
+{
+ "started": "2026-11-01 05:58:11",
+ "device": "npu",
+ "sizes": "518,588,658,756",
+ "protocol": "同一 3 探针换输入尺寸；518 必须复现交付口径；尺寸只用 val 选；test 单评；进融合要 Δ≥1.5pp 且 CI 下界>0",
+ "baseline3": {
+  "members": [
+   "v7",
+   "dino",
+   "pn9"
+  ],
+  "weights": {
+   "v7": 0.3,
+   "dino": 0.4,
+   "pn9": 0.3
+  },
+  "n_ties": 1,
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "gate_size518": {
+  "val": 0.7614,
+  "test": 0.7146,
+  "max_abs_dp_vs_base": 0.00021
+ },
+ "selected_by_val": "s518",
+ "verdict": "未测得：本部署的 timm 把 pos-embed 绑死在 518（588/658/756 全部 Input height doesn't match model），要测必须先 create_model(img_size=s) + resample_abs_pos_embed 插值。这不是证伪，是没测——别拿这条去改交付口径。",
+ "log": [
+  "11-01 05:58:11 | 探针种子数=3 尺寸候选=518,588,658,756",
+  "11-01 06:03:02 | 交付基线 val=0.7841 test=0.7301（期望 .7841/.7301）",
+  "11-01 06:03:03 | size=518 复用已缓存概率 val=0.7614 test=0.7146",
+  "11-01 06:03:03 | size=518 val=0.7614 test=0.7146 (0s)",
+  "11-01 06:03:03 | size=588 首次前向失败：Input height (588) doesn't match model (518).",
+  "11-01 06:03:03 | size=588 仍失败：Input height (588) doesn't match model (518).",
+  "11-01 06:03:03 | size=588 跳过",
+  "11-01 06:03:03 | size=658 首次前向失败：Input height (658) doesn't match model (518).",
+  "11-01 06:03:03 | size=658 仍失败：Input height (658) doesn't match model (518).",
+  "11-01 06:03:03 | size=658 跳过",
+  "11-01 06:03:03 | size=756 首次前向失败：Input height (756) doesn't match model (518).",
+  "11-01 06:03:03 | size=756 仍失败：Input height (756) doesn't match model (518).",
+  "11-01 06:03:03 | size=756 跳过",
+  "11-01 06:03:03 | val 选定 s518（val=0.7614 test=0.7146）"
+ ]
+}

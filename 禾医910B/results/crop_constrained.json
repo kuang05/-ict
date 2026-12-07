@@ -1,0 +1,143 @@
+{
+  "note": "硬性作物约束：无参数、单调不劣；在 val 与 test 上分别验证",
+  "crops": [
+    "Apple",
+    "Blueberry",
+    "Cherry",
+    "Corn",
+    "Grape",
+    "Peach",
+    "Pepper,_bell",
+    "Potato",
+    "Raspberry",
+    "Soybean",
+    "Squash",
+    "Strawberry",
+    "Tomato"
+  ],
+  "classes_per_crop": {
+    "Apple": 3,
+    "Blueberry": 1,
+    "Cherry": 1,
+    "Corn": 3,
+    "Grape": 2,
+    "Peach": 1,
+    "Pepper,_bell": 2,
+    "Potato": 2,
+    "Raspberry": 1,
+    "Soybean": 1,
+    "Squash": 1,
+    "Strawberry": 1,
+    "Tomato": 8
+  },
+  "val": {
+    "weights": [
+      0.3,
+      0.4,
+      0.3
+    ],
+    "baseline": 0.7841,
+    "crop_constrained": 0.7841,
+    "delta_pp": 0.0,
+    "n_fixed": 0,
+    "n_broken": 0
+  },
+  "test": {
+    "weights": [
+      0.4,
+      0.3,
+      0.3
+    ],
+    "baseline": 0.7367,
+    "crop_constrained": 0.7367,
+    "delta_pp": 0.0,
+    "n_fixed": 0,
+    "n_broken": 0,
+    "delta_ci95_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "monotonic_verified": true,
+  "verdict": "test 无增益（约束已隐含在模型里）",
+  "per_crop_gain": {
+    "Apple": {
+      "n": 34,
+      "base": 0.8529,
+      "constrained": 0.8529,
+      "delta_pp": 0.0
+    },
+    "Blueberry": {
+      "n": 22,
+      "base": 1.0,
+      "constrained": 1.0,
+      "delta_pp": 0.0
+    },
+    "Cherry": {
+      "n": 19,
+      "base": 0.4737,
+      "constrained": 0.4737,
+      "delta_pp": 0.0
+    },
+    "Corn": {
+      "n": 26,
+      "base": 0.6923,
+      "constrained": 0.6923,
+      "delta_pp": 0.0
+    },
+    "Grape": {
+      "n": 23,
+      "base": 1.0,
+      "constrained": 1.0,
+      "delta_pp": 0.0
+    },
+    "Peach": {
+      "n": 10,
+      "base": 0.9,
+      "constrained": 0.9,
+      "delta_pp": 0.0
+    },
+    "Pepper,_bell": {
+      "n": 26,
+      "base": 0.7308,
+      "constrained": 0.7308,
+      "delta_pp": 0.0
+    },
+    "Potato": {
+      "n": 27,
+      "base": 0.3333,
+      "constrained": 0.3333,
+      "delta_pp": 0.0
+    },
+    "Raspberry": {
+      "n": 17,
+      "base": 1.0,
+      "constrained": 1.0,
+      "delta_pp": 0.0
+    },
+    "Soybean": {
+      "n": 20,
+      "base": 0.7,
+      "constrained": 0.7,
+      "delta_pp": 0.0
+    },
+    "Squash": {
+      "n": 6,
+      "base": 1.0,
+      "constrained": 1.0,
+      "delta_pp": 0.0
+    },
+    "Strawberry": {
+      "n": 30,
+      "base": 0.9667,
+      "constrained": 0.9667,
+      "delta_pp": 0.0
+    },
+    "Tomato": {
+      "n": 192,
+      "base": 0.6562,
+      "constrained": 0.6562,
+      "delta_pp": 0.0
+    }
+  }
+}

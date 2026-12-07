@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="禾医">
+  <rect width="192" height="192" rx="42" fill="#166534"/>
+  <path d="M96 42C65 52 42 75 41 108c16 2 31-3 42-14 4 21 18 37 40 49 17-19 25-42 19-67 12-7 20-18 24-32-19-7-38-5-56 6-3-5-8-10-14-14Z" fill="#e8f5e9"/>
+  <path d="M96 133c1-29 12-49 36-68M63 92l23 3" fill="none" stroke="#166534" stroke-linecap="round" stroke-width="8"/>
+</svg>

@@ -1,0 +1,81 @@
+{
+ "started": "2026-11-01 18:20:14",
+ "protocol": "折只在 train+val=8,434 上分（test 452 永不进训练集）；超参/特征/归一化与 cv_head_capacity 完全一致，唯一变量=test 标签是否进训练折。每折拟合 3 粒种子取概率均值",
+ "k": 5,
+ "epochs": 60,
+ "heads": [
+  "linear",
+  "mlp128",
+  "mlp256"
+ ],
+ "n_trainval": 8434,
+ "n_test": 452,
+ "contaminated_reference": {
+  "note": "cv_head_capacity 的 OOF 分段读数（折训练集含 ~362 张带标签的 test 图）",
+  "linear_test_segment": 0.7699,
+  "mlp128_test_segment": 0.7942,
+  "mlp256_test_segment": 0.792,
+  "official_protocol_single_model": {
+   "pn9_train_only_raw": 0.7146,
+   "linear_train_only_norm": 0.7013,
+   "linear_trainval_norm": 0.7146,
+   "linear_trainval_allpool_norm": 0.6991
+  }
+ },
+ "cells": {
+  "linear": {
+   "oof_trainval_acc": 0.8223,
+   "test_mean_of_fold_models_pp": 70.13,
+   "test_fold_ensemble_acc": 0.7124,
+   "test_min_fold": 0.6903,
+   "test_max_fold": 0.7146,
+   "sec": 53.2
+  },
+  "mlp128": {
+   "oof_trainval_acc": 0.8516,
+   "test_mean_of_fold_models_pp": 72.21,
+   "test_fold_ensemble_acc": 0.7212,
+   "test_min_fold": 0.7124,
+   "test_max_fold": 0.7389,
+   "sec": 171.8
+  },
+  "mlp256": {
+   "oof_trainval_acc": 0.8555,
+   "test_mean_of_fold_models_pp": 71.95,
+   "test_fold_ensemble_acc": 0.7168,
+   "test_min_fold": 0.7102,
+   "test_max_fold": 0.7257,
+   "sec": 301.6
+  }
+ },
+ "conclusion": {
+  "linear": {
+   "contaminated_test_segment": 0.7699,
+   "clean_test_mean": 0.7013,
+   "label_leak_inflation_pp": 6.86,
+   "clean_oof_trainval": 0.8223,
+   "true_population_gap_pp": 12.1,
+   "population_note": "同一批折模型：train+val 人群 OOF 0.8223 → 官方 test 人群 0.7013，真正的跨人群落差是 12.10pp（不是 population_gap.json 原来写的 4.81pp，那个读数把被污染的 test 段当成了干净 test）",
+   "reading": "污染口径比干净口径高 6.86pp：这段差就是'折内见过 80% test 标签'的红利，不是数据量红利，也不可能在部署时兑现"
+  },
+  "mlp128": {
+   "contaminated_test_segment": 0.7942,
+   "clean_test_mean": 0.7221,
+   "label_leak_inflation_pp": 7.21,
+   "clean_oof_trainval": 0.8516,
+   "true_population_gap_pp": 12.95,
+   "population_note": "同一批折模型：train+val 人群 OOF 0.8516 → 官方 test 人群 0.7221，真正的跨人群落差是 12.95pp（不是 population_gap.json 原来写的 4.81pp，那个读数把被污染的 test 段当成了干净 test）",
+   "reading": "污染口径比干净口径高 7.21pp：这段差就是'折内见过 80% test 标签'的红利，不是数据量红利，也不可能在部署时兑现"
+  },
+  "mlp256": {
+   "contaminated_test_segment": 0.792,
+   "clean_test_mean": 0.7195,
+   "label_leak_inflation_pp": 7.25,
+   "clean_oof_trainval": 0.8555,
+   "true_population_gap_pp": 13.6,
+   "population_note": "同一批折模型：train+val 人群 OOF 0.8555 → 官方 test 人群 0.7195，真正的跨人群落差是 13.60pp（不是 population_gap.json 原来写的 4.81pp，那个读数把被污染的 test 段当成了干净 test）",
+   "reading": "污染口径比干净口径高 7.25pp：这段差就是'折内见过 80% test 标签'的红利，不是数据量红利，也不可能在部署时兑现"
+  }
+ },
+ "done": true
+}

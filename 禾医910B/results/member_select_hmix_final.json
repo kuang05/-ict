@@ -1,0 +1,207 @@
+{
+ "started": "2026-11-01 10:24:09",
+ "protocol": "val 贪子前向选择；权重只在 val 格点搜；test 单次；Δ<1.5pp 或 CI 跨 0 不采信",
+ "rejected_members": {
+  "h_mix.keep": "与 h_mix 概率逐元素相同（重复成员）"
+ },
+ "members_available": {
+  "centroid": {
+   "val": 0.6359,
+   "test": 0.5885,
+   "src": "_vitmix_probs_centroid.npz"
+  },
+  "cls_linear": {
+   "val": 0.7334,
+   "test": 0.6615,
+   "src": "_member_diversity"
+  },
+  "cls_mlp128": {
+   "val": 0.7602,
+   "test": 0.6704,
+   "src": "_member_diversity"
+  },
+  "cls_mlp256": {
+   "val": 0.752,
+   "test": 0.6659,
+   "src": "_member_diversity"
+  },
+  "dino": {
+   "val": 0.7497,
+   "test": 0.6681,
+   "src": "_base_members"
+  },
+  "h_mix": {
+   "val": 0.7474,
+   "test": 0.6858,
+   "src": "_vitmix_members.npz"
+  },
+  "knn": {
+   "val": 0.5058,
+   "test": 0.4535,
+   "src": "_vitmix_probs_knn.npz"
+  },
+  "maxv_linear": {
+   "val": 0.7281,
+   "test": 0.6814,
+   "src": "_member_diversity"
+  },
+  "maxv_mlp128": {
+   "val": 0.7398,
+   "test": 0.7035,
+   "src": "_member_diversity"
+  },
+  "maxv_mlp256": {
+   "val": 0.7485,
+   "test": 0.6947,
+   "src": "_member_diversity"
+  },
+  "mean_linear": {
+   "val": 0.7544,
+   "test": 0.7124,
+   "src": "_member_diversity"
+  },
+  "mean_mlp128": {
+   "val": 0.7713,
+   "test": 0.7235,
+   "src": "_member_diversity"
+  },
+  "mean_mlp256": {
+   "val": 0.7765,
+   "test": 0.7257,
+   "src": "_member_diversity"
+  },
+  "pn9": {
+   "val": 0.7614,
+   "test": 0.7146,
+   "src": "_base_members"
+  },
+  "pnS518": {
+   "val": 0.7614,
+   "test": 0.7146,
+   "src": "_vitmix_probs_pnS518.npz"
+  },
+  "res630": {
+   "val": 0.7532,
+   "test": 0.6969,
+   "src": "_vitmix_probs_res630.npz"
+  },
+  "res756": {
+   "val": 0.7538,
+   "test": 0.708,
+   "src": "_vitmix_probs_res756.npz"
+  },
+  "v7": {
+   "val": 0.6925,
+   "test": 0.6903,
+   "src": "_base_members"
+  }
+ },
+ "baseline": {
+  "members": [
+   "v7",
+   "dino",
+   "pn9"
+  ],
+  "weights": {
+   "v7": 0.3,
+   "dino": 0.4,
+   "pn9": 0.3
+  },
+  "n_ties": 1,
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "selected": {
+  "members": [
+   "mean_mlp256",
+   "dino",
+   "v7",
+   "h_mix",
+   "cls_mlp256",
+   "maxv_linear"
+  ],
+  "weights": {
+   "mean_mlp256": 0.2,
+   "dino": 0.3,
+   "v7": 0.1,
+   "h_mix": 0.2,
+   "cls_mlp256": 0.1,
+   "maxv_linear": 0.1
+  },
+  "n_ties": 1,
+  "val": 0.8022,
+  "test": 0.7456
+ },
+ "greedy_trace": [
+  {
+   "added": "mean_mlp256",
+   "val": 0.7765,
+   "test": 0.7257,
+   "weights": {
+    "mean_mlp256": 1.0
+   }
+  },
+  {
+   "added": "dino",
+   "val": 0.787,
+   "test": 0.7367,
+   "weights": {
+    "mean_mlp256": 0.5,
+    "dino": 0.5
+   }
+  },
+  {
+   "added": "v7",
+   "val": 0.7964,
+   "test": 0.7279,
+   "weights": {
+    "mean_mlp256": 0.4,
+    "dino": 0.3,
+    "v7": 0.3
+   }
+  },
+  {
+   "added": "h_mix",
+   "val": 0.7975,
+   "test": 0.7544,
+   "weights": {
+    "mean_mlp256": 0.2,
+    "dino": 0.4,
+    "v7": 0.1,
+    "h_mix": 0.3
+   }
+  },
+  {
+   "added": "cls_mlp256",
+   "val": 0.8005,
+   "test": 0.7323,
+   "weights": {
+    "mean_mlp256": 0.0,
+    "dino": 0.3,
+    "v7": 0.3,
+    "h_mix": 0.2,
+    "cls_mlp256": 0.2
+   }
+  },
+  {
+   "added": "maxv_linear",
+   "val": 0.8022,
+   "test": 0.7456,
+   "weights": {
+    "mean_mlp256": 0.2,
+    "dino": 0.3,
+    "v7": 0.1,
+    "h_mix": 0.2,
+    "cls_mlp256": 0.1,
+    "maxv_linear": 0.1
+   }
+  }
+ ],
+ "delta_pp": 1.55,
+ "delta_ci95_pp": [
+  -0.66,
+  3.76
+ ],
+ "adopted": false,
+ "verdict": "不入选：Δtest=+1.55pp CI=[-0.66, 3.76]，未过 1.5pp/CI 门槛，交付仍是三路 73.01%"
+}

@@ -1,0 +1,20 @@
+{
+  "test_best": {
+    "split": "test",
+    "quality": "best",
+    "tta": true,
+    "detail": {
+      "v7": 0.6903,
+      "dino": 0.6726,
+      "plantnet": 0.7146,
+      "plantnet_fused": true,
+      "fused": 0.7301,
+      "n": 452,
+      "weights": {
+        "v7": 0.3,
+        "dino": 0.4,
+        "pn": 0.3
+      }
+    }
+  }
+}

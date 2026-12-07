@@ -1,0 +1,60 @@
+{
+  "note": "物种头语义先验：M 由 train 统计；β 在 val 选；test 单次",
+  "n_species": 7806,
+  "species_seen_in_train": 1113,
+  "species_seen_ratio": 0.1426,
+  "species_map_only": {
+    "val": 0.5362,
+    "test": 0.385
+  },
+  "probe_only": {
+    "val": 0.7614,
+    "test": 0.7146
+  },
+  "beta_sweep_val": [
+    {
+      "beta": 0.0,
+      "val": 0.7614
+    },
+    {
+      "beta": 0.1,
+      "val": 0.759
+    },
+    {
+      "beta": 0.2,
+      "val": 0.7602
+    },
+    {
+      "beta": 0.3,
+      "val": 0.7602
+    },
+    {
+      "beta": 0.4,
+      "val": 0.762
+    },
+    {
+      "beta": 0.5,
+      "val": 0.7678
+    },
+    {
+      "beta": 0.6,
+      "val": 0.7684
+    },
+    {
+      "beta": 0.7,
+      "val": 0.7602
+    }
+  ],
+  "blend": {
+    "beta": 0.6,
+    "val": 0.7684,
+    "test": 0.7212
+  },
+  "delta_test_pp": 0.66,
+  "delta_ci95_pp": [
+    -1.99,
+    3.32
+  ],
+  "delta_significant": false,
+  "verdict": "不入选：物种先验未显著优于纯探针（β 选到 0 或增益不显著）"
+}

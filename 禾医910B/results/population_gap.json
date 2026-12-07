@@ -1,0 +1,126 @@
+{
+ "started": "2026-11-01 12:16:44",
+ "n_all": 8886,
+ "segment_sizes": {
+  "train": 6720,
+  "val": 1714,
+  "test": 452
+ },
+ "protocol": "全部用已落盘特征/概率；OOF 每一行都由未见它的折预测；近重复=层9 patch-mean 余弦；参照只取更早的段（val 看 train，test 看 train+val）",
+ "oof_acc_by_segment": {
+  "mean_linear": {
+   "train": 0.818,
+   "val": 0.8186,
+   "test": 0.7699,
+   "all": 0.8157
+  },
+  "mean_mlp128": {
+   "train": 0.8402,
+   "val": 0.8349,
+   "test": 0.7942,
+   "all": 0.8368
+  },
+  "mean_mlp256": {
+   "train": 0.8478,
+   "val": 0.8425,
+   "test": 0.792,
+   "all": 0.8439
+  },
+  "maxv_linear": {
+   "train": 0.7573,
+   "val": 0.7754,
+   "test": 0.6792,
+   "all": 0.7568
+  },
+  "maxv_mlp128": {
+   "train": 0.7793,
+   "val": 0.8051,
+   "test": 0.7301,
+   "all": 0.7818
+  },
+  "maxv_mlp256": {
+   "train": 0.785,
+   "val": 0.8046,
+   "test": 0.7367,
+   "all": 0.7863
+  }
+ },
+ "near_duplicate_structure": {
+  "val": {
+   "median_maxcos": 0.8451,
+   "frac_ge_0.90": 0.1184,
+   "frac_ge_0.95": 0.0286,
+   "frac_ge_0.99": 0.0,
+   "acc_neardup_ge_0.95": 0.898,
+   "acc_below_0.95": 0.8408,
+   "n_neardup_ge_0.95": 49
+  },
+  "test": {
+   "median_maxcos": 0.8661,
+   "frac_ge_0.90": 0.2279,
+   "frac_ge_0.95": 0.073,
+   "frac_ge_0.99": 0.0155,
+   "acc_neardup_ge_0.95": 0.5152,
+   "acc_below_0.95": 0.8138,
+   "n_neardup_ge_0.95": 33
+  }
+ },
+ "official_test_split_by_near_duplicate": {
+  "thr0.90": {
+   "n_near": 103,
+   "n_far": 349,
+   "delivery_acc_near": 0.7184,
+   "delivery_acc_far": 0.7335
+  },
+  "thr0.95": {
+   "n_near": 33,
+   "n_far": 419,
+   "delivery_acc_near": 0.5758,
+   "delivery_acc_far": 0.7422
+  }
+ },
+ "top5_classes_per_segment": {
+  "train": [
+   "healthy",
+   "Tomato_Yellow_Leaf_Curl_Virus",
+   "healthy",
+   "healthy",
+   "Septoria_leaf_spot"
+  ],
+  "val": [
+   "healthy",
+   "Tomato_Yellow_Leaf_Curl_Virus",
+   "healthy",
+   "healthy",
+   "healthy"
+  ],
+  "test": [
+   "Tomato_Yellow_Leaf_Curl_Virus",
+   "Tomato_mosaic_virus",
+   "healthy",
+   "healthy",
+   "Septoria_leaf_spot"
+  ]
+ },
+ "class_composition_l1_distance": {
+  "val_vs_train": 0.236,
+  "test_vs_train": 0.369,
+  "test_vs_val": 0.422
+ },
+ "decomposition": {
+  "population_gap_pp": 4.81,
+  "population_note": "同一路 mean_linear 的分段 OOF：train 0.8180 vs test 0.7699",
+  "fold_extra_training_pp": 5.53,
+  "data_note": "交付 pn9（只用 6,720 张 train 训）在这 452 张上是 0.7146，而 CV 的 mean_linear（折内还多用了 ~1,371 张 val）在**同一批 452 张**上是 0.7699",
+  "delivered_pn9_test": 0.7146,
+  "cv_linear_test_segment": 0.7699,
+  "near_dup_in_test": {
+   "n": 33,
+   "acc_near": 0.5758,
+   "acc_far": 0.7422,
+   "se_pp_at_n33": 8.7
+  }
+ },
+ "verdict": "官方 test 的 452 张**不是一个普通抽样**：同一路 mean_linear 的分段 OOF 是 train 0.8180 / val 0.8186 / test 0.7699（train−test **+4.81pp**），再叠上折内多训了 ~1,371 张 val 带来的 **+5.53pp**（交付 pn9 0.7146 → CV linear 在同批 test 上 0.7699）。两件事合起来解释了为什么 CV 报 0.82 而交付报 0.73，也解释了今晚『CV 上有功效、回官方不兑现』：**CV 的 8,886 张里 95% 是 train+val，那 452 张只占 5%，任何 CV 效应都被 easy 人群主导**。近重复这条直觉要**反过来写**：test 里与 train+val 余弦≥0.95 的 33 张交付只有 0.5758，其余 419 张是 0.7422——**看着像重复的 test 图反而更难**，但 n=33 时 SE≈8.7pp，这个反直觉只能记作待查，不能当结论用。",
+ "secs": 1.2
+}

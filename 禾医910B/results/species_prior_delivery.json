@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "weights": [
+      0.3,
+      0.4,
+      0.3
+    ],
+    "val": 0.7841,
+    "test": 0.7301
+  },
+  "candidate_species": {
+    "weights": [
+      0.3,
+      0.3,
+      0.4
+    ],
+    "val": 0.7929,
+    "test": 0.7301
+  },
+  "fixed_weights_0.3_0.4_0.3": {
+    "baseline_test": 0.7301,
+    "candidate_test": 0.7301,
+    "delta_pp": 0.0
+  },
+  "fixed_delta_ci95_pp": [
+    -1.33,
+    1.33
+  ],
+  "optimized_delta_pp": 0.0,
+  "optimized_delta_ci95_pp": [
+    -1.11,
+    1.11
+  ],
+  "optimized_delta_significant": false,
+  "verdict": "不入选：物种先验在交付级融合中无增益"
+}

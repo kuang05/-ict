@@ -1,0 +1,97 @@
+{
+  "workflow": "workflow_diagnose",
+  "display_name": "禾医诊断流",
+  "description": "影像/描述 → 检索 → 处方 → 升级判定 → 语言组织 → 组装输出",
+  "entry": "START",
+  "nodes": [
+    {
+      "id": "START",
+      "type": "start",
+      "inputs": [
+        {"name": "user_text", "type": "string", "required": false, "desc": "用户症状描述"},
+        {"name": "image_url", "type": "string", "required": false, "desc": "图片URL(可选)"},
+        {"name": "image_base64", "type": "string", "required": false, "desc": "上传图片的base64(平台「文件上传」得到的是字节，走这个入参；与 image_url 二选一)"}
+      ]
+    },
+    {
+      "id": "normalize",
+      "type": "llm",
+      "model_ref": "MaaS.primary",
+      "temperature": 0.1,
+      "system": "从用户输入提取: crop(作物,可空), part(部位,可空), symptoms(症状描述,必填)。仅输出JSON。",
+      "user_template": "用户输入: {{user_text}}",
+      "output_var": "norm"
+    },
+    {
+      "id": "image_branch",
+      "type": "condition",
+      "expr": "image_url != '' or image_base64 != ''",
+      "true_next": "image_diagnose",
+      "false_next": "kb_search"
+    },
+    {
+      "id": "image_diagnose",
+      "type": "mcp_tool",
+      "tool": "image_diagnose",
+      "args": {"image_url": "{{image_url}}", "image_base64": "{{image_base64}}"},
+      "output_var": "img_result",
+      "on_error": {
+        "strategy": "degrade",
+        "message": "图像诊断服务暂不可用，请用文字描述症状（作物+部位+表现）。",
+        "next": "kb_search_text_only"
+      },
+      "next": "kb_search"
+    },
+    {
+      "id": "kb_search_text_only",
+      "type": "mcp_tool",
+      "tool": "kb_search",
+      "args": {"query": "{{norm.symptoms}}", "topk": 1},
+      "output_var": "hits",
+      "next": "prescription"
+    },
+    {
+      "id": "kb_search",
+      "type": "mcp_tool",
+      "tool": "kb_search",
+      "args": {"query": "{{norm.symptoms}} + {{img_result.top.class_id}}", "topk": 2},
+      "output_var": "hits"
+    },
+    {
+      "id": "prescription",
+      "type": "mcp_tool",
+      "tool": "get_prescription",
+      "args": {"class_id": "{{img_result.top.class_id | default: hits[0].class_id}}"},
+      "output_var": "prescription"
+    },
+    {
+      "id": "escalation",
+      "type": "mcp_tool",
+      "tool": "escalation_check",
+      "args": {"class_id": "{{prescription.class_id}}"},
+      "output_var": "escalation_card"
+    },
+    {
+      "id": "compose",
+      "type": "llm",
+      "model_ref": "MaaS.primary",
+      "temperature": 0.3,
+      "system": "把给定事实JSON改写成面向农户的通俗诊断报告。严格约束：保留全部药名与数字；不得出现事实之外的药名、剂量、天数；末尾保留「来源: KB:<类ID>」；若给定升级卡，原样置于末尾。",
+      "user_template": "事实: {{prescription}}\n影像依据: 判定={{img_result.verdict}} 类别={{img_result.top.class_id}} 置信度={{img_result.top.confidence}} 覆盖={{img_result.coverage_note}}\n升级卡: {{escalation_card}}",
+      "output_var": "report"
+    },
+    {
+      "id": "record",
+      "type": "mcp_tool",
+      "tool": "record_diagnosis",
+      "args": {"class_id": "{{prescription.class_id}}", "confidence": "{{img_result.top.confidence | default: 0.0}}", "report": "{{report}}"},
+      "fire_and_forget": true
+    },
+    {
+      "id": "END",
+      "type": "end",
+      "outputs": {"report": "{{report}}", "escalation": "{{escalation_card}}", "source": "{{prescription.class_id}}"}
+    }
+  ],
+  "edge_notes": "节点连线按 next 字段线性执行; condition 节点二分。未显式标注的顺序节点按数组顺序连接。"
+}

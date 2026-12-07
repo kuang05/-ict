@@ -1,0 +1,228 @@
+{
+  "audited_on": "2026-10-28",
+  "source": "Crossref API (https://api.crossref.org/works/...), 可访问渠道",
+  "verified_anchors": [
+    {
+      "name": "Sensors 2026 5-shot PV->PlantDoc",
+      "doi": "10.3390/s26123632",
+      "title": "Lightweight Cross-Domain Few-Shot Plant Disease Recognition Through Target-Domain Statistical Calibration",
+      "venue": "Sensors 26(12):3632",
+      "protocol": "strict PlantVillage->PlantDoc, 5-shot, no target labels",
+      "reported": {
+        "one_shot": "42.69 +/- 0.62%",
+        "five_shot": "54.24 +/- 0.72%",
+        "note": "+/- = std over 3 strict splits; beats ProtoNet by 7.44/9.43pp"
+      },
+      "verified": true
+    },
+    {
+      "name": "IEEE ICETCI 2026 UDA",
+      "doi": "10.1109/icetci71772.2026.11710606",
+      "title": "Lightweight Domain Adaptation for Plant Disease Detection: A Systematic Study of Sub-5M Parameter Models on PlantDoc",
+      "venue": "2026 ICETCI, pp.1-8",
+      "protocol": "UDA, no target labels, models under 5M parameters",
+      "reported": {
+        "uda": "28.42%"
+      },
+      "verified": true,
+      "note": "标题即写明 Sub-5M 参数：与本项目 ResNet50(25M)+PlantNet-B(86M) 量级不同"
+    },
+    {
+      "name": "Frontiers in Plant Science 2026 (Vision Mamba)",
+      "doi": "10.3389/fpls.2026.1842426",
+      "title": "Multi-scale feature fusion-based vision mamba for robust plant disease image classification on field-acquired images",
+      "venue": "Frontiers in Plant Science, 2026",
+      "protocol": "filtered PlantDoc, RANDOM 5-fold stratified CV (in-domain, NOT official cross-domain split)",
+      "reported": {
+        "overall_accuracy": "92.67%",
+        "5fold": "92.41 +/- 0.24%",
+        "PNDNet_xception_5fold": "84.30%"
+      },
+      "verified": true,
+      "note": "同域随机划分，与官方跨域 split 的 72.35% 不可直接比较"
+    }
+  ],
+  "our_result": {
+    "protocol": "PlantDoc official cross-domain split, test=452, supervised DA (uses PlantDoc train labels, 6720 imgs)",
+    "test_top1": 0.7235,
+    "val_top1": 0.7795,
+    "weights": {
+      "v7_r50": 0.2,
+      "dinov2_small": 0.4,
+      "plantnet_layer9": 0.4
+    },
+    "seeds_verified": 5,
+    "evidence": "results/deploy_verify.json"
+  },
+  "comparability": {
+    "vs_Sensors_5shot": {
+      "delta_pp": 18.11,
+      "comparable": false,
+      "reason": "我方使用 PlantDoc train 6720 张标签（supervised DA），对方为 5-shot（每类 5 张），标签量差 3 个数量级"
+    },
+    "vs_ICETCI_UDA": {
+      "delta_pp": 43.93,
+      "comparable": false,
+      "reason": "对方为零目标域标签 UDA 且限 Sub-5M 参数，我方有标签且模型 25M+"
+    },
+    "vs_Frontiers_mamba": {
+      "delta_pp": -20.32,
+      "comparable": false,
+      "reason": "对方为同域随机 5 折（92.67%），我方为官方跨域划分；任务设定不同"
+    }
+  },
+  "conclusion": "无法宣称世界顶级：缺一条同协议（PlantDoc train 标签 + official split）的公开基线。对外只能表述为「高于 UDA/5-shot 锚点但非同协议」。",
+  "retired_claims": [
+    {
+      "claim": "MobileNetV2 89.86%",
+      "status": "撤回",
+      "reason": "无 URL/DOI/协议记录，Crossref 未检出可核实来源"
+    },
+    {
+      "claim": "EfficientNet-B3 73.31%",
+      "status": "撤回",
+      "reason": "同上"
+    }
+  ],
+  "same_protocol_search": {
+    "question": "是否存在明确使用 PlantDoc train 标签 + official split 的监督式分类基线？",
+    "answer": "本会话内不可证实（无任何文献可确认该协议）",
+    "queries_attempted": [
+      {
+        "api": "Crossref",
+        "q": "GET /works/10.1145/3371158.3371196",
+        "result": "PlantDoc 原论文确认：CoDS-COMAD 2020, is-referenced-by-count=703, reference-count=25"
+      },
+      {
+        "api": "Crossref",
+        "q": "query.bibliographic=PlantDoc+plant+disease&rows=25",
+        "result": "3,594,726 条（过宽）；筛出 6 条标题含 PlantDoc"
+      },
+      {
+        "api": "Crossref",
+        "q": "query.bibliographic=PlantDoc+27+classes+accuracy+supervised+domain+adaptation+target+domain+labels",
+        "result": "空结果——返回通用域适应论文，无 PlantDoc 分类基线"
+      },
+      {
+        "api": "Crossref",
+        "q": "query.bibliographic=PlantDoc+image+classification+transfer+learning+fine-tune+official+split+test",
+        "result": "空结果——返回通用迁移学习论文"
+      },
+      {
+        "api": "Crossref",
+        "q": "query.bibliographic=PlantDoc+field+images+classifier+state+of+the+art+comparison",
+        "result": "空结果——返回无关的 peerj table/figure DOI"
+      },
+      {
+        "api": "Crossref",
+        "q": "citing works of 10.1145/3371158.3371196",
+        "result": "不可用——Crossref 无 cited-by 端点；Semantic Scholar 返回 429 限流"
+      },
+      {
+        "api": "hf-mirror",
+        "q": "models?search=plantdoc / plantdisease",
+        "result": "仅找到同域 image_folder 模型（99.8%/96.8%），无跨域协议标注"
+      },
+      {
+        "api": "Gitee",
+        "q": "search/repositories?q=PlantDoc",
+        "result": "空结果（API 未返回）"
+      }
+    ],
+    "candidates_checked": [
+      {
+        "doi": "10.1145/3371158.3371196",
+        "title": "PlantDoc",
+        "usable": false,
+        "reason": "原论文自训 31%（检测+分类混合），非 supervised DA 分类基线"
+      },
+      {
+        "doi": "10.3389/fpls.2026.1842426",
+        "title": "Multi-scale Vision Mamba",
+        "usable": false,
+        "reason": "filtered PlantDoc 随机 5 折（同域），92.67%"
+      },
+      {
+        "doi": "10.1109/icetci71772.2026.11710606",
+        "title": "Lightweight DA Sub-5M",
+        "usable": false,
+        "reason": "UDA 28.42%，零目标域标签"
+      },
+      {
+        "doi": "10.29103/sisfo.v10i1.27063",
+        "title": "YOLO26n on PlantDoc",
+        "usable": false,
+        "reason": "目标检测任务（mAP@0.50=0.573），非分类准确率"
+      },
+      {
+        "doi": "10.1109/icacrs67045.2025.11324358",
+        "title": "Multi-Crop Plant Disease Detection using PlantDoc",
+        "usable": false,
+        "reason": "Crossref 无摘要，无法确认协议"
+      },
+      {
+        "doi": "10.62110/sciencein.jist.2025.v13.1186",
+        "title": "PlantVillage and PlantDoc: perspective review",
+        "usable": false,
+        "reason": "综述，无自有实验数字"
+      }
+    ],
+    "verdict": "「世界顶级」判定留白。对外表述限于：72.35%（supervised DA）高于 UDA 28.42% / 5-shot 54.24%，但协议不同，不构成超越证明。",
+    "next_steps": [
+      "申请 OpenCitations 或 Semantic Scholar API key，拉取 PlantDoc 被引 703 篇的完整列表并按摘要筛选",
+      "或获取 6 条候选的全文（需机构订阅）核实数据划分",
+      "或自建同协议对照：在 PlantDoc official split 上用同一评测脚本复现 ResNet50/EfficientNet-B0 端到端微调（910B 已有算力，最可行）"
+    ]
+  },
+  "citation_network_screen": {
+    "method": "OpenCitations COCI + OpenAlex (均免密钥，可访问)",
+    "source_doi": "10.1145/3371158.3371196",
+    "openalex_id": "W2989646980",
+    "total_citing_works": 794,
+    "note": "OpenAlex 报 794 篇（Crossref 报 703），以 OpenAlex 为准",
+    "funnel": {
+      "L1_mentions_plantdoc_in_abstract": 111,
+      "L2_plus_classification_keywords": 93,
+      "L3_plus_train_or_split_and_not_excluded": 18
+    },
+    "script": "model/plantdoc_citing_screen.py",
+    "evidence_json": "results/plantdoc_citing_screen.json",
+    "L3_fully_screened": true,
+    "findings": [
+      {
+        "doi": "10.3390/agriculture16161790",
+        "year": 2026,
+        "journal": "Agriculture (MDPI)",
+        "title": "A Controlled Evaluation of Dual-Channel Feature Enhancement and Multi-Level Knowledge Distillation...",
+        "quote": "A duplicate-audited PlantDoc pressure test reduced frozen-checkpoint accuracy to 30.34±1.10% and 29.57±1.10%, showing that external generalization remains unestablished.",
+        "interpretation": "**独立第三方证实本文结论**：去重审计后的 PlantDoc 压力测试精度约 30%，且明确写 'external generalization remains unestablished'。支持我方'跨域困难'的判断。"
+      },
+      {
+        "doi": "10.3389/fpls.2025.1522985",
+        "year": 2025,
+        "journal": "Frontiers in Plant Science",
+        "title": "Plant disease classification in the wild using vision transformers and mixture of experts",
+        "quote": "it demonstrated a 68% accuracy on cross-domain datasets like PlantVillage to PlantDoc, surpassing baseline models such as InceptionV3 and EfficientNet. ... Many studies have employed identical datasets for both training and testing, resulting in high accuracy rates due to inherent dataset similarities.",
+        "interpretation": "**目前找到的最接近同协议的外部结果**：ViT+MoE 在 PV→PlantDoc 跨域 68%。但设定为纯跨域（源域 PV 训练，未见 PlantDoc 标签），我方为 supervised DA（用了 PlantDoc train 6720 标签），仍非同协议。其论文正文亦明确指出文献高分多来自同域训练/测试。"
+      },
+      {
+        "doi": "10.1109/access.2023.3240100",
+        "year": 2023,
+        "journal": "IEEE Access",
+        "title": "Toward Generalization of DL-Based Plant Disease Identification Under Controlled and Field Conditions",
+        "quote": "77.50% to 80.33% accuracy was achieved for the PlantVillage dataset when combined with field-acquired images from either the PlantDoc or the CD&S dataset.",
+        "interpretation": "跨数据集混合训练，但报告的是 PlantVillage 上的精度（77.5~80.33%），非 PlantDoc test；且仅 4 类玉米，任务不同。"
+      },
+      {
+        "doi": "10.1134/s1054661825700087",
+        "year": 2025,
+        "journal": "Pattern Recognition and Image Analysis (Springer)",
+        "title": "Recognizing Plants and Their Diseases: Benchmarks for Multiclass and Multilabel Classification",
+        "quote": "EfficientNetV2B0 ... accuracy of 0.997 on the PlantVillage dataset and 0.96 on the PlantDoc dataset. (训练: ImageNet 预训练 + PlantVillage 和 PlantDoc)",
+        "interpretation": "**96% 是 misleading 的**：其任务为 'simultaneous classification of plants AND their diseases'（层次/多标签），非 27 类扁平病害分类；全文订阅墙，划分协议不可核实。不可比。"
+      }
+    ],
+    "conclusion": "在 794 篇被引文献中，**未找到任何一条满足『PlantDoc train 标签 + official split + 27 类扁平分类』的外部基线**。但找到了两条高价值证据：(1) 第三方独立证实去重后 PlantDoc 精度约 30%（支持跨域困难判断）；(2) ViT+MoE 纯跨域 PV→PlantDoc 68%（最接近的外部参照，但设定不同）。",
+    "verdict_for_world_class": "「世界顶级」不作宣称：794 篇被引文献中未找到「PlantDoc train 标签 + official split + 扁平分类」的外部基线。可站住的表述仅为：73.01%（supervised DA）高于同协议自建基线 64.38% 达 8.63pp，且高于文献纯跨域 SOTA（68%）5.01pp——但两者协议仍有差异（我方使用目标域标签）。"
+  }
+}

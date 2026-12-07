@@ -1,0 +1,81 @@
+{
+ "protocol": "纯描述性：不用 test 选参数；只刻画权重邻域的稳定性",
+ "keys": [
+  "v7",
+  "dino",
+  "pn9"
+ ],
+ "delivered_weights": [
+  0.3,
+  0.4,
+  0.3
+ ],
+ "gate_pn9_val_acc": 0.7614,
+ "simplex": {
+  "n_grid": 66,
+  "test_min": 0.6681,
+  "test_max": 0.7367,
+  "test_mean": 0.7136,
+  "test_p10_p50_p90": [
+   0.7002,
+   0.7146,
+   0.7268
+  ],
+  "val_selected_test": 0.7301,
+  "val_selected_percentile_of_test": 97.0,
+  "n_better_than_selected_on_test": 2,
+  "best_test_w": [
+   0.4,
+   0.3,
+   0.3
+  ],
+  "corr_val_test": 0.695
+ },
+ "neighborhood": {
+  "deltas": [
+   0.05,
+   0.1,
+   0.2
+  ],
+  "d0.05": {
+   "n_points": 12,
+   "test_min": 0.7279,
+   "test_mean": 0.7308,
+   "test_max": 0.7367,
+   "val_min": 0.7789,
+   "worst_vs_delivered_pp": -0.22
+  },
+  "d0.10": {
+   "n_points": 12,
+   "test_min": 0.7124,
+   "test_mean": 0.729,
+   "test_max": 0.7367,
+   "val_min": 0.7777,
+   "worst_vs_delivered_pp": -1.77
+  },
+  "d0.20": {
+   "n_points": 12,
+   "test_min": 0.7124,
+   "test_mean": 0.7235,
+   "test_max": 0.7367,
+   "val_min": 0.7719,
+   "worst_vs_delivered_pp": -1.77
+  }
+ },
+ "centroid_weights": {
+  "w": [
+   0.2998,
+   0.4003,
+   0.2998
+  ],
+  "test": 0.7301,
+  "delta_vs_delivered_pp": 0.0
+ },
+ "robustness_rule": {
+  "look_at": "neighborhood(±0.20) 与邻域质心",
+  "worst_pp": -1.77,
+  "centroid_max_abs_diff_vs_delivered": 0.0003,
+  "simplex_spread_pp_includes_degenerate_corners": 6.86
+ },
+ "verdict": "权重稳健：±0.05 邻域最差 -0.22pp、±0.20 邻域最差 -1.77pp（均值 72.35%），且邻域质心权重与交付点最大差异 0.0003（=同一个点）→ 73.01% 不是单点调出来的。整张单纯形极差 6.86pp 只说明『把某个成员权重压到 0』会退化，不代表选点脆弱"
+}

@@ -1,0 +1,169 @@
+{
+  "protocol": "app/vision.py 真实上线前处理：单视图 Resize256→CenterCrop224，无 TTA；健康门 best_v3_hr 2048-d 探针；τ_review=0.15, τ_high=0.78, gate_t=0.81",
+  "data": "/home/ma-user/work/data/pd_v3/test",
+  "n": 452,
+  "ckpt": "best_v7.pth",
+  "engine": {
+    "module_loaded": true,
+    "engine_loaded": true,
+    "ckpt_chain": [
+      "best_v7_portable.pt",
+      "best_v7.pth",
+      "best_v3_portable.pt",
+      "best_v3.pth",
+      "best_v3_hr.pth"
+    ],
+    "ckpt_skipped": [
+      "best_v7_portable.pt: 文件不存在"
+    ],
+    "ckpt": "best_v7.pth",
+    "backbone": "resnet50"
+  },
+  "top1": 0.6681,
+  "top3": 0.8341,
+  "high_risk_n": 114,
+  "high_risk_recall@1": 0.5614,
+  "high_risk_missed_as_healthy_before_gate": 0.0702,
+  "high_risk_missed_as_healthy_after_gate": 0.0351,
+  "review_rate": 0.0243,
+  "unclear_rate": 0.0,
+  "gate_flag_rate": 0.5664,
+  "vlm_second_opinion_rate": 0.1416,
+  "tier_counts": {
+    "low": 187,
+    "high": 265
+  },
+  "latency_predict_ms": {
+    "mean": 1345.0,
+    "p50": 1292.0,
+    "p95": 1481
+  },
+  "latency_gate_ms": {
+    "mean": 1324.4,
+    "p50": 1272.6,
+    "p95": 1426.8014430999756
+  },
+  "gate_errors": {},
+  "errors_sample": [
+    {
+      "gt": "Apple___Apple_scab",
+      "pred": "Blueberry___healthy",
+      "conf": 0.1594,
+      "top3": [
+        "Blueberry___healthy",
+        "Apple___Cedar_apple_rust",
+        "Tomato___Bacterial_spot"
+      ],
+      "p_disease": 0.7963,
+      "gate_flagged": false
+    },
+    {
+      "gt": "Apple___Apple_scab",
+      "pred": "Apple___Cedar_apple_rust",
+      "conf": 0.9395,
+      "top3": [
+        "Apple___Cedar_apple_rust",
+        "Grape___Black_rot",
+        "Grape___healthy"
+      ],
+      "p_disease": 0.9999,
+      "gate_flagged": true
+    },
+    {
+      "gt": "Apple___Cedar_apple_rust",
+      "pred": "Apple___Apple_scab",
+      "conf": 0.864,
+      "top3": [
+        "Apple___Apple_scab",
+        "Apple___Cedar_apple_rust",
+        "Potato___Late_blight"
+      ],
+      "p_disease": 0.9998,
+      "gate_flagged": true
+    },
+    {
+      "gt": "Apple___healthy",
+      "pred": "Apple___Apple_scab",
+      "conf": 0.5674,
+      "top3": [
+        "Apple___Apple_scab",
+        "Apple___healthy",
+        "Cherry___healthy"
+      ],
+      "p_disease": 0.1633,
+      "gate_flagged": false
+    },
+    {
+      "gt": "Apple___healthy",
+      "pred": "Tomato___healthy",
+      "conf": 0.6762,
+      "top3": [
+        "Tomato___healthy",
+        "Blueberry___healthy",
+        "Pepper,_bell___healthy"
+      ],
+      "p_disease": 0.0,
+      "gate_flagged": false
+    },
+    {
+      "gt": "Apple___healthy",
+      "pred": "Strawberry___healthy",
+      "conf": 0.5649,
+      "top3": [
+        "Strawberry___healthy",
+        "Pepper,_bell___healthy",
+        "Raspberry___healthy"
+      ],
+      "p_disease": 0.0207,
+      "gate_flagged": false
+    },
+    {
+      "gt": "Cherry___healthy",
+      "pred": "Peach___healthy",
+      "conf": 0.8685,
+      "top3": [
+        "Peach___healthy",
+        "Apple___healthy",
+        "Apple___Cedar_apple_rust"
+      ],
+      "p_disease": 0.0008,
+      "gate_flagged": false
+    },
+    {
+      "gt": "Cherry___healthy",
+      "pred": "Apple___healthy",
+      "conf": 0.4971,
+      "top3": [
+        "Apple___healthy",
+        "Peach___healthy",
+        "Blueberry___healthy"
+      ],
+      "p_disease": 0.001,
+      "gate_flagged": false
+    },
+    {
+      "gt": "Cherry___healthy",
+      "pred": "Peach___healthy",
+      "conf": 0.8963,
+      "top3": [
+        "Peach___healthy",
+        "Cherry___healthy",
+        "Grape___healthy"
+      ],
+      "p_disease": 0.0,
+      "gate_flagged": false
+    },
+    {
+      "gt": "Cherry___healthy",
+      "pred": "Peach___healthy",
+      "conf": 0.6411,
+      "top3": [
+        "Peach___healthy",
+        "Cherry___healthy",
+        "Tomato___Tomato_mosaic_virus"
+      ],
+      "p_disease": 0.0,
+      "gate_flagged": false
+    }
+  ]
+}

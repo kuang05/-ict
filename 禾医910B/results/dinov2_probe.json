@@ -1,0 +1,9 @@
+{
+  "probe": "dinov2_probe.npz",
+  "feat_dim": 384,
+  "val": 0.7497,
+  "test": 0.6681,
+  "best_ep": 14,
+  "size_kb": 39.4,
+  "protocol": "frozen DINOv2-small CLS -> Linear(27), trained on pd_v3 train only"
+}

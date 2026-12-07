@@ -1,0 +1,6 @@
+# 可选组件(按需安装)
+mcp>=1.0               # mcp_server.py 的 stdio/SSE 形态(REST形态无需)
+agentarts-sdk          # runtime_app.py 的官方SDK路径(缺席时自动本地孪生)
+pillow>=10.0           # 图像预处理(识别端点侧)
+requests>=2.31         # 评测器HTTP模式
+pytest>=8.0            # 单元测试

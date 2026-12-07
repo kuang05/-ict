@@ -1,0 +1,175 @@
+{
+ "pre_registered_rule": "val 格点搜(0.1) → test 一次；采纳需 Δ≥+1.5pp 且 CI 下界>0 且优于随机选择对照中位数",
+ "delivered": {
+  "keys": [
+   "v7",
+   "dino",
+   "pn9"
+  ],
+  "weights": [
+   0.3,
+   0.4,
+   0.3
+  ]
+ },
+ "gate_row_order": {
+  "pn9_val_acc": 0.7614,
+  "pn9_test_acc": 0.7146
+ },
+ "baseline": {
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "random_selection_control": {
+  "n_draws": 200,
+  "median_test": 0.7146,
+  "p90_test": 0.7323,
+  "max_test": 0.7434,
+  "note": "不靠 val、纯随机挑 3 个成员+随机权重的 test 分布；任何 val 选出的组合必须先赢它的中位数"
+ },
+ "replacement_trials": [
+  {
+   "replaces_pn9_with": "mean_mlp128",
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.2,
+    "mean_mlp128": 0.5
+   },
+   "val": 0.7905,
+   "val_ties": 1,
+   "test": 0.7389,
+   "delta_vs_delivered_pp": 0.88,
+   "beats_random_median": true,
+   "single_path_test": 0.7235
+  },
+  {
+   "replaces_pn9_with": "maxv_mlp256",
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "maxv_mlp256": 0.4
+   },
+   "val": 0.7894,
+   "val_ties": 1,
+   "test": 0.7367,
+   "delta_vs_delivered_pp": 0.66,
+   "beats_random_median": true,
+   "single_path_test": 0.6947
+  },
+  {
+   "replaces_pn9_with": "maxv_mlp128",
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "maxv_mlp128": 0.4
+   },
+   "val": 0.7894,
+   "val_ties": 1,
+   "test": 0.7345,
+   "delta_vs_delivered_pp": 0.44,
+   "beats_random_median": true,
+   "single_path_test": 0.7035
+  },
+  {
+   "replaces_pn9_with": "maxv_linear",
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "maxv_linear": 0.4
+   },
+   "val": 0.7841,
+   "val_ties": 1,
+   "test": 0.7323,
+   "delta_vs_delivered_pp": 0.22,
+   "beats_random_median": true,
+   "single_path_test": 0.6814
+  },
+  {
+   "replaces_pn9_with": "pn9",
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.4,
+    "pn9": 0.3
+   },
+   "val": 0.7841,
+   "val_ties": 1,
+   "test": 0.7301,
+   "delta_vs_delivered_pp": 0.0,
+   "beats_random_median": true,
+   "single_path_test": 0.7146
+  },
+  {
+   "replaces_pn9_with": "mean_mlp256",
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.3,
+    "mean_mlp256": 0.4
+   },
+   "val": 0.7964,
+   "val_ties": 1,
+   "test": 0.7279,
+   "delta_vs_delivered_pp": -0.22,
+   "beats_random_median": true,
+   "single_path_test": 0.7257
+  },
+  {
+   "replaces_pn9_with": "mean_linear",
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.4,
+    "mean_linear": 0.3
+   },
+   "val": 0.7865,
+   "val_ties": 1,
+   "test": 0.7257,
+   "delta_vs_delivered_pp": -0.44,
+   "beats_random_median": true,
+   "single_path_test": 0.7124
+  },
+  {
+   "replaces_pn9_with": "cls_mlp128",
+   "weights": {
+    "v7": 0.4,
+    "dino": 0.3,
+    "cls_mlp128": 0.3
+   },
+   "val": 0.7929,
+   "val_ties": 1,
+   "test": 0.719,
+   "delta_vs_delivered_pp": -1.11,
+   "beats_random_median": true,
+   "single_path_test": 0.6704
+  },
+  {
+   "replaces_pn9_with": "cls_mlp256",
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.4,
+    "cls_mlp256": 0.3
+   },
+   "val": 0.7923,
+   "val_ties": 1,
+   "test": 0.7168,
+   "delta_vs_delivered_pp": -1.33,
+   "beats_random_median": true,
+   "single_path_test": 0.6659
+  },
+  {
+   "replaces_pn9_with": "cls_linear",
+   "weights": {
+    "v7": 0.2,
+    "dino": 0.4,
+    "cls_linear": 0.4
+   },
+   "val": 0.7865,
+   "val_ties": 1,
+   "test": 0.7013,
+   "delta_vs_delivered_pp": -2.88,
+   "beats_random_median": false,
+   "single_path_test": 0.6615
+  }
+ ],
+ "n_trials": 10,
+ "adopted": [],
+ "verdict": "替换 pn9 的最好一组是 mean_mlp128：val 0.7905 → test 0.7389（Δ=+0.88pp vs 交付 73.01%），随机选择对照中位 0.7146；采纳名单=空（未过登记判据）"
+}

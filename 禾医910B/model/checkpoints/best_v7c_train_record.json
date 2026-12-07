@@ -1,0 +1,130 @@
+{
+  "tag": "v7c",
+  "args": {
+    "pv_data": "/home/ma-user/work/data/pv/Plant_leave_diseases_dataset_without_augmentation",
+    "pd_root": "/home/ma-user/work/data/pd_v3",
+    "backbone": "resnet50",
+    "epochs": 20,
+    "batch": 64,
+    "lr": 0.0003,
+    "workers": 32,
+    "pv_per_class": 600,
+    "extra_data": "/home/ma-user/work/data/pv_extra",
+    "img_size": 224,
+    "mixup": 0.0,
+    "mixup_p": 0.5,
+    "extend_classes": false,
+    "ema_decay": 0.0,
+    "pd_repeat": 3,
+    "mix_p": 0.5,
+    "high_risk_weight": 1.0,
+    "no_mixstyle": false,
+    "init": "",
+    "out": "/home/ma-user/work/new/model/checkpoints/best_v7c.pth",
+    "tag": "v7c"
+  },
+  "best_pd_val_acc": 0.6896,
+  "best_epoch": 17,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.4914,
+      "pd_val_acc": 0.5846
+    },
+    {
+      "epoch": 2,
+      "loss": 1.1609,
+      "pd_val_acc": 0.6225
+    },
+    {
+      "epoch": 3,
+      "loss": 1.0777,
+      "pd_val_acc": 0.6243
+    },
+    {
+      "epoch": 4,
+      "loss": 1.022,
+      "pd_val_acc": 0.6383
+    },
+    {
+      "epoch": 5,
+      "loss": 0.9809,
+      "pd_val_acc": 0.661
+    },
+    {
+      "epoch": 6,
+      "loss": 0.9444,
+      "pd_val_acc": 0.6651
+    },
+    {
+      "epoch": 7,
+      "loss": 0.9158,
+      "pd_val_acc": 0.6558
+    },
+    {
+      "epoch": 8,
+      "loss": 0.8886,
+      "pd_val_acc": 0.6476
+    },
+    {
+      "epoch": 9,
+      "loss": 0.8637,
+      "pd_val_acc": 0.6499
+    },
+    {
+      "epoch": 10,
+      "loss": 0.8488,
+      "pd_val_acc": 0.6698
+    },
+    {
+      "epoch": 11,
+      "loss": 0.8321,
+      "pd_val_acc": 0.668
+    },
+    {
+      "epoch": 12,
+      "loss": 0.8115,
+      "pd_val_acc": 0.6604
+    },
+    {
+      "epoch": 13,
+      "loss": 0.7978,
+      "pd_val_acc": 0.6849
+    },
+    {
+      "epoch": 14,
+      "loss": 0.7898,
+      "pd_val_acc": 0.6651
+    },
+    {
+      "epoch": 15,
+      "loss": 0.7794,
+      "pd_val_acc": 0.6709
+    },
+    {
+      "epoch": 16,
+      "loss": 0.7719,
+      "pd_val_acc": 0.6785
+    },
+    {
+      "epoch": 17,
+      "loss": 0.7685,
+      "pd_val_acc": 0.6896
+    },
+    {
+      "epoch": 18,
+      "loss": 0.764,
+      "pd_val_acc": 0.6844
+    },
+    {
+      "epoch": 19,
+      "loss": 0.7623,
+      "pd_val_acc": 0.6849
+    },
+    {
+      "epoch": 20,
+      "loss": 0.7588,
+      "pd_val_acc": 0.6861
+    }
+  ]
+}

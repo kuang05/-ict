@@ -1,0 +1,66 @@
+{
+ "row_alignment_with_v7_probs": true,
+ "delivered": {
+  "weights": [
+   0.3,
+   0.4,
+   0.3
+  ],
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "polluted_val": {
+  "n_listed": 19,
+  "n_matched_by_path": 19,
+  "files": [
+   "i345_c0.jpg",
+   "i1760_c0.jpg",
+   "i1760_c0.jpg",
+   "i345_c0.jpg",
+   "i717_c0.jpg",
+   "i837_c0.jpg",
+   "i1287_c0.jpg",
+   "i1287_c0.jpg",
+   "i1687_c0.jpg",
+   "i939_c0.jpg",
+   "i811_c0.jpg",
+   "i1403_c0.jpg",
+   "i1287_c0.jpg",
+   "i837_c0.jpg",
+   "i1287_c0.jpg",
+   "i1687_c0.jpg",
+   "i1403_c0.jpg",
+   "i939_c0.jpg",
+   "i811_c0.jpg"
+  ]
+ },
+ "resel": {
+  "by_full_val": {
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.4,
+    "pn9": 0.3
+   },
+   "val": 0.7841,
+   "ties": 1,
+   "test": 0.7301
+  },
+  "by_clean_val": {
+   "weights": {
+    "v7": 0.3,
+    "dino": 0.4,
+    "pn9": 0.3
+   },
+   "val_full_subset": 0.783,
+   "val_all": 0.7841,
+   "ties": 1,
+   "test": 0.7301
+  }
+ },
+ "verdict": {
+  "weights_changed": false,
+  "delta_test_pp": 0.0,
+  "conclusion": "同一组权重、test 变化 <1.5pp → 19 张近似重复不改变交付结论",
+  "note": "干净 val 上 val 分数天然更低（少 19 张被看过的题），这不是退步"
+ }
+}

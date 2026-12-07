@@ -1,0 +1,125 @@
+{
+  "stages": {
+    "router_train": {
+      "best_val_crop": 0.8725,
+      "history": []
+    },
+    "router_eval": {
+      "pd_test_crop_acc": 0.8606,
+      "rice_routed": 1.0
+    }
+  },
+  "crops": [
+    "Apple",
+    "Blueberry",
+    "Cherry",
+    "Corn",
+    "Grape",
+    "Peach",
+    "Pepper,_bell",
+    "Potato",
+    "Raspberry",
+    "Rice",
+    "Soybean",
+    "Squash",
+    "Strawberry",
+    "Tomato"
+  ],
+  "conditional_decode": {
+    "val": {
+      "n": 1714,
+      "baseline_tta4": 0.6925,
+      "sweep": {
+        "0.00": {
+          "applied": 1714,
+          "top1": 0.6768,
+          "delta_pp": -1.575
+        },
+        "0.50": {
+          "applied": 1565,
+          "top1": 0.6867,
+          "delta_pp": -0.583
+        },
+        "0.70": {
+          "applied": 1372,
+          "top1": 0.6949,
+          "delta_pp": 0.233
+        },
+        "0.80": {
+          "applied": 1246,
+          "top1": 0.6937,
+          "delta_pp": 0.117
+        },
+        "0.90": {
+          "applied": 721,
+          "top1": 0.6914,
+          "delta_pp": -0.117
+        },
+        "0.95": {
+          "applied": 6,
+          "top1": 0.6925,
+          "delta_pp": 0.0
+        },
+        "0.99": {
+          "applied": 0,
+          "top1": 0.6925,
+          "delta_pp": 0.0
+        }
+      }
+    },
+    "test": {
+      "n": 452,
+      "baseline_tta4": 0.6903,
+      "sweep": {
+        "0.00": {
+          "applied": 452,
+          "top1": 0.6637,
+          "delta_pp": -2.655
+        },
+        "0.50": {
+          "applied": 424,
+          "top1": 0.677,
+          "delta_pp": -1.327
+        },
+        "0.70": {
+          "applied": 397,
+          "top1": 0.6814,
+          "delta_pp": -0.885
+        },
+        "0.80": {
+          "applied": 375,
+          "top1": 0.6903,
+          "delta_pp": 0.0
+        },
+        "0.90": {
+          "applied": 235,
+          "top1": 0.6903,
+          "delta_pp": 0.0
+        },
+        "0.95": {
+          "applied": 1,
+          "top1": 0.6903,
+          "delta_pp": 0.0
+        },
+        "0.99": {
+          "applied": 0,
+          "top1": 0.6903,
+          "delta_pp": 0.0
+        }
+      }
+    }
+  },
+  "selected_t": "0.70",
+  "selected": {
+    "val": {
+      "applied": 1372,
+      "top1": 0.6949,
+      "delta_pp": 0.233
+    },
+    "test": {
+      "applied": 397,
+      "top1": 0.6814,
+      "delta_pp": -0.885
+    }
+  }
+}

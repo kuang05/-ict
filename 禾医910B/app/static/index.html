@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#166534">
+<meta name="description" content="禾医农事智能体：用照片识别作物病害，查看有知识库来源的防控建议。">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="icon" href="/static/heyi.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/heyi-192.png">
+<title>禾医农事智能体 · 可视化Demo</title>
+<style>
+  :root{--green:#1a7f37;--bg:#f4f8f4;--card:#fff;--line:#dce8dc;--ink:#1b2a1e;--accent:#e8590c;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft YaHei",system-ui,sans-serif;}
+  body{background:var(--bg);color:var(--ink);}
+  header{background:linear-gradient(120deg,#14532d,#1a7f37);color:#fff;padding:18px 28px;}
+  header h1{font-size:20px;} header p{font-size:12px;opacity:.85;margin-top:2px;}
+  main{max-width:1080px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;}
+  @media(max-width:860px){main{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;}
+  .card h2{font-size:14px;color:var(--green);margin-bottom:10px;}
+  .tag{display:inline-block;background:#e7f3e7;color:var(--green);border-radius:6px;padding:2px 10px;font-size:12px;margin-left:6px;}
+  .tag.warn{background:#fef2f2;color:#b91c1c;}
+  .msgs{min-height:250px;max-height:360px;overflow-y:auto;font-size:13px;line-height:1.6;}
+  .msg{margin:8px 0;padding:9px 12px;border-radius:10px;max-width:94%;white-space:pre-wrap;}
+  .msg.u{background:#e7f3e7;margin-left:auto;} .msg.a{background:#f1f4f1;}
+  .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .row input[type=text]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;}
+  .btn{background:var(--green);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;}
+  .btn.alt{background:#4b5f4b;} .btn:disabled{background:#9db89d;}
+  .drop{border:2px dashed #9dc49d;border-radius:10px;padding:14px;text-align:center;font-size:12px;cursor:pointer;background:#fbfdfb;margin-bottom:8px;}
+  .drop img{max-width:100%;max-height:140px;border-radius:6px;margin-top:6px;}
+  .escalation{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;padding:10px;font-size:13px;margin-top:8px;white-space:pre-wrap;}
+  .src{font-size:12px;color:#5c6f5e;margin-top:6px;}
+  .refs span{display:inline-block;background:#eef4ee;border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin:2px 4px 0 0;font-size:11px;}
+  .kv{font-size:12px;color:#4b5f4b;line-height:1.8;}
+  .kv b{color:var(--green);}
+  .audit{font-size:12px;margin-top:6px;padding:8px;border-radius:8px;background:#eef7ee;border:1px solid #d3e8d3;}
+  .audit.bad{background:#fef2f2;border-color:#fecaca;}
+  .recs{font-size:12px;color:#4b5f4b;}
+  .recs li{margin:5px 0 5px 18px;list-style:disc;}
+  .so{font-size:12px;margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid #d3e8d3;background:#eef7ee;white-space:pre-wrap;line-height:1.6;}
+  .so.warn{background:#fff7ed;border-color:#fed7aa;color:#9a3412;}
+  .so.bad{background:#fef2f2;border-color:#fecaca;color:#b91c1c;}
+  .so.muted{background:#f1f4f1;border-color:var(--line);color:#5c6f5e;}
+  .verdict{font-size:15px;font-weight:bold;border-radius:8px;padding:8px 12px;margin-top:8px;}
+  .verdict.improved{background:#e7f3e7;color:#1a7f37;}
+  .verdict.worsened{background:#fef2f2;color:#b91c1c;}
+  .verdict.stable{background:#fff7ed;color:#9a3412;}
+  .fu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;}
+  @media(max-width:860px){.fu{grid-template-columns:1fr;}}
+  .drop.sel{border-color:var(--green);background:#eef7ee;}
+  .tabs{grid-column:1/-1;display:flex;gap:8px;margin-bottom:-6px;}
+  .tab{background:#fff;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;padding:8px 16px;font-size:13px;color:#4b5f4b;}
+  .tab.on{color:var(--green);font-weight:bold;box-shadow:0 -2px 0 var(--green) inset;}
+  footer{max-width:1080px;margin:14px auto 26px;padding:0 14px;font-size:12px;color:#6b7f6b;}
+  :focus-visible{outline:3px solid #e8590c;outline-offset:3px;}
+  button,a,.drop{touch-action:manipulation;}
+  button{min-height:44px;}
+  .drop{min-height:64px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;color:var(--ink);line-height:1.6;}
+  .drop img{flex:0 1 100%;object-fit:contain;}
+  .msgs{scroll-behavior:smooth;}
+  .network{position:sticky;top:0;z-index:2;padding:9px 14px;background:#155e35;color:#fff;text-align:center;font-size:14px;font-weight:600;}
+  .network.offline{background:#9a3412;}
+  .network[hidden]{display:none;}
+  button:disabled{cursor:wait;opacity:.75;}
+  @media(max-width:520px){header{padding:16px;}header h1{font-size:18px;}header h1 span{display:block;margin-top:5px;}main{margin:12px auto;gap:12px;}.card{padding:14px}.msgs{max-height:45vh;min-height:180px}.tab{flex:1;padding:9px 8px;min-height:44px}.row input[type=text]{min-height:44px}.drop img{max-height:210px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+</style>
+</head>
+<body>
+<header>
+  <h1>禾医 · 农作物病虫害智能体 <span style="font-size:12px;opacity:.8">华为ICT大赛创新赛·赛题二（AgentArts）可视化Demo</span></h1>
+  <p>事实来自结构化植保知识库 · 大模型仅做语言组织 · 高危病害自动升级 · 处方逐条可溯源 · 输出经审计Agent程序化校验 · 低置信触发 <b>VLM第二意见仲裁</b> · 支持 <b>复诊时序对比</b> 评估药效</p>
+</header>
+<div id="networkNotice" class="network" role="status" aria-live="polite" hidden></div>
+<main>
+  <nav class="tabs" aria-label="功能快捷导航">
+    <button type="button" class="tab on" id="tabDiag" aria-controls="secDiag" aria-pressed="true" onclick="goTab('diag')">① 诊断 / 问答</button>
+    <button type="button" class="tab" id="tabFu" aria-controls="secFu" aria-pressed="false" onclick="goTab('fu')">② 复诊对比</button>
+    <button type="button" class="tab" id="tabRec" aria-controls="secRec" aria-pressed="false" onclick="goTab('rec')">③ 留痕记录</button>
+  </nav>
+  <section class="card" id="secDiag">
+    <h2>症状诊断（文字或拍照） <span class="tag" id="llmTag">知识库模板模式</span></h2>
+    <div class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions text" aria-label="诊断与问答记录"></div>
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="选择或拖入作物叶片照片" aria-describedby="uploadHelp" aria-controls="file">选择或拖入病叶照片（可选）<input type="file" id="file" aria-label="选择作物照片" accept="image/jpeg,image/png,image/webp,image/bmp" capture="environment" hidden><img id="preview" alt="待诊断照片预览" style="display:none"></div>
+    <p id="uploadHelp" class="src">支持 JPG、PNG、WebP 或 BMP，最大 12 MB。照片会发送到禾医服务进行识别，请只上传授权照片。</p>
+    <div class="row"><label for="q" class="src">症状描述（选填）</label><input type="text" id="q" maxlength="512" aria-describedby="questionHelp" placeholder="例如：番茄叶片背面有紫灰色霉层"><button type="button" class="btn" id="go" onclick="submit()">诊断 / 提问</button></div>
+    <span id="questionHelp" class="src">请描述作物、部位和症状。也可以只上传照片；建议先问农技人员再施药。</span>
+    <div id="diagStatus" class="so muted" role="status" aria-live="polite" hidden></div>
+    <div style="font-size:14px;color:#37533c;margin-top:10px" aria-label="常用问题">
+      常见问题：<a href="#" onclick="quick('番茄叶片背面有紫灰色霉层怎么办？');return false">番茄叶霉病</a> ·
+      <a href="#" onclick="quick('晚疫病三天毁棚了怎么办');return false">晚疫病（高危）</a> ·
+      <a href="#" onclick="quick('柑橘园发现红鼻子果子树黄化怎么办');return false">柑橘黄龙病（高危）</a> ·
+      <a href="#" onclick="quick('听说用神灭灵乳油治晚疫病特效，怎么配比？');return false">药名核验示例</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>最近一次应答解析</h2>
+    <div class="kv" id="parse">暂无。发起诊断后这里展示：命中工作流 / 知识库来源 / 升级卡 / <b>审计Agent校验结果</b>。</div>
+    <div id="so"></div>
+    <div id="esc"></div>
+    <div class="refs" id="refs"></div>
+  </section>
+  <section class="card" id="secFu" style="grid-column:1/-1;">
+    <h2>复诊对比（用药效果时序对比） <span class="tag">原创机制 · 确定性计算</span></h2>
+    <p style="font-size:12px;color:#6b7f6b;margin-bottom:8px">上传同一叶片的「处置前 / 处置后」两张照片，对比病斑信号变化，判定 改善 / 恶化 / 稳定 并给出复诊建议。调用 <code>POST /followup</code>（multipart 字段 before、after）。全程确定性计算，不经大模型。</p>
+    <div class="fu">
+      <div class="drop" id="dropBefore" role="button" tabindex="0" aria-label="选择处置前的叶片照片" aria-controls="fileBefore">① 处置前照片<input type="file" id="fileBefore" aria-label="选择处置前照片" accept="image/jpeg,image/png,image/webp,image/bmp" capture="environment" hidden><img id="prevBefore" alt="处置前照片预览" style="display:none"></div>
+      <div class="drop" id="dropAfter" role="button" tabindex="0" aria-label="选择处置后的叶片照片" aria-controls="fileAfter">② 处置后照片<input type="file" id="fileAfter" aria-label="选择处置后照片" accept="image/jpeg,image/png,image/webp,image/bmp" capture="environment" hidden><img id="prevAfter" alt="处置后照片预览" style="display:none"></div>
+    </div>
+    <div class="row"><button class="btn" id="fuGo" onclick="submitFollowup()">对比疗效</button>
+      <span style="font-size:12px;color:#6b7f6b;align-self:center">阈值 ±20%：低于此为改善，高于此为恶化</span></div>
+    <div id="fuOut" role="status" aria-live="polite"></div>
+  </section>
+  <section class="card" id="secRec" style="grid-column:1/-1;">
+    <h2>对话记录 <button class="btn alt" style="padding:4px 12px;font-size:12px" onclick="loadRecs()">刷新留痕</button>
+    <button class="btn alt" style="padding:4px 12px;font-size:12px" onclick="exportLatest()">导出最近报告(Markdown)</button></h2>
+    <ul class="recs" id="recs"><li>暂无</li></ul>
+    <div id="recordStatus" class="so muted" role="status" aria-live="polite" hidden></div>
+  </section>
+</main>
+<footer>HeYi AgriAgent · 赛题二交付 · 防幻觉三层护栏（事实层/编排层/<b>审计层</b>）· AgentArts 平台形态见 docs/03</footer>
+<script>
+const $=s=>document.querySelector(s);
+const SESSION = "sess-" + Math.random().toString(36).slice(2, 10);
+const MAX_UPLOAD_BYTES=12*1024*1024;
+const IMAGE_TYPES=new Set(['image/jpeg','image/png','image/webp','image/bmp']);
+const PREVIEW_URLS=new WeakMap();
+function add(who,text){const m=document.createElement('div');m.className='msg '+who;m.textContent=String(text??'');
+  $('#msgs').appendChild(m);$('#msgs').scrollTo({top:$('#msgs').scrollHeight,behavior:'smooth'});}
+function showMessage(target,message,tone='muted'){
+  const node=typeof target==='string'?$(target):target;
+  node.className='so '+tone;node.textContent=String(message);node.hidden=false;
+}
+function uploadError(f,label){
+  if(!f)return '';
+  if(!IMAGE_TYPES.has((f.type||'').toLowerCase()))return `${label}仅支持 JPG、PNG、WebP 或 BMP 图片，请重新选择。`;
+  if(f.size>MAX_UPLOAD_BYTES)return `${label}图片大于 12 MB，请压缩后重试。`;
+  if(f.size<=0)return `${label}照片为空，请重新选择图片。`;
+  return '';
+}
+async function fetchBounded(url,options={},timeoutMs=45000){
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{return await fetch(url,{...options,signal:controller.signal});}
+  catch(e){if(e.name==='AbortError')throw new Error('请求超过 45 秒，请检查网络后重试。');throw e;}
+  finally{clearTimeout(timer);}
+}
+async function readJson(url,options){
+  const response=await fetchBounded(url,options);
+  let data;try{data=await response.json();}catch(_){data={};}
+  if(!response.ok)throw new Error(data.detail||data.message||data.error||`HTTP ${response.status}`);
+  return data;
+}
+function field(parent,label,value){
+  const b=document.createElement('b');b.textContent=label;
+  const span=document.createElement('span');span.textContent=String(value??'-');
+  parent.append(b,span);
+}
+function renderResult(data){
+  const parse=$('#parse');parse.replaceChildren();
+  field(parse,'命中工作流：',data.flow||'-');parse.append(' ｜ ');
+  field(parse,'模式：',data.mode||'-');parse.append(' ｜ 引用与审计见下');
+  const escalation=$('#esc');escalation.replaceChildren();
+  if(data.escalation){const box=document.createElement('div');box.className='escalation';box.textContent=String(data.escalation);escalation.append(box);}
+  const refs=$('#refs');refs.replaceChildren();
+  const source=document.createElement('span');source.className='src';source.textContent='来源：';refs.append(source);
+  for(const ref of Array.isArray(data.refs)?data.refs:[]){
+    const tag=document.createElement('span');tag.textContent=String(ref);refs.append(tag);
+  }
+  if(data.audit){
+    const audit=document.createElement('div');audit.className='audit'+(data.audit.pass?'':' bad');
+    field(audit,'审计：',data.audit.pass?'通过':'发现差异');audit.append(`（覆盖率 ${String(data.audit.coverage??'-')}）`);parse.append(audit);
+  }
+  if(data.image_tool?.top){
+    const note=document.createElement('p');note.className='src';
+    note.textContent=`图像工具：${data.image_tool.engine||'未知'} / ${Number(data.image_tool.latency_ms)||0}ms / 覆盖 ${String(data.image_tool.coverage_note||'').replace('27类输出空间','27类')}`;
+    parse.append(document.createElement('br'),note);
+  }
+}
+function setPreview(image,f){
+  const previous=PREVIEW_URLS.get(image);if(previous)URL.revokeObjectURL(previous);
+  const url=URL.createObjectURL(f);PREVIEW_URLS.set(image,url);
+  image.src=url;image.style.display='block';
+}
+function clearPreview(image,input,container){
+  const previous=PREVIEW_URLS.get(image);if(previous){URL.revokeObjectURL(previous);PREVIEW_URLS.delete(image);}
+  image.removeAttribute('src');image.style.display='none';input.value='';container.classList.remove('sel');
+}
+function quick(t){$('#q').value=t;submit();}
+async function submit(){
+  const q=$('#q').value.trim();const f=$('#file').files[0];
+  if(!q&&!f){showMessage('#diagStatus','请先描述症状或选择叶片照片。','warn');$('#q').focus();return;}
+  const invalid=uploadError(f,'诊断');if(invalid){showMessage('#diagStatus',invalid,'warn');return;}
+  add('u',q||(f?'(图片诊断)':'(空问题)'));$('#go').disabled=true;$('#secDiag').setAttribute('aria-busy','true');
+  showMessage('#diagStatus',f?'正在上传照片并等待诊断…':'正在查询农事知识库…');
+  try{
+    let d;
+    if(f){
+      const fd=new FormData();fd.append('file',f);fd.append('text',q);
+      d=await readJson('/diagnose',{method:'POST',body:fd});
+      const it=d.image_tool;
+      if(it&&it.top){
+        const confidence=Number(it.top.confidence),predictions=Array.isArray(it.predictions)?it.predictions:[];
+        add('a',`【图像识别】${it.top.class_id??'未分类'}（${Number.isFinite(confidence)?(confidence*100).toFixed(1)+'%':'置信度未知'}）｜ 引擎 ${it.engine??'未知'} ｜ ${Number(it.latency_ms)||0}ms`+
+          (predictions.length>1?'\n备选: '+predictions.slice(1).map(p=>p.class_id+'('+(Number(p.confidence)*100).toFixed(1)+'%)').join('  '):''));
+        if(typeof it.heatmap_png_b64==='string'&&it.heatmap_png_b64.length<2_000_000&&/^[A-Za-z0-9+/]+={0,2}$/.test(it.heatmap_png_b64)){
+          const m=document.createElement('div');m.className='msg a';
+          const caption=document.createElement('span');caption.textContent='GradCAM 热力图（模型关注区域）:';
+          const heatmap=document.createElement('img');heatmap.alt='识别模型关注区域热力图';heatmap.loading='lazy';heatmap.decoding='async';
+          heatmap.style.cssText='display:block;max-width:220px;width:100%;border-radius:8px;margin-top:6px';
+          heatmap.src='data:image/jpeg;base64,'+it.heatmap_png_b64;m.append(caption,heatmap);
+          $('#msgs').appendChild(m);$('#msgs').scrollTop=1e9;
+        }
+      }
+    }else{
+      d=await readJson('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q, session_id: SESSION, lang:"zh"})});
+    }
+    add('a',d.answer||d.detail||'暂未获取到诊断建议，请重新描述症状或重试。');renderResult(d);
+    showMessage('#diagStatus','诊断完成。重大病害和药物建议请联系当地植保技术人员核实。');
+    $('#so').innerHTML=renderSecondOpinion(d.second_opinion);
+    loadRecs();
+    if(f)clearPreview($('#preview'),$('#file'),$('#drop'));
+  }catch(e){const message='诊断暂未完成：'+String(e.message||e);add('a',message);showMessage('#diagStatus',message,'bad');}
+  finally{$('#go').disabled=false;$('#secDiag').removeAttribute('aria-busy');}
+}
+const drop=$('#drop'),file=$('#file');
+function bindDrop(container,input,onFile){
+  container.addEventListener('click',e=>{if(e.target!==input)input.click();});
+  container.addEventListener('keydown',e=>{if(e.target===container&&(e.key==='Enter'||e.key===' ')){e.preventDefault();input.click();}});
+  container.addEventListener('dragover',e=>{e.preventDefault();container.classList.add('sel');});
+  container.addEventListener('dragleave',e=>{if(!container.contains(e.relatedTarget))container.classList.remove('sel');});
+  container.addEventListener('drop',e=>{
+    e.preventDefault();container.classList.remove('sel');const f=e.dataTransfer?.files?.[0];if(!f)return;
+    if(typeof DataTransfer==='undefined'){showMessage('#diagStatus','当前浏览器不支持拖入图片，请点击图片框选择。','warn');return;}
+    const transfer=new DataTransfer();transfer.items.add(f);input.files=transfer.files;onFile();
+  });
+  input.addEventListener('change',()=>{if(input.files.length)onFile();});
+}
+function showPreview(){
+  const f=file.files[0];if(!f)return;
+  const invalid=uploadError(f,'诊断');if(invalid){showMessage('#diagStatus',invalid,'warn');clearPreview($('#preview'),file,drop);return;}
+  setPreview($('#preview'),f);drop.classList.add('sel');showMessage('#diagStatus',`已选中 ${f.name}，确认照片后开始诊断。`);
+}
+bindDrop(drop,file,showPreview);
+// ---- X-Token 守卫(/records、/export) ----
+const TOKEN_KEY='heyi_token';
+function tokenHeader(){try{const t=sessionStorage.getItem(TOKEN_KEY);return t?{'X-Token':t}:{ };}catch(_){return {};}}
+async function guarded(path){
+  let r=await fetchBounded(path,{headers:tokenHeader()});
+  if(r.status===401){
+    const t=prompt('该演示端点受 HEYI_API_TOKEN 保护。\n请输入访问口令：')||'';
+    if(t){try{sessionStorage.setItem(TOKEN_KEY,t);}catch(_){}r=await fetchBounded(path,{headers:{'X-Token':t}});}
+  }
+  return r;
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// ---- VLM 第二意见仲裁展示 ----
+function renderSecondOpinion(so){
+  if(so===undefined)return '';
+  if(so===null)return '<div class="so muted">VLM 第二意见：本次<b>未触发</b>——高置信或纯文字诊断，按设计无需复核。</div>';
+  if(!so.called){
+    const why={llm_disabled:'大模型未启用/不可用',no_candidates:'无足够候选类别可复核'}[so.reason]||('原因 '+(so.reason||'未知'));
+    return '<div class="so warn">VLM 第二意见：<b>降级 / 未执行</b>（'+esc(why)+
+      '）。此结论仅来自单通道 CNN，<b>不等于"已复核且无问题"</b>，建议人工复核。</div>';
+  }
+  const txt=so.vlm_text?('\n复核描述：'+so.vlm_text):'';
+  if(so.verdict==='agree')return '<div class="so">VLM 第二意见：<b>一致(agree)</b>——双通道一致，可采信'+esc(txt)+'</div>';
+  if(so.verdict==='disagree')return '<div class="so bad">VLM 第二意见：<b>不一致(disagree)</b>——VLM 更接近「'+
+    esc(String(so.vlm_choice||'?'))+'」。转人工复核，暂不按上方处方施药'+esc(txt)+'</div>';
+  return '<div class="so warn">VLM 第二意见：<b>无法判断(uncertain)</b>——可能光照/角度/早期病斑'+
+    (so.reason?('（'+esc(so.reason)+'）'):'')+'。建议人工复核或 3 天后复拍'+esc(txt)+'</div>';
+}
+// ---- 复诊时序对比 ----
+function bindPick(dropSel,fileSel,imgSel){
+  const d=$(dropSel),f=$(fileSel),img=$(imgSel);
+  const paint=()=>{
+    if(!f.files[0])return;const invalid=uploadError(f.files[0],dropSel==='#dropBefore'?'处置前':'处置后');
+    if(invalid){showMessage('#fuOut',invalid,'warn');f.value='';return;}
+    setPreview(img,f.files[0]);d.classList.add('sel');$('#fuOut').replaceChildren();
+  };
+  bindDrop(d,f,paint);
+}
+async function submitFollowup(){
+  const b=$('#fileBefore').files[0],a=$('#fileAfter').files[0],out=$('#fuOut');
+  if(!b||!a){showMessage(out,'请先选择「处置前」和「处置后」两张叶片照片。','warn');return;}
+  const invalid=uploadError(b,'处置前')||uploadError(a,'处置后');if(invalid){showMessage(out,invalid,'warn');return;}
+  $('#fuGo').disabled=true;showMessage(out,'正在比较照片…');
+  try{
+    const fd=new FormData();fd.append('before',b);fd.append('after',a);
+    const d=await readJson('/followup',{method:'POST',body:fd});
+    const cls=['improved','worsened','stable'].includes(d.verdict)?d.verdict:'stable';
+    const verdict=document.createElement('div');verdict.className='verdict '+cls;verdict.textContent=`结论：${d.verdict_cn||'-'}（病斑信号变化 ${d.change_pct==null?'-':d.change_pct}%）`;
+    const info=document.createElement('div');info.className='kv';info.style.marginTop='8px';
+    info.append('信号 处置前 ');field(info,'',d.signal_before??'-');info.append(' → 处置后 ');field(info,'',d.signal_after??'-');
+    info.append(' ｜ 识别 '+String(d.class_before||'-')+' → '+String(d.class_after||'-'));
+    if(d.class_changed){const tag=document.createElement('span');tag.className='tag warn';tag.textContent='类别变化';info.append(' ',tag);}
+    const advice=document.createElement('div');advice.className='so '+(cls==='worsened'?'bad':cls==='stable'?'warn':'');advice.textContent=String(d.advice||'');
+    out.replaceChildren(verdict,info,advice);
+    if(d.note){const note=document.createElement('p');note.className='src';note.textContent=String(d.note);out.append(note);}
+  }catch(e){showMessage(out,'照片对比暂未完成：'+String(e.message||e),'bad');}
+  finally{$('#fuGo').disabled=false;}
+}
+// ---- 标签导航 ----
+function goTab(which){
+  const map={diag:['tabDiag','secDiag'],fu:['tabFu','secFu'],rec:['tabRec','secRec']};
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('on');t.setAttribute('aria-pressed','false');});
+  const [tabId,secId]=map[which];$('#'+tabId).classList.add('on');$('#'+tabId).setAttribute('aria-pressed','true');
+  $('#'+secId).scrollIntoView({behavior:'smooth',block:'start'});
+}
+function exportLatest(){
+  guarded('/export').then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status} ${await r.text()}`);return r.blob();})
+    .then(b=>{const url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;
+      a.download='heyi_report.md';a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);})
+    .catch(e=>showMessage('#recordStatus','报告导出失败：'+String(e.message||e),'bad'));
+}
+function loadRecs(){
+  guarded('/records').then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status} ${r.status===401?'请检查 X-Token 访问口令。':''}`);return r.json();}).then(rows=>{
+  const list=$('#recs');list.replaceChildren();
+  if(!Array.isArray(rows)||!rows.length){const empty=document.createElement('li');empty.textContent='暂无留痕';list.append(empty);return;}
+  for(const record of rows){const item=document.createElement('li'),confidence=Number(record.confidence);
+    item.textContent=`${String(record.ts||'时间未知')} ｜ ${String(record.class_id||'诊断记录')} ｜ ${Number.isFinite(confidence)&&confidence>0?'置信度'+(confidence*100).toFixed(1)+'%':''}`;list.append(item);
+  }})
+  .catch(e=>{const list=$('#recs'),item=document.createElement('li');item.textContent='读取留痕失败：'+String(e.message||e)+'（该端点可能需要 X-Token）';list.replaceChildren(item);});}
+bindPick('#dropBefore','#fileBefore','#prevBefore');
+bindPick('#dropAfter','#fileAfter','#prevAfter');
+const offlineNotice=$('#networkNotice');
+function updateNetwork(){
+  if(!navigator.onLine){offlineNotice.hidden=false;offlineNotice.classList.add('offline');offlineNotice.textContent='当前处于离线状态；可查看已缓存页面，问诊与照片诊断需要联网。';}
+  else if(!offlineNotice.hidden&&offlineNotice.classList.contains('offline')){offlineNotice.classList.remove('offline');offlineNotice.textContent='网络已恢复；照片诊断与农事建议可重新尝试。';setTimeout(()=>{if(navigator.onLine)offlineNotice.hidden=true;},5000);}
+}
+addEventListener('offline',updateNetwork);addEventListener('online',updateNetwork);updateNetwork();
+addEventListener('load',()=>{
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{
+    console.info('离线页面缓存不可用，禾医在线功能不受影响。');
+  });
+});
+fetchBounded('/health',{},5000).then(r=>r.ok?r.json():null).then(d=>{if(d?.llm)$('#llmTag').textContent='大模型已连接('+d.classes+'类)';}).catch(()=>{});
+loadRecs();
+</script>
+</body>
+</html>

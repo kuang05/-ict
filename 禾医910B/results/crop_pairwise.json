@@ -1,0 +1,88 @@
+{
+ "started": "2026-11-01 07:33:39",
+ "pool": "mean",
+ "min_n_per_class": 25,
+ "protocol": "同作物类对专家；唯一自由参数 m 只在 val 上选；test 评一次 + 配对 bootstrap；附随机同意空对照",
+ "base_weights": {
+  "v7": 0.3,
+  "dino": 0.4,
+  "pn9": 0.3
+ },
+ "gate_align_pn9_val_acc": 0.7614,
+ "baseline": {
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "val_error_samecrop_share": 0.5649,
+ "n_experts": 74,
+ "n_classes_with_rival": 20,
+ "val_grid": [
+  {
+   "m": 0.5,
+   "val": 0.6628,
+   "n_touched": 421,
+   "n_fixed": 48
+  },
+  {
+   "m": 0.6,
+   "val": 0.7404,
+   "n_touched": 221,
+   "n_fixed": 32
+  },
+  {
+   "m": 0.65,
+   "val": 0.7655,
+   "n_touched": 149,
+   "n_fixed": 25
+  },
+  {
+   "m": 0.7,
+   "val": 0.773,
+   "n_touched": 105,
+   "n_fixed": 22
+  },
+  {
+   "m": 0.75,
+   "val": 0.7818,
+   "n_touched": 33,
+   "n_fixed": 11
+  },
+  {
+   "m": 0.8,
+   "val": 0.7812,
+   "n_touched": 11,
+   "n_fixed": 3
+  },
+  {
+   "m": 0.85,
+   "val": 0.7841,
+   "n_touched": 0,
+   "n_fixed": 0
+  },
+  {
+   "m": 0.9,
+   "val": 0.7841,
+   "n_touched": 0,
+   "n_fixed": 0
+  }
+ ],
+ "selected_m": 0.85,
+ "test": {
+  "acc": 0.7301,
+  "n_touched": 0,
+  "n_fixed": 0,
+  "flip_precision": 0.0,
+  "delta_pp": -0.0,
+  "ci95_pp": [
+   0.0,
+   0.0
+  ]
+ },
+ "null_control": {
+  "acc": 0.5111,
+  "n_touched": 154,
+  "delta_pp": -21.9
+ },
+ "adopted": false,
+ "verdict": "证伪：Δtest=-0.00pp CI=[0.0, 0.0]；触达 0 张、翻转精度 0.0%；空对照 -21.90pp"
+}

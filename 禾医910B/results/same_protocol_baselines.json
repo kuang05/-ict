@@ -1,0 +1,433 @@
+{
+  "protocol": "PlantDoc official split; TRAIN ONLY pd_v3/train (6720, no PlantVillage); select on val(1714); test(452) single eval; TTA 224/288 x flip",
+  "note": "本文件是自建同协议对照——本会话未能找到公开的 supervised DA 基线（见 docs/11 §十七·补）",
+  "baselines": {
+    "resnet50": {
+      "pretrained": true,
+      "epochs": 20,
+      "lr": 0.0003,
+      "bs": 64,
+      "best_val_single": 0.6832,
+      "best_ep": 17,
+      "val_tta": 0.682,
+      "test_single": 0.6527,
+      "test_tta": 0.6394,
+      "history": [
+        {
+          "ep": 1,
+          "loss": 1.9651,
+          "val": 0.556,
+          "val_tta": null
+        },
+        {
+          "ep": 2,
+          "loss": 1.1232,
+          "val": 0.6167,
+          "val_tta": null
+        },
+        {
+          "ep": 3,
+          "loss": 0.8732,
+          "val": 0.6109,
+          "val_tta": null
+        },
+        {
+          "ep": 4,
+          "loss": 0.7125,
+          "val": 0.6389,
+          "val_tta": null
+        },
+        {
+          "ep": 5,
+          "loss": 0.6275,
+          "val": 0.5939,
+          "val_tta": 0.5887
+        },
+        {
+          "ep": 6,
+          "loss": 0.55,
+          "val": 0.6447,
+          "val_tta": null
+        },
+        {
+          "ep": 7,
+          "loss": 0.502,
+          "val": 0.6569,
+          "val_tta": null
+        },
+        {
+          "ep": 8,
+          "loss": 0.4576,
+          "val": 0.6342,
+          "val_tta": null
+        },
+        {
+          "ep": 9,
+          "loss": 0.4391,
+          "val": 0.6441,
+          "val_tta": null
+        },
+        {
+          "ep": 10,
+          "loss": 0.4179,
+          "val": 0.6552,
+          "val_tta": 0.6447
+        },
+        {
+          "ep": 11,
+          "loss": 0.4034,
+          "val": 0.6639,
+          "val_tta": null
+        },
+        {
+          "ep": 12,
+          "loss": 0.3972,
+          "val": 0.6552,
+          "val_tta": null
+        },
+        {
+          "ep": 13,
+          "loss": 0.3868,
+          "val": 0.6756,
+          "val_tta": null
+        },
+        {
+          "ep": 14,
+          "loss": 0.3812,
+          "val": 0.6686,
+          "val_tta": null
+        },
+        {
+          "ep": 15,
+          "loss": 0.3779,
+          "val": 0.6733,
+          "val_tta": 0.6704
+        },
+        {
+          "ep": 16,
+          "loss": 0.3757,
+          "val": 0.6803,
+          "val_tta": null
+        },
+        {
+          "ep": 17,
+          "loss": 0.3739,
+          "val": 0.6832,
+          "val_tta": null
+        },
+        {
+          "ep": 18,
+          "loss": 0.3721,
+          "val": 0.682,
+          "val_tta": null
+        },
+        {
+          "ep": 19,
+          "loss": 0.371,
+          "val": 0.6826,
+          "val_tta": null
+        },
+        {
+          "ep": 20,
+          "loss": 0.3692,
+          "val": 0.6809,
+          "val_tta": 0.6803
+        }
+      ],
+      "ckpt": "baseline_resnet50.pth"
+    },
+    "efficientnet_b0": {
+      "pretrained": false,
+      "epochs": 20,
+      "lr": 0.0005,
+      "bs": 64,
+      "best_val_single": 0.4014,
+      "best_ep": 20,
+      "val_tta": 0.3985,
+      "test_single": 0.3916,
+      "test_tta": 0.4181,
+      "history": [
+        {
+          "ep": 1,
+          "loss": 3.1201,
+          "val": 0.1179,
+          "val_tta": null
+        },
+        {
+          "ep": 2,
+          "loss": 2.9855,
+          "val": 0.1447,
+          "val_tta": null
+        },
+        {
+          "ep": 3,
+          "loss": 2.8904,
+          "val": 0.1435,
+          "val_tta": null
+        },
+        {
+          "ep": 4,
+          "loss": 2.7887,
+          "val": 0.1884,
+          "val_tta": null
+        },
+        {
+          "ep": 5,
+          "loss": 2.6856,
+          "val": 0.1925,
+          "val_tta": 0.1861
+        },
+        {
+          "ep": 6,
+          "loss": 2.5787,
+          "val": 0.241,
+          "val_tta": null
+        },
+        {
+          "ep": 7,
+          "loss": 2.4569,
+          "val": 0.2141,
+          "val_tta": null
+        },
+        {
+          "ep": 8,
+          "loss": 2.377,
+          "val": 0.2736,
+          "val_tta": null
+        },
+        {
+          "ep": 9,
+          "loss": 2.2722,
+          "val": 0.2999,
+          "val_tta": null
+        },
+        {
+          "ep": 10,
+          "loss": 2.1932,
+          "val": 0.3221,
+          "val_tta": 0.3156
+        },
+        {
+          "ep": 11,
+          "loss": 2.1195,
+          "val": 0.3384,
+          "val_tta": null
+        },
+        {
+          "ep": 12,
+          "loss": 2.021,
+          "val": 0.3477,
+          "val_tta": null
+        },
+        {
+          "ep": 13,
+          "loss": 1.9635,
+          "val": 0.3425,
+          "val_tta": null
+        },
+        {
+          "ep": 14,
+          "loss": 1.8806,
+          "val": 0.367,
+          "val_tta": null
+        },
+        {
+          "ep": 15,
+          "loss": 1.8348,
+          "val": 0.3839,
+          "val_tta": 0.3763
+        },
+        {
+          "ep": 16,
+          "loss": 1.7703,
+          "val": 0.374,
+          "val_tta": null
+        },
+        {
+          "ep": 17,
+          "loss": 1.7167,
+          "val": 0.3874,
+          "val_tta": null
+        },
+        {
+          "ep": 18,
+          "loss": 1.686,
+          "val": 0.3932,
+          "val_tta": null
+        },
+        {
+          "ep": 19,
+          "loss": 1.6696,
+          "val": 0.3967,
+          "val_tta": null
+        },
+        {
+          "ep": 20,
+          "loss": 1.6496,
+          "val": 0.4014,
+          "val_tta": 0.3985
+        }
+      ],
+      "ckpt": "baseline_efficientnet_b0.pth"
+    },
+    "mobilenet_v2": {
+      "pretrained": true,
+      "epochs": 20,
+      "lr": 0.0005,
+      "bs": 64,
+      "best_val_single": 0.6645,
+      "best_ep": 16,
+      "val_tta": 0.6599,
+      "test_single": 0.6726,
+      "test_tta": 0.6748,
+      "history": [
+        {
+          "ep": 1,
+          "loss": 1.7485,
+          "val": 0.5368,
+          "val_tta": null
+        },
+        {
+          "ep": 2,
+          "loss": 1.247,
+          "val": 0.5776,
+          "val_tta": null
+        },
+        {
+          "ep": 3,
+          "loss": 1.0736,
+          "val": 0.5957,
+          "val_tta": null
+        },
+        {
+          "ep": 4,
+          "loss": 0.9351,
+          "val": 0.6196,
+          "val_tta": null
+        },
+        {
+          "ep": 5,
+          "loss": 0.8547,
+          "val": 0.6056,
+          "val_tta": 0.6039
+        },
+        {
+          "ep": 6,
+          "loss": 0.7659,
+          "val": 0.6313,
+          "val_tta": null
+        },
+        {
+          "ep": 7,
+          "loss": 0.7004,
+          "val": 0.6231,
+          "val_tta": null
+        },
+        {
+          "ep": 8,
+          "loss": 0.6446,
+          "val": 0.6202,
+          "val_tta": null
+        },
+        {
+          "ep": 9,
+          "loss": 0.568,
+          "val": 0.6301,
+          "val_tta": null
+        },
+        {
+          "ep": 10,
+          "loss": 0.5261,
+          "val": 0.6569,
+          "val_tta": 0.6412
+        },
+        {
+          "ep": 11,
+          "loss": 0.4941,
+          "val": 0.6424,
+          "val_tta": null
+        },
+        {
+          "ep": 12,
+          "loss": 0.4673,
+          "val": 0.661,
+          "val_tta": null
+        },
+        {
+          "ep": 13,
+          "loss": 0.4501,
+          "val": 0.6575,
+          "val_tta": null
+        },
+        {
+          "ep": 14,
+          "loss": 0.4379,
+          "val": 0.6564,
+          "val_tta": null
+        },
+        {
+          "ep": 15,
+          "loss": 0.4256,
+          "val": 0.661,
+          "val_tta": 0.6523
+        },
+        {
+          "ep": 16,
+          "loss": 0.422,
+          "val": 0.6645,
+          "val_tta": null
+        },
+        {
+          "ep": 17,
+          "loss": 0.4161,
+          "val": 0.654,
+          "val_tta": null
+        },
+        {
+          "ep": 18,
+          "loss": 0.4134,
+          "val": 0.654,
+          "val_tta": null
+        },
+        {
+          "ep": 19,
+          "loss": 0.4125,
+          "val": 0.6569,
+          "val_tta": null
+        },
+        {
+          "ep": 20,
+          "loss": 0.4093,
+          "val": 0.6593,
+          "val_tta": 0.6558
+        }
+      ],
+      "ckpt": "baseline_mobilenet_v2.pth"
+    },
+    "resnet50_run1": {
+      "pretrained": true,
+      "epochs": 20,
+      "best_val_single": 0.6855,
+      "best_ep": 16,
+      "val_tta": 0.6774,
+      "test_single": 0.6659,
+      "test_tta": 0.6726,
+      "note": "第一次修复后重跑；与 run2 差 3.32pp，源于未固定随机种子"
+    }
+  },
+  "summary": {
+    "best_baseline": "mobilenet_v2",
+    "best_test_tta": 0.6748,
+    "all_test_tta": {
+      "resnet50": 0.6394,
+      "resnet50_run1": 0.6726,
+      "mobilenet_v2": 0.6748,
+      "efficientnet_b0": 0.4181
+    },
+    "run_to_run_variance_pp": 3.32,
+    "adopted_conservative_baseline": 0.6748,
+    "our_test_tta": 0.7301,
+    "gain_pp": 5.53,
+    "note": "对外采用**最高**基线（67.48%，MobileNetV2）计算增益 5.53pp，这是保守方向：基线越高，我方增益越小。若用 ResNet50 较低的 63.94%，增益会升到 9.07pp，不取。"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "禾医农事智能体",
+  "short_name": "禾医",
+  "description": "作物病害问诊、知识库来源溯源与复诊照片对比。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#166534",
+  "background_color": "#f4f8f4",
+  "icons": [
+    {
+      "src": "/static/heyi.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/heyi-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/heyi-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

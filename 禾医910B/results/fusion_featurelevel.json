@@ -1,0 +1,50 @@
+{
+  "note": "特征级融合：拼接三成员中层特征后训探针；train 拟合 / val 选参 / test 单次",
+  "dims": {
+    "v7": 2048,
+    "dinov2s": 384,
+    "plantnet": 768,
+    "concat": 3200
+  },
+  "single_block_linear": {
+    "v7": {
+      "val": 0.6991,
+      "test": 0.6792
+    },
+    "dinov2s": {
+      "val": 0.748,
+      "test": 0.6947
+    },
+    "plantnet": {
+      "val": 0.7577,
+      "test": 0.7212
+    }
+  },
+  "concat_linear": {
+    "val": 0.7225,
+    "test": 0.677,
+    "seeds_val": [
+      0.7229,
+      0.7223,
+      0.7223
+    ]
+  },
+  "concat_mlp512": {
+    "val": 0.7137,
+    "test": 0.6748,
+    "seeds_val": [
+      0.713,
+      0.7118,
+      0.7165
+    ]
+  },
+  "delta_vs_decision_pp": -5.31,
+  "delta_ci95_pp": [
+    -8.63,
+    -2.21
+  ],
+  "delta_significant": true,
+  "decision_baseline_test": 0.7301,
+  "best": "concat_linear",
+  "verdict": "不入选：特征级未显著优于决策级（决策级融合已接近该特征集的信息上限）"
+}

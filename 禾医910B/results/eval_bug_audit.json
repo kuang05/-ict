@@ -1,0 +1,100 @@
+{
+  "n_eval_like_functions": 81,
+  "n_risky_no_eval": 6,
+  "n_risky_no_eval_no_grad": 4,
+  "risky": [
+    {
+      "file": "audit_eval_bugs.py",
+      "func": "scan_file",
+      "line": 48,
+      "has_eval": false,
+      "has_no_grad": false,
+      "does_forward": true,
+      "risky": true
+    },
+    {
+      "file": "compute_hr.py",
+      "func": "main",
+      "line": 53,
+      "has_eval": false,
+      "has_no_grad": false,
+      "does_forward": true,
+      "risky": true
+    },
+    {
+      "file": "eval_ensemble.py",
+      "func": "main",
+      "line": 67,
+      "has_eval": false,
+      "has_no_grad": false,
+      "does_forward": true,
+      "risky": true
+    },
+    {
+      "file": "eval_safety.py",
+      "func": "main",
+      "line": 226,
+      "has_eval": false,
+      "has_no_grad": false,
+      "does_forward": true,
+      "risky": true
+    },
+    {
+      "file": "multicrop_tta.py",
+      "func": "baseline_tta",
+      "line": 67,
+      "has_eval": false,
+      "has_no_grad": true,
+      "does_forward": true,
+      "risky": true
+    },
+    {
+      "file": "multicrop_tta.py",
+      "func": "five_crop",
+      "line": 88,
+      "has_eval": false,
+      "has_no_grad": true,
+      "does_forward": true,
+      "risky": true
+    }
+  ],
+  "worst": [
+    {
+      "file": "audit_eval_bugs.py",
+      "func": "scan_file",
+      "line": 48,
+      "has_eval": false,
+      "has_no_grad": false,
+      "does_forward": true,
+      "risky": true
+    },
+    {
+      "file": "compute_hr.py",
+      "func": "main",
+      "line": 53,
+      "has_eval": false,
+      "has_no_grad": false,
+      "does_forward": true,
+      "risky": true
+    },
+    {
+      "file": "eval_ensemble.py",
+      "func": "main",
+      "line": 67,
+      "has_eval": false,
+      "has_no_grad": false,
+      "does_forward": true,
+      "risky": true
+    },
+    {
+      "file": "eval_safety.py",
+      "func": "main",
+      "line": 226,
+      "has_eval": false,
+      "has_no_grad": false,
+      "does_forward": true,
+      "risky": true
+    }
+  ],
+  "note": "risky = 函数内做了网络前向且比对 argmax，但整个函数没有 .eval()。仅用 @torch.no_grad() 不足以修正 BatchNorm 统计量——no_grad 只关梯度，eval() 才切换 BN/dropout 行为。"
+}

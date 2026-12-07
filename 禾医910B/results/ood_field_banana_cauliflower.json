@@ -1,0 +1,373 @@
+{
+  "dataset": "Saon110/bd-crop-vegetable-plant-disease-dataset (train shards)",
+  "note": "香蕉/花椰菜 13 类，完全不在 27 类支持范围；真实田间拍摄；从未参与训练或评测",
+  "n": 780,
+  "threshold": 0.4,
+  "ood_detected": 207,
+  "ood_rate": 0.2654,
+  "wrongly_classified": 573,
+  "high_conf_wrong": 120,
+  "high_conf_wrong_rate": 0.1538,
+  "per_class": {
+    "Banana_Black_Pitting_or_Banana_Rust": {
+      "n": 60,
+      "unknown": 27,
+      "unknown_rate": 0.45,
+      "mean_conf": 0.5446
+    },
+    "Banana_Crown_Rot": {
+      "n": 60,
+      "unknown": 19,
+      "unknown_rate": 0.3167,
+      "mean_conf": 0.5007
+    },
+    "Banana_Healthy": {
+      "n": 60,
+      "unknown": 25,
+      "unknown_rate": 0.4167,
+      "mean_conf": 0.542
+    },
+    "Banana_fungal_disease": {
+      "n": 60,
+      "unknown": 24,
+      "unknown_rate": 0.4,
+      "mean_conf": 0.4809
+    },
+    "Banana_leaf_Banana_Scab_Moth": {
+      "n": 60,
+      "unknown": 24,
+      "unknown_rate": 0.4,
+      "mean_conf": 0.5003
+    },
+    "Banana_leaf_Black_Sigatoka": {
+      "n": 60,
+      "unknown": 9,
+      "unknown_rate": 0.15,
+      "mean_conf": 0.6242
+    },
+    "Banana_leaf_Healthy": {
+      "n": 60,
+      "unknown": 7,
+      "unknown_rate": 0.1167,
+      "mean_conf": 0.5834
+    },
+    "Banana_leaf__Black_Leaf_Streak": {
+      "n": 60,
+      "unknown": 18,
+      "unknown_rate": 0.3,
+      "mean_conf": 0.4793
+    },
+    "Banana_leaf__Panama_Disease.": {
+      "n": 60,
+      "unknown": 12,
+      "unknown_rate": 0.2,
+      "mean_conf": 0.54
+    },
+    "Cauliflower_Bacterial_spot_rot": {
+      "n": 60,
+      "unknown": 12,
+      "unknown_rate": 0.2,
+      "mean_conf": 0.5991
+    },
+    "Cauliflower_Black_Rot": {
+      "n": 60,
+      "unknown": 3,
+      "unknown_rate": 0.05,
+      "mean_conf": 0.5067
+    },
+    "Cauliflower_Downy_Mildew": {
+      "n": 60,
+      "unknown": 4,
+      "unknown_rate": 0.0667,
+      "mean_conf": 0.4571
+    },
+    "Cauliflower_Healthy": {
+      "n": 60,
+      "unknown": 23,
+      "unknown_rate": 0.3833,
+      "mean_conf": 0.5098
+    }
+  },
+  "examples": [
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.8731,
+      "max_center_sim": 0.5094,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.8609,
+      "max_center_sim": 0.5325,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.4786,
+      "max_center_sim": 0.4011,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.6719,
+      "max_center_sim": 0.4929,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.5002,
+      "max_center_sim": 0.4671,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.8622,
+      "max_center_sim": 0.5275,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.8192,
+      "max_center_sim": 0.5228,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.6426,
+      "max_center_sim": 0.4164,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.6897,
+      "max_center_sim": 0.4347,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.7212,
+      "max_center_sim": 0.5074,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.8577,
+      "max_center_sim": 0.5285,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.479,
+      "max_center_sim": 0.3922,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.4232,
+      "max_center_sim": 0.4227,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.5997,
+      "max_center_sim": 0.4551,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.6001,
+      "max_center_sim": 0.4655,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.7068,
+      "max_center_sim": 0.4905,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.3029,
+      "max_center_sim": 0.3634,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Tomato___Late_blight",
+      "conf": 0.3058,
+      "max_center_sim": 0.395,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.4106,
+      "max_center_sim": 0.4139,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.6782,
+      "max_center_sim": 0.5109,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.4433,
+      "max_center_sim": 0.412,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.7927,
+      "max_center_sim": 0.4544,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.8503,
+      "max_center_sim": 0.5161,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.2294,
+      "max_center_sim": 0.3899,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.4154,
+      "max_center_sim": 0.3539,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.8393,
+      "max_center_sim": 0.6067,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.2742,
+      "max_center_sim": 0.3455,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.2805,
+      "max_center_sim": 0.3441,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.541,
+      "max_center_sim": 0.3787,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Tomato___Late_blight",
+      "conf": 0.3993,
+      "max_center_sim": 0.3515,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.5946,
+      "max_center_sim": 0.474,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.7786,
+      "max_center_sim": 0.4216,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.8006,
+      "max_center_sim": 0.5165,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Common_rust",
+      "conf": 0.4892,
+      "max_center_sim": 0.3669,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.5754,
+      "max_center_sim": 0.4322,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Pepper,_bell___Bacterial_spot",
+      "conf": 0.2925,
+      "max_center_sim": 0.4033,
+      "unknown": false
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Tomato___Late_blight",
+      "conf": 0.4394,
+      "max_center_sim": 0.3613,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Tomato___Late_blight",
+      "conf": 0.7081,
+      "max_center_sim": 0.3704,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Tomato___Late_blight",
+      "conf": 0.7855,
+      "max_center_sim": 0.3648,
+      "unknown": true
+    },
+    {
+      "label": "Banana_Black_Pitting_or_Banana_Rust",
+      "pred": "Corn___Northern_Leaf_Blight",
+      "conf": 0.3428,
+      "max_center_sim": 0.3977,
+      "unknown": true
+    }
+  ]
+}

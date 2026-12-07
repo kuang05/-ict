@@ -1,0 +1,106 @@
+{
+  "single": {
+    "v7_tta4": {
+      "val": 0.6925,
+      "test": 0.6903
+    },
+    "dinov2s": {
+      "val": 0.7497,
+      "test": 0.6681
+    },
+    "plantnet9": {
+      "val": 0.7614,
+      "test": 0.7146
+    }
+  },
+  "error_corr_val": {
+    "v7_tta4|dinov2s": 0.4731,
+    "v7_tta4|plantnet9": 0.5317,
+    "dinov2s|plantnet9": 0.596
+  },
+  "A_prob_mean": {
+    "weights": [
+      0.3,
+      0.4,
+      0.3
+    ],
+    "val": 0.7841,
+    "test": 0.7301
+  },
+  "temps": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "B_temp_prob": {
+    "weights": [
+      0.2,
+      0.4,
+      0.4
+    ],
+    "val": 0.7777,
+    "test": 0.7235
+  },
+  "C_geo_mean": {
+    "weights": [
+      0.3,
+      0.5,
+      0.2
+    ],
+    "val": 0.7888,
+    "test": 0.7279
+  },
+  "E_temp_geo": {
+    "weights": [
+      0.3,
+      0.5,
+      0.2
+    ],
+    "val": 0.7888,
+    "test": 0.7279
+  },
+  "test_ci": {
+    "A_prob_mean": {
+      "acc": 0.7301,
+      "lo95": 0.6881,
+      "hi95": 0.7699
+    },
+    "B_temp_prob": {
+      "acc": 0.7235,
+      "lo95": 0.6814,
+      "hi95": 0.7633
+    },
+    "C_geo_mean": {
+      "acc": 0.7279,
+      "lo95": 0.6858,
+      "hi95": 0.7677
+    },
+    "E_temp_geo": {
+      "acc": 0.7279,
+      "lo95": 0.6858,
+      "hi95": 0.7677
+    }
+  },
+  "delta_vs_A": {
+    "B_temp_prob": {
+      "delta_pp": -0.66,
+      "lo95_pp": -2.43,
+      "hi95_pp": 1.11,
+      "significant": false
+    },
+    "C_geo_mean": {
+      "delta_pp": -0.22,
+      "lo95_pp": -1.55,
+      "hi95_pp": 1.11,
+      "significant": false
+    },
+    "E_temp_geo": {
+      "delta_pp": -0.22,
+      "lo95_pp": -1.55,
+      "hi95_pp": 1.11,
+      "significant": false
+    }
+  },
+  "selected": "C_geo_mean",
+  "note": "全部配方只在 val 选参，test 单次评测。test n=452，1 个样本 = 0.22pp，小于 1.5pp 的差异不应视为真实增益。"
+}

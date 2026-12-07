@@ -1,0 +1,209 @@
+{
+  "n_test": 452,
+  "acc": 0.7301,
+  "members": {
+    "v7_tta4": 0.6903,
+    "dinov2s": 0.6681,
+    "plantnet9": 0.7146
+  },
+  "member_correct": {
+    "v7_tta4": 312,
+    "dinov2s": 302,
+    "plantnet9": 323
+  },
+  "error_breakdown": {
+    "n_error": 122,
+    "crop_correct_disease_wrong": 73,
+    "crop_correct_disease_wrong_pct_of_all": 16.15,
+    "crop_wrong": 49,
+    "crop_wrong_pct_of_all": 10.84,
+    "healthy_disease_flip": 20,
+    "healthy_disease_flip_pct": 4.42,
+    "false_alarm_disease_when_healthy": 5,
+    "missed_disease_when_healthy_true": 5,
+    "healthy_missed_when_diseased": 15
+  },
+  "agreement": {
+    "all_three_correct": 245,
+    "all_three_wrong_same_answer": 35,
+    "all_three_wrong_different": 40,
+    "at_least_one_correct": 377,
+    "fusion_correct_where_at_least_one_correct": 329,
+    "fusion_missed_where_at_least_one_correct": 48,
+    "fusion_capture_rate_when_any_right": 0.8727
+  },
+  "hard_floor": {
+    "common_errors": 75,
+    "common_errors_pct_of_errors": 61.48,
+    "note": "三路全错的样本；融合层无论怎么调权重都无法全救，只能靠更强成员或更多数据"
+  },
+  "top_confusions": [
+    {
+      "true": "Potato___Early_blight",
+      "pred": "Potato___Late_blight",
+      "n": 11,
+      "crop_ok": true,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Tomato___healthy",
+      "pred": "Pepper,_bell___healthy",
+      "n": 8,
+      "crop_ok": false,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Corn___Northern_Leaf_Blight",
+      "pred": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+      "n": 6,
+      "crop_ok": true,
+      "members_all_wrong": false
+    },
+    {
+      "true": "Tomato___Bacterial_spot",
+      "pred": "Tomato___Septoria_leaf_spot",
+      "n": 6,
+      "crop_ok": true,
+      "members_all_wrong": false
+    },
+    {
+      "true": "Tomato___Leaf_Mold",
+      "pred": "Tomato___Tomato_mosaic_virus",
+      "n": 6,
+      "crop_ok": true,
+      "members_all_wrong": false
+    },
+    {
+      "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "pred": "Tomato___healthy",
+      "n": 6,
+      "crop_ok": true,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Cherry___healthy",
+      "pred": "Peach___healthy",
+      "n": 5,
+      "crop_ok": false,
+      "members_all_wrong": false
+    },
+    {
+      "true": "Soybean___healthy",
+      "pred": "Raspberry___healthy",
+      "n": 5,
+      "crop_ok": false,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Tomato___Tomato_mosaic_virus",
+      "pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "n": 5,
+      "crop_ok": true,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "pred": "Tomato___Tomato_mosaic_virus",
+      "n": 4,
+      "crop_ok": true,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Cherry___healthy",
+      "pred": "Apple___healthy",
+      "n": 3,
+      "crop_ok": false,
+      "members_all_wrong": false
+    },
+    {
+      "true": "Tomato___Bacterial_spot",
+      "pred": "Pepper,_bell___Bacterial_spot",
+      "n": 3,
+      "crop_ok": false,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Tomato___Septoria_leaf_spot",
+      "pred": "Potato___Early_blight",
+      "n": 3,
+      "crop_ok": false,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Tomato___Tomato_mosaic_virus",
+      "pred": "Pepper,_bell___healthy",
+      "n": 3,
+      "crop_ok": false,
+      "members_all_wrong": true
+    },
+    {
+      "true": "Apple___Apple_scab",
+      "pred": "Apple___Cedar_apple_rust",
+      "n": 2,
+      "crop_ok": true,
+      "members_all_wrong": true
+    }
+  ],
+  "lowest_recall": [
+    {
+      "class": "Potato___Early_blight",
+      "n": 17,
+      "recall": 0.2941
+    },
+    {
+      "class": "Tomato___Bacterial_spot",
+      "n": 14,
+      "recall": 0.3571
+    },
+    {
+      "class": "Potato___Late_blight",
+      "n": 10,
+      "recall": 0.4
+    },
+    {
+      "class": "Cherry___healthy",
+      "n": 19,
+      "recall": 0.4737
+    },
+    {
+      "class": "Tomato___Leaf_Mold",
+      "n": 16,
+      "recall": 0.5
+    },
+    {
+      "class": "Corn___Northern_Leaf_Blight",
+      "n": 12,
+      "recall": 0.5
+    },
+    {
+      "class": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+      "n": 4,
+      "recall": 0.5
+    },
+    {
+      "class": "Tomato___Tomato_mosaic_virus",
+      "n": 36,
+      "recall": 0.5833
+    },
+    {
+      "class": "Tomato___healthy",
+      "n": 27,
+      "recall": 0.5926
+    },
+    {
+      "class": "Tomato___Late_blight",
+      "n": 14,
+      "recall": 0.6429
+    },
+    {
+      "class": "Pepper,_bell___Bacterial_spot",
+      "n": 15,
+      "recall": 0.6667
+    },
+    {
+      "class": "Soybean___healthy",
+      "n": 20,
+      "recall": 0.7
+    }
+  ]
+}

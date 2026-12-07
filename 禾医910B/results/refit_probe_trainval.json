@@ -1,0 +1,191 @@
+{
+ "started": "2026-11-01 18:09:06",
+ "protocol": "同一批 layer-9 patch-mean 特征、同一套超参，唯一变量=拟合数据量(train 6,720 vs train+val 8,434)；test 452 只在最后算一次；头与融合权重事先定死；归一化统计只取各自拟合集；融合=v7+DINOv2+该成员，uniform 1/3（已证与 0.3/0.4/0.3 同为 330/452）",
+ "n_train": 6720,
+ "n_trainval": 8434,
+ "n_test": 452,
+ "seeds": 3,
+ "epochs": 60,
+ "heads": [
+  "linear",
+  "mlp256"
+ ],
+ "reproduce_delivery": {
+  "weighted_0.3_0.4_0.3": 0.7301,
+  "expected": 0.7301,
+  "correct_n": 330,
+  "uniform_1_3": 0.7301,
+  "pn9_only_test_top1": 0.7146
+ },
+ "member_linear": {
+  "train_only": {
+   "test_top1": 0.7013,
+   "correct_n": 317,
+   "wilson_ci_pp": [
+    65.78,
+    74.15
+   ],
+   "vs_delivered_pn9": {
+    "pn9_test_top1": 0.7146,
+    "delta_pp": -1.33,
+    "mcnemar_b_c_p": [
+     13,
+     19,
+     0.377086
+    ]
+   }
+  },
+  "trainval_refit": {
+   "test_top1": 0.7146,
+   "correct_n": 323,
+   "wilson_ci_pp": [
+    67.15,
+    75.41
+   ],
+   "vs_delivered_pn9": {
+    "pn9_test_top1": 0.7146,
+    "delta_pp": 0.0,
+    "mcnemar_b_c_p": [
+     24,
+     24,
+     1.0
+    ]
+   }
+  },
+  "data_effect_refit_minus_trainonly": {
+   "delta_pp": 1.33,
+   "mcnemar_b_c_p": [
+    21,
+    15,
+    0.405032
+   ],
+   "paired_ci_pp": [
+    -1.11,
+    3.98
+   ],
+   "note": "这是 population_gap 那个 +5.53pp 推断的直接实测：同一超参、同一批特征，只换拟合数据量"
+  }
+ },
+ "member_mlp256": {
+  "train_only": {
+   "test_top1": 0.7367,
+   "correct_n": 333,
+   "wilson_ci_pp": [
+    69.45,
+    77.5
+   ],
+   "vs_delivered_pn9": {
+    "pn9_test_top1": 0.7146,
+    "delta_pp": 2.21,
+    "mcnemar_b_c_p": [
+     23,
+     13,
+     0.132498
+    ]
+   }
+  },
+  "trainval_refit": {
+   "test_top1": 0.7257,
+   "correct_n": 328,
+   "wilson_ci_pp": [
+    68.3,
+    76.45
+   ],
+   "vs_delivered_pn9": {
+    "pn9_test_top1": 0.7146,
+    "delta_pp": 1.11,
+    "mcnemar_b_c_p": [
+     31,
+     26,
+     0.596642
+    ]
+   }
+  },
+  "data_effect_refit_minus_trainonly": {
+   "delta_pp": -1.11,
+   "mcnemar_b_c_p": [
+    13,
+    18,
+    0.47313
+   ],
+   "paired_ci_pp": [
+    -3.54,
+    1.33
+   ],
+   "note": "这是 population_gap 那个 +5.53pp 推断的直接实测：同一超参、同一批特征，只换拟合数据量"
+  }
+ },
+ "fusion_uniform_vs_delivery": {
+  "linear|train_only": {
+   "test_top1": 0.7389,
+   "correct_n": 334,
+   "delta_vs_delivery_pp": 0.88,
+   "mcnemar_b_c_p": [
+    10,
+    6,
+    0.454498
+   ],
+   "paired_ci_pp": [
+    -0.88,
+    2.65
+   ],
+   "adopt_A": false
+  },
+  "linear|trainval_refit": {
+   "test_top1": 0.7478,
+   "correct_n": 338,
+   "delta_vs_delivery_pp": 1.77,
+   "mcnemar_b_c_p": [
+    16,
+    8,
+    0.15159
+   ],
+   "paired_ci_pp": [
+    -0.44,
+    3.98
+   ],
+   "adopt_A": false
+  },
+  "mlp256|train_only": {
+   "test_top1": 0.7456,
+   "correct_n": 337,
+   "delta_vs_delivery_pp": 1.55,
+   "mcnemar_b_c_p": [
+    16,
+    9,
+    0.229523
+   ],
+   "paired_ci_pp": [
+    -0.66,
+    3.76
+   ],
+   "adopt_A": false
+  },
+  "mlp256|trainval_refit": {
+   "test_top1": 0.7434,
+   "correct_n": 336,
+   "delta_vs_delivery_pp": 1.33,
+   "mcnemar_b_c_p": [
+    16,
+    10,
+    0.32694
+   ],
+   "paired_ci_pp": [
+    -0.88,
+    3.54
+   ],
+   "adopt_A": false
+  }
+ },
+ "caveats": [
+  "train+val 拟合后 val 变 in-sample：成员/融合的 val 精度不可对外引用，本脚本也不产出它；所有采纳判断只走官方 test 判据 A。",
+  "融合权重沿用事先定死的 uniform 1/3（与 0.3/0.4/0.3 在 test 同为 330/452）；refit 之后没有独立 val 可再拟合权重，这一点在采纳时必须一起披露。",
+  "test 只有 452 张：单点 ±4.4pp 的抽样噪声，判据 A 的 CI 下界才是门槛；1.5pp 以下的增益在本协议下天生测不出（power_required.json）。",
+  "安全门 health_gate_v3hr 用的是 v7 的 2048-d 特征，与本次换成员无关，门控阈值/复核率不受影响。"
+ ],
+ "verdict": {
+  "arms_passing_A": [],
+  "decision": "不采纳：test 判据 A 未过，交付继续用只训 train 的 pn9（val 可对外披露）"
+ },
+ "done": true
+}

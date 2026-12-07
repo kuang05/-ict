@@ -1,0 +1,91 @@
+{
+  "protocol": "TTA 224/288 x flip; thr 选在 val(1714); test(452) 单次评测",
+  "baseline_top1_recall": {
+    "val": 0.7147,
+    "test": 0.5965
+  },
+  "n": {
+    "val_hr": 340,
+    "test_hr": 114
+  },
+  "sweep": [
+    {
+      "split": "val",
+      "thr": 0.05,
+      "hr_recall": 0.9353,
+      "nonhr_flagged": 0.2125
+    },
+    {
+      "split": "val",
+      "thr": 0.1,
+      "hr_recall": 0.9118,
+      "nonhr_flagged": 0.1667
+    },
+    {
+      "split": "val",
+      "thr": 0.15,
+      "hr_recall": 0.8912,
+      "nonhr_flagged": 0.1325
+    },
+    {
+      "split": "val",
+      "thr": 0.2,
+      "hr_recall": 0.8676,
+      "nonhr_flagged": 0.1114
+    },
+    {
+      "split": "val",
+      "thr": 0.25,
+      "hr_recall": 0.8529,
+      "nonhr_flagged": 0.1019
+    },
+    {
+      "split": "val",
+      "thr": 0.3,
+      "hr_recall": 0.8441,
+      "nonhr_flagged": 0.0983
+    },
+    {
+      "split": "test",
+      "thr": 0.05,
+      "hr_recall": 0.9211,
+      "nonhr_flagged": 0.1568
+    },
+    {
+      "split": "test",
+      "thr": 0.1,
+      "hr_recall": 0.886,
+      "nonhr_flagged": 0.1213
+    },
+    {
+      "split": "test",
+      "thr": 0.15,
+      "hr_recall": 0.8509,
+      "nonhr_flagged": 0.1036
+    },
+    {
+      "split": "test",
+      "thr": 0.2,
+      "hr_recall": 0.8158,
+      "nonhr_flagged": 0.0917
+    },
+    {
+      "split": "test",
+      "thr": 0.25,
+      "hr_recall": 0.7895,
+      "nonhr_flagged": 0.0888
+    },
+    {
+      "split": "test",
+      "thr": 0.3,
+      "hr_recall": 0.7807,
+      "nonhr_flagged": 0.0828
+    }
+  ],
+  "selected_thr": 0.15,
+  "selected": {
+    "val_hr_recall": 0.8912,
+    "test_hr_recall": 0.8509,
+    "test_nonhr_flagged": 0.1036
+  }
+}

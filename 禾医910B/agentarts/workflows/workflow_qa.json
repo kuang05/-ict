@@ -1,0 +1,25 @@
+{
+  "workflow": "workflow_qa",
+  "display_name": "禾医问答流",
+  "description": "问题 → 知识库检索(top2) → 受限生成(仅据片段) → 输出+引用",
+  "nodes": [
+    {"id": "START", "type": "start", "inputs": [{"name": "question", "type": "string", "required": true}]},
+    {
+      "id": "kb_search",
+      "type": "mcp_tool",
+      "tool": "kb_search",
+      "args": {"query": "{{question}}", "topk": 2},
+      "output_var": "hits"
+    },
+    {
+      "id": "answer",
+      "type": "llm",
+      "model_ref": "MaaS.primary",
+      "temperature": 0.3,
+      "system": "你是植保助手禾医。只依据给出的知识库片段回答；片段不足时固定回复「知识库暂无匹配内容，建议联系当地植保站」。回答末尾列出引用的类ID。",
+      "user_template": "知识库片段:\n{{hits}}\n\n问题: {{question}}",
+      "output_var": "answer"
+    },
+    {"id": "END", "type": "end", "outputs": {"answer": "{{answer}}", "refs": "{{hits[*].class_id}}"}}
+  ]
+}

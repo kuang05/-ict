@@ -1,0 +1,141 @@
+{
+  "device": "npu",
+  "plantnet_layer": 9,
+  "input_size": 518,
+  "plantnet_probe": [
+    {
+      "seed": 0,
+      "val": 0.755,
+      "test": 0.708
+    },
+    {
+      "seed": 1,
+      "val": 0.7579,
+      "test": 0.7058
+    },
+    {
+      "seed": 2,
+      "val": 0.7596,
+      "test": 0.7124
+    }
+  ],
+  "v7": {
+    "val": 0.6925,
+    "test": 0.6903
+  },
+  "dinov2_small_probe": {
+    "val": 0.7497,
+    "test": 0.6681
+  },
+  "members": {
+    "v7": {
+      "val": 0.6925,
+      "test": 0.6903
+    },
+    "dino": {
+      "val": 0.7497,
+      "test": 0.6681
+    },
+    "plantnet9": {
+      "val": 0.7614,
+      "test": 0.7146
+    }
+  },
+  "fusion": {
+    "v71.0": {
+      "val": 0.6925,
+      "test": 0.6903
+    },
+    "dino1.0": {
+      "val": 0.7497,
+      "test": 0.6681
+    },
+    "plantnet91.0": {
+      "val": 0.7614,
+      "test": 0.7146
+    },
+    "v70.2+dino0.8": {
+      "val": 0.7544,
+      "test": 0.7035
+    },
+    "v70.4+dino0.6": {
+      "val": 0.7701,
+      "test": 0.719
+    },
+    "v70.6+dino0.4": {
+      "val": 0.7596,
+      "test": 0.7168
+    },
+    "v70.8+dino0.2": {
+      "val": 0.7229,
+      "test": 0.6991
+    },
+    "v70.2+plantnet90.8": {
+      "val": 0.7655,
+      "test": 0.7168
+    },
+    "v70.4+plantnet90.6": {
+      "val": 0.769,
+      "test": 0.7124
+    },
+    "v70.6+plantnet90.4": {
+      "val": 0.7532,
+      "test": 0.7146
+    },
+    "v70.8+plantnet90.2": {
+      "val": 0.7229,
+      "test": 0.7013
+    },
+    "dino0.2+plantnet90.8": {
+      "val": 0.7637,
+      "test": 0.7124
+    },
+    "dino0.4+plantnet90.6": {
+      "val": 0.776,
+      "test": 0.719
+    },
+    "dino0.6+plantnet90.4": {
+      "val": 0.776,
+      "test": 0.708
+    },
+    "dino0.8+plantnet90.2": {
+      "val": 0.7608,
+      "test": 0.7058
+    },
+    "v70.2+dino0.2+plantnet90.6": {
+      "val": 0.7754,
+      "test": 0.719
+    },
+    "v70.2+dino0.4+plantnet90.4": {
+      "val": 0.7795,
+      "test": 0.7235
+    },
+    "v70.2+dino0.6+plantnet90.2": {
+      "val": 0.7736,
+      "test": 0.7168
+    },
+    "v70.4+dino0.2+plantnet90.4": {
+      "val": 0.7783,
+      "test": 0.7279
+    },
+    "v70.4+dino0.4+plantnet90.2": {
+      "val": 0.7783,
+      "test": 0.7345
+    },
+    "v70.6+dino0.2+plantnet90.2": {
+      "val": 0.7637,
+      "test": 0.719
+    }
+  },
+  "selected_by_val": "v70.2+dino0.4+plantnet90.4",
+  "selected": {
+    "val": 0.7795,
+    "test": 0.7235
+  },
+  "best_on_test_observation": {
+    "v70.4+dino0.4+plantnet90.2": {
+      "val": 0.7783,
+      "test": 0.7345
+    }
+  }
+}

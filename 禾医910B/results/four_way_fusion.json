@@ -1,0 +1,34 @@
+{
+  "members": {
+    "v7": {
+      "val": 0.6925,
+      "test": 0.6903
+    },
+    "dinos": {
+      "val": 0.7497,
+      "test": 0.6681
+    },
+    "pn9": {
+      "val": 0.7614,
+      "test": 0.7146
+    },
+    "pnft": {
+      "val": 0.7503,
+      "test": 0.7035
+    },
+    "d2l": {
+      "val": 0.7456,
+      "test": 0.6903
+    }
+  },
+  "fusion": {},
+  "selected_by_val": {
+    "weights": "0.1*v7+0.3*dinos+0.1*pn9+0.1*pnft+0.4*d2l",
+    "val": 0.797,
+    "test": 0.719
+  },
+  "baseline_three_way": {
+    "val": 0.7795,
+    "test": 0.7235
+  }
+}

@@ -1,0 +1,326 @@
+{
+ "started": "2026-11-01 18:14:15",
+ "protocol": "同一批 layer-9 patch-mean 特征、同一线性头超参(60ep/3seed 概率均值)、test 只算一次；唯一变量=拟合数据量 × 归一化统计来源。融合=uniform 1/3(v7+DINOv2+该成员)",
+ "reproduce_delivery": {
+  "uniform_fusion_test": 0.7301,
+  "delivered_pn9_test": 0.7146
+ },
+ "reference": {
+  "cv_head_capacity_mean_linear_test_segment": 0.7699,
+  "refit_probe_data_effect_pp": {
+   "linear": 1.33,
+   "mlp256": -1.1
+  }
+ },
+ "cells": {
+  "linear|train|none": {
+   "deployable": true,
+   "scaler_sees_test": false,
+   "member_test_top1": 0.7146,
+   "member_correct_n": 323,
+   "member_vs_delivered_pn9_pp": 0.0,
+   "member_mcnemar_b_c_p": [
+    7,
+    7,
+    1.0
+   ],
+   "fusion_test_top1": 0.7367,
+   "fusion_correct_n": 333,
+   "fusion_delta_vs_delivery_pp": 0.66,
+   "fusion_mcnemar_b_c_p": [
+    4,
+    1,
+    0.375
+   ],
+   "fusion_paired_ci_pp": [
+    -0.22,
+    1.77
+   ],
+   "adopt_A": false
+  },
+  "linear|train|fitset": {
+   "deployable": true,
+   "scaler_sees_test": false,
+   "member_test_top1": 0.7013,
+   "member_correct_n": 317,
+   "member_vs_delivered_pn9_pp": -1.33,
+   "member_mcnemar_b_c_p": [
+    13,
+    19,
+    0.377086
+   ],
+   "fusion_test_top1": 0.7389,
+   "fusion_correct_n": 334,
+   "fusion_delta_vs_delivery_pp": 0.88,
+   "fusion_mcnemar_b_c_p": [
+    7,
+    3,
+    0.34375
+   ],
+   "fusion_paired_ci_pp": [
+    -0.44,
+    2.21
+   ],
+   "adopt_A": false
+  },
+  "linear|train|trainval": {
+   "deployable": true,
+   "scaler_sees_test": false,
+   "member_test_top1": 0.6991,
+   "member_correct_n": 316,
+   "member_vs_delivered_pn9_pp": -1.55,
+   "member_mcnemar_b_c_p": [
+    12,
+    19,
+    0.281042
+   ],
+   "fusion_test_top1": 0.7389,
+   "fusion_correct_n": 334,
+   "fusion_delta_vs_delivery_pp": 0.88,
+   "fusion_mcnemar_b_c_p": [
+    7,
+    3,
+    0.34375
+   ],
+   "fusion_paired_ci_pp": [
+    -0.44,
+    2.21
+   ],
+   "adopt_A": false
+  },
+  "linear|train|allpool": {
+   "deployable": false,
+   "scaler_sees_test": true,
+   "member_test_top1": 0.6991,
+   "member_correct_n": 316,
+   "member_vs_delivered_pn9_pp": -1.55,
+   "member_mcnemar_b_c_p": [
+    12,
+    19,
+    0.281042
+   ],
+   "fusion_test_top1": 0.7389,
+   "fusion_correct_n": 334,
+   "fusion_delta_vs_delivery_pp": 0.88,
+   "fusion_mcnemar_b_c_p": [
+    7,
+    3,
+    0.34375
+   ],
+   "fusion_paired_ci_pp": [
+    -0.44,
+    2.21
+   ],
+   "adopt_A": false
+  },
+  "linear|train|perimg": {
+   "deployable": true,
+   "scaler_sees_test": false,
+   "member_test_top1": 0.7102,
+   "member_correct_n": 321,
+   "member_vs_delivered_pn9_pp": -0.44,
+   "member_mcnemar_b_c_p": [
+    6,
+    8,
+    0.790527
+   ],
+   "fusion_test_top1": 0.7323,
+   "fusion_correct_n": 331,
+   "fusion_delta_vs_delivery_pp": 0.22,
+   "fusion_mcnemar_b_c_p": [
+    3,
+    2,
+    1.0
+   ],
+   "fusion_paired_ci_pp": [
+    -0.66,
+    1.11
+   ],
+   "adopt_A": false
+  },
+  "linear|trainval|none": {
+   "deployable": true,
+   "scaler_sees_test": false,
+   "member_test_top1": 0.7212,
+   "member_correct_n": 326,
+   "member_vs_delivered_pn9_pp": 0.66,
+   "member_mcnemar_b_c_p": [
+    24,
+    21,
+    0.765992
+   ],
+   "fusion_test_top1": 0.7456,
+   "fusion_correct_n": 337,
+   "fusion_delta_vs_delivery_pp": 1.55,
+   "fusion_mcnemar_b_c_p": [
+    11,
+    4,
+    0.118469
+   ],
+   "fusion_paired_ci_pp": [
+    0.0,
+    3.32
+   ],
+   "adopt_A": false
+  },
+  "linear|trainval|fitset": {
+   "deployable": true,
+   "scaler_sees_test": false,
+   "member_test_top1": 0.7146,
+   "member_correct_n": 323,
+   "member_vs_delivered_pn9_pp": 0.0,
+   "member_mcnemar_b_c_p": [
+    24,
+    24,
+    1.0
+   ],
+   "fusion_test_top1": 0.7478,
+   "fusion_correct_n": 338,
+   "fusion_delta_vs_delivery_pp": 1.77,
+   "fusion_mcnemar_b_c_p": [
+    15,
+    7,
+    0.133801
+   ],
+   "fusion_paired_ci_pp": [
+    -0.22,
+    3.76
+   ],
+   "adopt_A": false
+  },
+  "linear|trainval|trainval": {
+   "deployable": true,
+   "scaler_sees_test": false,
+   "member_test_top1": 0.7146,
+   "member_correct_n": 323,
+   "member_vs_delivered_pn9_pp": 0.0,
+   "member_mcnemar_b_c_p": [
+    24,
+    24,
+    1.0
+   ],
+   "fusion_test_top1": 0.7478,
+   "fusion_correct_n": 338,
+   "fusion_delta_vs_delivery_pp": 1.77,
+   "fusion_mcnemar_b_c_p": [
+    15,
+    7,
+    0.133801
+   ],
+   "fusion_paired_ci_pp": [
+    -0.22,
+    3.76
+   ],
+   "adopt_A": false
+  },
+  "linear|trainval|allpool": {
+   "deployable": false,
+   "scaler_sees_test": true,
+   "member_test_top1": 0.7146,
+   "member_correct_n": 323,
+   "member_vs_delivered_pn9_pp": 0.0,
+   "member_mcnemar_b_c_p": [
+    24,
+    24,
+    1.0
+   ],
+   "fusion_test_top1": 0.7478,
+   "fusion_correct_n": 338,
+   "fusion_delta_vs_delivery_pp": 1.77,
+   "fusion_mcnemar_b_c_p": [
+    15,
+    7,
+    0.133801
+   ],
+   "fusion_paired_ci_pp": [
+    -0.22,
+    3.76
+   ],
+   "adopt_A": false
+  },
+  "linear|trainval|perimg": {
+   "deployable": true,
+   "scaler_sees_test": false,
+   "member_test_top1": 0.7235,
+   "member_correct_n": 327,
+   "member_vs_delivered_pn9_pp": 0.88,
+   "member_mcnemar_b_c_p": [
+    23,
+    19,
+    0.643969
+   ],
+   "fusion_test_top1": 0.7412,
+   "fusion_correct_n": 335,
+   "fusion_delta_vs_delivery_pp": 1.11,
+   "fusion_mcnemar_b_c_p": [
+    9,
+    4,
+    0.266846
+   ],
+   "fusion_paired_ci_pp": [
+    -0.44,
+    2.65
+   ],
+   "adopt_A": false
+  }
+ },
+ "best_deployable_fusion": {
+  "cell": "linear|trainval|fitset",
+  "deployable": true,
+  "scaler_sees_test": false,
+  "member_test_top1": 0.7146,
+  "member_correct_n": 323,
+  "member_vs_delivered_pn9_pp": 0.0,
+  "member_mcnemar_b_c_p": [
+   24,
+   24,
+   1.0
+  ],
+  "fusion_test_top1": 0.7478,
+  "fusion_correct_n": 338,
+  "fusion_delta_vs_delivery_pp": 1.77,
+  "fusion_mcnemar_b_c_p": [
+   15,
+   7,
+   0.133801
+  ],
+  "fusion_paired_ci_pp": [
+   -0.22,
+   3.76
+  ],
+  "adopt_A": false
+ },
+ "best_transductive_fusion": {
+  "cell": "linear|trainval|allpool",
+  "deployable": false,
+  "scaler_sees_test": true,
+  "member_test_top1": 0.7146,
+  "member_correct_n": 323,
+  "member_vs_delivered_pn9_pp": 0.0,
+  "member_mcnemar_b_c_p": [
+   24,
+   24,
+   1.0
+  ],
+  "fusion_test_top1": 0.7478,
+  "fusion_correct_n": 338,
+  "fusion_delta_vs_delivery_pp": 1.77,
+  "fusion_mcnemar_b_c_p": [
+   15,
+   7,
+   0.133801
+  ],
+  "fusion_paired_ci_pp": [
+   -0.22,
+   3.76
+  ],
+  "adopt_A": false
+ },
+ "explanation": {
+  "question": "CV 的 mean_linear 在同一批 452 张上是 0.7699，交付 pn9 是 0.7146，差的 5.5pp 是谁？",
+  "answer_hint": "对比 trainval|fitset 与 trainval|allpool 两格：同拟合集、只差在归一化统计是否含 test",
+  "transductive_gain_pp": 0.0,
+  "reading": "含 test 统计的归一化在成员上值 +0.00pp；若这接近 5.5pp，说明 CV 口径的领先主要来自transductive 归一化而不是'折内多见了 val'，引用 cv_head_capacity 的数字时必须写这一点"
+ },
+ "done": true
+}

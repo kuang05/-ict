@@ -1,0 +1,148 @@
+{
+ "started": "2026-11-01 07:28:04",
+ "pool": "mean",
+ "protocol": "pairs 与门限 (δ,m) 只由 val 决定；test 评一次 + 配对 bootstrap；附随机同意空对照；Δ<1.5pp 或 CI 跨 0 记证伪",
+ "base_weights": {
+  "v7": 0.3,
+  "dino": 0.4,
+  "pn9": 0.3
+ },
+ "gate_align_pn9_val_acc": 0.7614,
+ "baseline": {
+  "val": 0.7841,
+  "test": 0.7301
+ },
+ "same_crop_share_val": 0.5648648648648649,
+ "pairs_from_val": [
+  {
+   "true": "Tomato___Bacterial_spot",
+   "pred": "Tomato___Septoria_leaf_spot",
+   "n_val": 10
+  },
+  {
+   "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+   "pred": "Tomato___Tomato_mosaic_virus",
+   "n_val": 10
+  },
+  {
+   "true": "Potato___Early_blight",
+   "pred": "Potato___Late_blight",
+   "n_val": 9
+  },
+  {
+   "true": "Peach___healthy",
+   "pred": "Blueberry___healthy",
+   "n_val": 8
+  },
+  {
+   "true": "Potato___Late_blight",
+   "pred": "Potato___Early_blight",
+   "n_val": 8
+  },
+  {
+   "true": "Blueberry___healthy",
+   "pred": "Peach___healthy",
+   "n_val": 7
+  },
+  {
+   "true": "Corn___Northern_Leaf_Blight",
+   "pred": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+   "n_val": 7
+  },
+  {
+   "true": "Pepper,_bell___healthy",
+   "pred": "Pepper,_bell___Bacterial_spot",
+   "n_val": 6
+  },
+  {
+   "true": "Tomato___Leaf_Mold",
+   "pred": "Tomato___Tomato_mosaic_virus",
+   "n_val": 6
+  },
+  {
+   "true": "Blueberry___healthy",
+   "pred": "Apple___Apple_scab",
+   "n_val": 5
+  },
+  {
+   "true": "Tomato___Septoria_leaf_spot",
+   "pred": "Tomato___Bacterial_spot",
+   "n_val": 5
+  },
+  {
+   "true": "Tomato___Tomato_mosaic_virus",
+   "pred": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+   "n_val": 5
+  }
+ ],
+ "n_experts": 12,
+ "val_grid_top": [
+  {
+   "delta": 0.35,
+   "m": 0.7,
+   "val": 0.7888,
+   "n_flip": 25,
+   "n_fixed": 14
+  },
+  {
+   "delta": 0.1,
+   "m": 0.5,
+   "val": 0.7876,
+   "n_flip": 22,
+   "n_fixed": 13
+  },
+  {
+   "delta": 0.05,
+   "m": 0.5,
+   "val": 0.787,
+   "n_flip": 15,
+   "n_fixed": 9
+  },
+  {
+   "delta": 0.2,
+   "m": 0.7,
+   "val": 0.787,
+   "n_flip": 16,
+   "n_fixed": 9
+  },
+  {
+   "delta": 0.1,
+   "m": 0.7,
+   "val": 0.7865,
+   "n_flip": 9,
+   "n_fixed": 6
+  },
+  {
+   "delta": 0.35,
+   "m": 0.6,
+   "val": 0.7859,
+   "n_flip": 38,
+   "n_fixed": 17
+  }
+ ],
+ "selected_gate": {
+  "delta": 0.35,
+  "m": 0.7,
+  "val": 0.7888,
+  "n_flip": 25,
+  "n_fixed": 14
+ },
+ "test": {
+  "acc": 0.7323,
+  "n_flip": 3,
+  "n_fixed": 2,
+  "delta_pp": 0.22,
+  "ci95_pp": [
+   -0.44,
+   0.88
+  ]
+ },
+ "null_control": {
+  "acc": 0.7257,
+  "n_flip": 20,
+  "delta_pp": -0.44
+ },
+ "adopted": false,
+ "verdict": "证伪：Δtest=+0.22pp CI=[-0.44, 0.88]；空对照（随机同意）-0.44pp —— 门限自由度本身就能造出这个量级的假象",
+ "wall_sec": 30
+}

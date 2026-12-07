@@ -1,0 +1,51 @@
+{
+  "protocol": "权重仅在 val 上搜；test 单次评测；开方后归一融合",
+  "single": {
+    "v7_tta4": {
+      "val": 0.6925,
+      "test": 0.6903
+    },
+    "dinov2s": {
+      "val": 0.7497,
+      "test": 0.6681
+    },
+    "plantnet9": {
+      "val": 0.7614,
+      "test": 0.7146
+    },
+    "siglip": {
+      "val": 0.4667,
+      "test": 0.4712
+    }
+  },
+  "error_corr_val": {
+    "v7_tta4|dinov2s": -0.373,
+    "v7_tta4|plantnet9": -0.3273,
+    "v7_tta4|siglip": -0.3554,
+    "dinov2s|plantnet9": -0.3046,
+    "dinov2s|siglip": -0.3248,
+    "plantnet9|siglip": -0.2695
+  },
+  "three_way": {
+    "weights": {
+      "v7_tta4": 0.3,
+      "dinov2s": 0.4,
+      "plantnet9": 0.3
+    },
+    "val": 0.7841,
+    "test": 0.7301
+  },
+  "four_way": {
+    "weights": {
+      "v7_tta4": 0.3,
+      "dinov2s": 0.3,
+      "plantnet9": 0.3,
+      "siglip": 0.1
+    },
+    "val": 0.7859,
+    "test": 0.7323
+  },
+  "delta_test_pp": 0.22,
+  "delta_val_pp": 0.18,
+  "verdict": "不入选：增益不稳定或为负"
+}

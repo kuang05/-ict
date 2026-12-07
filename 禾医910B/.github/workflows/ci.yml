@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      # 视觉用例需要 torch；权重不在 git 里（见 .gitignore），缺失时用例自动跳过，交付包内则真实跑
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install fastapi uvicorn pydantic python-multipart httpx pytest sentence-transformers
+      - run: python -m pytest tests/ -q
+      - run: cd evaluation && python eval_functional.py
+      - run: cd evaluation && python eval_retrieval.py
+      # 数字一致性：文档中每个百分比都要有 JSON 支撑（白名单见 scripts/audit_numbers.py 与 results/EVIDENCE.md §6）
+      - run: python scripts/audit_numbers.py --strict
+      # 置信度阈值表可由原始记录重算
+      - run: python scripts/recompute_gate_curve.py

@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "ckpt": "best_v7.pth",
+    "protocol": "val 选点; test 单次; 单模型 v7"
+  },
+  "results": {
+    "A_center_2scale": {
+      "val": 0.6925,
+      "test": 0.6903
+    },
+    "B_5crop_224": {
+      "val": 0.7258,
+      "test": 0.6881
+    },
+    "C_5crop_224_288": {
+      "val": 0.7258,
+      "test": 0.6903
+    }
+  }
+}
