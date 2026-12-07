@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "profiles": {
+    "minimal": [],
+    "text": [
+      "semantic"
+    ],
+    "fast": [
+      "semantic",
+      "vision",
+      "gates",
+      "ood"
+    ],
+    "balanced": [
+      "semantic",
+      "vision",
+      "gates",
+      "ood",
+      "dino"
+    ],
+    "best": [
+      "semantic",
+      "vision",
+      "gates",
+      "ood",
+      "dino",
+      "plantnet"
+    ],
+    "rice": [
+      "semantic",
+      "vision",
+      "gates",
+      "ood",
+      "rice"
+    ],
+    "ensemble": [
+      "semantic",
+      "vision",
+      "gates",
+      "ood",
+      "ensemble"
+    ]
+  },
+  "assets": [
+    {
+      "path": "model/checkpoints/best_v7_portable.pt",
+      "group": "vision",
+      "bytes": 94567894,
+      "sha256": "240cf8d1a4c6528a2b7575ca9c8909ff2c8116a4d1c7f871b9fa09745b7c4105",
+      "in_git": false
+    },
+    {
+      "path": "model/checkpoints/best_v3_hr.pth",
+      "group": "gates",
+      "bytes": 94577745,
+      "sha256": "54b48957cd4116125bde1e2211279ee8e66deb018949b09eb60ec9aba1e2ca65",
+      "in_git": false
+    },
+    {
+      "path": "model/checkpoints/corn_gate.pt",
+      "group": "gates",
+      "bytes": 18341,
+      "sha256": "794740c514fc0e6d5e4492c9d8949e539b16ad25d17b7a877bcd838c7708ca50",
+      "in_git": true
+    },
+    {
+      "path": "model/checkpoints/health_gate_v3hr.pt",
+      "group": "gates",
+      "bytes": 18254,
+      "sha256": "4144ae3884200c2c4d069dfc1190ce49cc81436db30c275e78d19fd1fcbf45c2",
+      "in_git": true
+    },
+    {
+      "path": "model/checkpoints/class_centers_v7.npz",
+      "group": "ood",
+      "bytes": 99978,
+      "sha256": "6309898180cf766f9a73d9f1e4b5cc5c588822ebd27c345201b90ee1cab82376",
+      "in_git": true
+    },
+    {
+      "path": "model/checkpoints/dinov2_probe.npz",
+      "group": "dino",
+      "bytes": 40338,
+      "sha256": "809b51d1f8efeaf62bb1673a629a9b29b16c7efd70429f77899956c77ba92c80",
+      "in_git": true
+    },
+    {
+      "path": "models/dinov2plant/config.json",
+      "group": "dino",
+      "bytes": 3943,
+      "sha256": "d25b5b7e0d596e35cde57d24f82f0c041b0c4568cc90ec281d92cba56f78a1fd",
+      "in_git": false
+    },
+    {
+      "path": "models/dinov2plant/model.safetensors",
+      "group": "dino",
+      "bytes": 88368584,
+      "sha256": "faf2ac7e365aabcbfaf5cb31abf8c18b6f7f36355fc03edd6edee2c0a3afd6a4",
+      "in_git": false
+    },
+    {
+      "path": "models/dinov2plant/preprocessor_config.json",
+      "group": "dino",
+      "bytes": 463,
+      "sha256": "b80c65122baf0c280beb8e3f48e52447f60be990411122fda205e779191b4738",
+      "in_git": false
+    },
+    {
+      "path": "model/checkpoints/plantnet9_probe.npz",
+      "group": "plantnet",
+      "bytes": 233488,
+      "sha256": "496146b0c19a447b769dfb7c56cec221683ff4c507816482b419db2ab7687ff0",
+      "in_git": true
+    },
+    {
+      "path": "models/plantnet/config.json",
+      "group": "plantnet",
+      "bytes": 620,
+      "sha256": "77f7423dced0af989500c7d18836daf5784d615c532eda690bfbcc2d587370c0",
+      "in_git": false
+    },
+    {
+      "path": "models/plantnet/model.safetensors",
+      "group": "plantnet",
+      "bytes": 370355592,
+      "sha256": "133e5c437abe0cf62b2aaf2673a2a05410ef7ed1d71e2258f7894ecb0bf786c5",
+      "in_git": false
+    },
+    {
+      "path": "model/checkpoints/crop_router_portable.pt",
+      "group": "rice",
+      "bytes": 94459110,
+      "sha256": "98303b57731c3e569f40719e387e7780bdf70b527c7a4b268a586fc71a1524a5",
+      "in_git": false
+    },
+    {
+      "path": "model/checkpoints/best_rice6_portable.pt",
+      "group": "rice",
+      "bytes": 94393122,
+      "sha256": "9c8e345440cada139e3e24b119d78795fa78354db6cdc2e6a1945ead25a3a54a",
+      "in_git": false
+    },
+    {
+      "path": "model/checkpoints/best_v11_portable.pt",
+      "group": "ensemble",
+      "bytes": 170842666,
+      "sha256": "f724f44dfcfdad2be10d699dab330ccbba9f662d1f0bb106dd5de3d9cd8f6442",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/1_Pooling/config.json",
+      "group": "semantic",
+      "bytes": 190,
+      "sha256": "aaa8861589f80c961a03cc86c7eeaef7605c1676b9ab55329d33a304738769c6",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/config.json",
+      "group": "semantic",
+      "bytes": 776,
+      "sha256": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/model.safetensors",
+      "group": "semantic",
+      "bytes": 95827648,
+      "sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/modules.json",
+      "group": "semantic",
+      "bytes": 349,
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/sentence_bert_config.json",
+      "group": "semantic",
+      "bytes": 52,
+      "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/special_tokens_map.json",
+      "group": "semantic",
+      "bytes": 125,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/tokenizer.json",
+      "group": "semantic",
+      "bytes": 439125,
+      "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/tokenizer_config.json",
+      "group": "semantic",
+      "bytes": 367,
+      "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+      "in_git": false
+    },
+    {
+      "path": "models/bge-small-zh-v1.5/vocab.txt",
+      "group": "semantic",
+      "bytes": 109540,
+      "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+      "in_git": false
+    }
+  ]
+}

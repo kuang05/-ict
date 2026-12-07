@@ -85,6 +85,7 @@ def main():
     env = dict(os.environ, HEYI_QUALITY=a.quality, HOST="127.0.0.1", PORT=str(port),
                PYTHONUNBUFFERED="1")
     results = []
+    os.makedirs(os.path.join(ROOT, "logs"), exist_ok=True)
     log = open(os.path.join(ROOT, "logs", "smoke_app.log"), "wb")
     mlog = open(os.path.join(ROOT, "logs", "smoke_mcp.log"), "wb")
 

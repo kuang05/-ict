@@ -1,0 +1,156 @@
+[
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "GET",
+    "route": "/",
+    "handler": "index",
+    "line": 66
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "GET",
+    "route": "/sw.js",
+    "handler": "service_worker",
+    "line": 71
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "GET",
+    "route": "/app.webmanifest",
+    "handler": "web_manifest",
+    "line": 84
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "GET",
+    "route": "/health",
+    "handler": "health",
+    "line": 93
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "POST",
+    "route": "/diagnose",
+    "handler": "diagnose",
+    "line": 225
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "POST",
+    "route": "/followup",
+    "handler": "followup",
+    "line": 266
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "GET",
+    "route": "/export",
+    "handler": "export",
+    "line": 284
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "GET",
+    "route": "/chat/stream",
+    "handler": "chat_stream",
+    "line": 311
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "GET",
+    "route": "/records",
+    "handler": "records",
+    "line": 322
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "POST",
+    "route": "/chat",
+    "handler": "chat",
+    "line": 331
+  },
+  {
+    "path": "禾医910B/app/main.py",
+    "method": "POST",
+    "route": "/diagnose_json",
+    "handler": "diagnose_json",
+    "line": 345
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "POST",
+    "route": "/tools/kb_search",
+    "handler": "t_kb_search",
+    "line": 332
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "POST",
+    "route": "/tools/get_prescription",
+    "handler": "t_get",
+    "line": 335
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "POST",
+    "route": "/tools/treatment_plan",
+    "handler": "t_plan",
+    "line": 342
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "POST",
+    "route": "/tools/escalation_check",
+    "handler": "t_esc",
+    "line": 346
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "POST",
+    "route": "/tools/image_diagnose",
+    "handler": "t_img",
+    "line": 349
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "POST",
+    "route": "/tools/record_diagnosis",
+    "handler": "t_rec",
+    "line": 352
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "POST",
+    "route": "/tools/dose_calc",
+    "handler": "t_dose",
+    "line": 360
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "POST",
+    "route": "/tools/safety_check",
+    "handler": "t_safety",
+    "line": 368
+  },
+  {
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "method": "GET",
+    "route": "/health",
+    "handler": "health",
+    "line": 371
+  },
+  {
+    "path": "禾医910B/agentarts/runtime_app.py",
+    "method": "POST",
+    "route": "/invocations",
+    "handler": "invocations",
+    "line": 78
+  },
+  {
+    "path": "禾医910B/agentarts/runtime_app.py",
+    "method": "GET",
+    "route": "/ping",
+    "handler": "ping",
+    "line": 82
+  }
+]

@@ -1,0 +1,30 @@
+name: Technical documentation and assets
+
+on:
+  push:
+    paths:
+      - '技术文档/**'
+      - '禾医910B/**'
+      - 'README.md'
+      - '资料索引.md'
+      - '.github/workflows/technical-audit.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  technical-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify source index, documentation, JSON and inference parameters
+        run: python 禾医910B/scripts/technical_audit.py
+      - name: Verify restoration does not overwrite local files
+        run: python -m unittest discover -s 禾医910B/tests -p test_runtime_assets.py -v
+      - name: Audit reported numbers
+        run: python 禾医910B/scripts/audit_numbers.py --strict

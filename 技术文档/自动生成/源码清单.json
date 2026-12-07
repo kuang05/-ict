@@ -1,0 +1,2473 @@
+{
+  "schema_version": 1,
+  "module_count": 179,
+  "modules": [
+    {
+      "path": "禾医910B/app/agent_core.py",
+      "lines": 799,
+      "sha256_lf_utf8": "2adc8a8f612f99068fa7854799f61288bdc07076108e68b4fd36a8f8bcc9b1db",
+      "classes": [],
+      "functions": [
+        "_num_tokens",
+        "_drug_tokens",
+        "_kb_drug_lexicon",
+        "hallucination_check",
+        "_disease_names",
+        "_clean_drug_cand",
+        "_is_generic_drug_ask",
+        "unknown_drug_check",
+        "unknown_drug_reply",
+        "kb_search",
+        "get_prescription",
+        "escalation_card",
+        "secondary_high_risk_candidates",
+        "secondary_risk_note",
+        "_ood_suppressed",
+        "out_of_scope_note",
+        "template_report",
+        "llm_polish",
+        "dose_intent_check",
+        "diagnose",
+        "qa",
+        "stream_events",
+        "apply_risk_prior",
+        "image_diagnose",
+        "vlm_review_needed",
+        "records_path",
+        "record",
+        "route"
+      ]
+    },
+    {
+      "path": "禾医910B/app/audit.py",
+      "lines": 111,
+      "sha256_lf_utf8": "6ab42dd62060e609e4878ca73d4ff58c35293d2bac378a84d78e16a35202a397",
+      "classes": [],
+      "functions": [
+        "_normalized_text",
+        "_c2grams",
+        "_audit_result",
+        "_sentences",
+        "audit_answer"
+      ]
+    },
+    {
+      "path": "禾医910B/app/followup.py",
+      "lines": 50,
+      "sha256_lf_utf8": "99d1664d4842f765ba5aa803d5d759164157872e1f36315d4a787c68dc87c420",
+      "classes": [],
+      "functions": [
+        "_signal",
+        "compare"
+      ]
+    },
+    {
+      "path": "禾医910B/app/knowledge_base.py",
+      "lines": 58,
+      "sha256_lf_utf8": "e748ebef757907f6b593553ca0845b105109ba340d75e6b81fb00650cb58e9a8",
+      "classes": [
+        "KB"
+      ],
+      "functions": [
+        "dose_calc",
+        "remember",
+        "context_expand"
+      ]
+    },
+    {
+      "path": "禾医910B/app/leaf_features.py",
+      "lines": 30,
+      "sha256_lf_utf8": "2c6ba8e492d6046843e256dad7bb6c859ebeec470401c0acf3f07a93339b58f3",
+      "classes": [],
+      "functions": [
+        "extract"
+      ]
+    },
+    {
+      "path": "禾医910B/app/llm_client.py",
+      "lines": 70,
+      "sha256_lf_utf8": "9bfd45d4c766369ab7081aaf00fc112da266d3ac0b45197bdfbb326f70717420",
+      "classes": [
+        "LLMClient"
+      ],
+      "functions": []
+    },
+    {
+      "path": "禾医910B/app/main.py",
+      "lines": 373,
+      "sha256_lf_utf8": "c1351c8ad01416f49c56fc49d56f7694c7cfcc838b8262f2582d2b0dee973241",
+      "classes": [
+        "ChatIn",
+        "DiagnoseIn"
+      ],
+      "functions": [
+        "_preload_worker",
+        "lifespan",
+        "_guard",
+        "index",
+        "service_worker",
+        "web_manifest",
+        "health",
+        "_is_image",
+        "_read_capped",
+        "_checked_image",
+        "_read_records",
+        "diagnose",
+        "followup",
+        "export",
+        "chat_stream",
+        "records",
+        "chat",
+        "diagnose_json"
+      ]
+    },
+    {
+      "path": "禾医910B/app/second_opinion.py",
+      "lines": 115,
+      "sha256_lf_utf8": "5d1047db94a92959ba20a900cfea4f108bc6f7cd90c309fd40ec9455e6310ddc",
+      "classes": [],
+      "functions": [
+        "should_review",
+        "_cands_text",
+        "arbitrate",
+        "arbitrate_note"
+      ]
+    },
+    {
+      "path": "禾医910B/app/vision.py",
+      "lines": 915,
+      "sha256_lf_utf8": "e4d801287f9747c84fe82c04197846be53aaee19c343c57bb048ff6e80f6551a",
+      "classes": [
+        "VisionEngine"
+      ],
+      "functions": [
+        "_gc_net_lock",
+        "_resolve_device",
+        "_to_dev",
+        "_model_to_dev",
+        "_cpu_detach",
+        "_pick_ckpt",
+        "_load_second_member",
+        "_load_plantnet",
+        "_pn_preprocess",
+        "_load_dino",
+        "_first_existing",
+        "_load_models_ckpt",
+        "pick_errors",
+        "_norm_keys",
+        "_build_net",
+        "_heat_rgb",
+        "_load_centers",
+        "_linear_gate",
+        "_v3hr_disease_prob",
+        "corn_gate",
+        "health_gate",
+        "self_net_backbone",
+        "get_engine",
+        "status",
+        "predict",
+        "gradcam"
+      ]
+    },
+    {
+      "path": "禾医910B/agentarts/mcp_server.py",
+      "lines": 393,
+      "sha256_lf_utf8": "261421789792fb143b82250c3dd58d8f91c3b9d8eb79866a77d772aa02264420",
+      "classes": [
+        "KB"
+      ],
+      "functions": [
+        "treatment_plan_impl",
+        "_secondary_candidates",
+        "record",
+        "image_diagnose_impl",
+        "escalation_payload",
+        "safety_check_impl",
+        "build_mcp",
+        "build_http"
+      ]
+    },
+    {
+      "path": "禾医910B/agentarts/runtime_app.py",
+      "lines": 86,
+      "sha256_lf_utf8": "68ad05b9c2456f47a5d716ad84f119ee03776cf3e155f368733aaf5f9ac91efe",
+      "classes": [],
+      "functions": [
+        "handle"
+      ]
+    },
+    {
+      "path": "禾医910B/retrieval/hybrid_kb.py",
+      "lines": 262,
+      "sha256_lf_utf8": "466107fb8cf5dc3e4943dd2e288970d4fcb94457ee07258cbb58e504f31a3f9c",
+      "classes": [
+        "HybridKB"
+      ],
+      "functions": [
+        "expand_query",
+        "_bigrams"
+      ]
+    },
+    {
+      "path": "禾医910B/retrieval/risk_policy.py",
+      "lines": 95,
+      "sha256_lf_utf8": "f07135c3fc51c53b4be4ce995c47323ab5a1d4f082e38493a4ab73fabc97ba31",
+      "classes": [],
+      "functions": [
+        "_load_bridge",
+        "bridge_class_id",
+        "is_high_risk",
+        "escalation_text",
+        "url_safe"
+      ]
+    },
+    {
+      "path": "禾医910B/retrieval/semantic_channel.py",
+      "lines": 46,
+      "sha256_lf_utf8": "194ccfb6573a77647364b153c82703ebb825cb1e9b70354dc32f42c7abbacf68",
+      "classes": [
+        "SemanticChannel"
+      ],
+      "functions": []
+    },
+    {
+      "path": "禾医910B/model/_det_check.py",
+      "lines": 33,
+      "sha256_lf_utf8": "1174bb2f7a06d8617bee3c4354465f71fbcb0f4bc29c156c69449df24d074b6f",
+      "classes": [],
+      "functions": [
+        "ev"
+      ]
+    },
+    {
+      "path": "禾医910B/model/ablate_members.py",
+      "lines": 169,
+      "sha256_lf_utf8": "dda4df3ccb8ae9e59981be02251a677229adfdea830e434e403b60c1e484538e",
+      "classes": [],
+      "functions": [
+        "load",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/audit_eval_bugs.py",
+      "lines": 125,
+      "sha256_lf_utf8": "f7ad2647635de037b38b9764e61f4855990c65914432e410fb9b941eaf8ede1d",
+      "classes": [],
+      "functions": [
+        "called_names",
+        "attr_names",
+        "scan_file",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/audit_extra_leakage.py",
+      "lines": 166,
+      "sha256_lf_utf8": "4b50ce6eff51aae9b6e06d0922cd40874b765c7b78bf11aea336537982890419",
+      "classes": [],
+      "functions": [
+        "classes27",
+        "list_images",
+        "sha",
+        "work",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/audit_split_leakage.py",
+      "lines": 60,
+      "sha256_lf_utf8": "2101bc487ffbc3a590a4563f4395004e542e4f6b53754f0776b6c04cc717da5e",
+      "classes": [],
+      "functions": [
+        "hashes",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/band_arbiter_probe.py",
+      "lines": 340,
+      "sha256_lf_utf8": "bfd4073e714386b3fec42bc8b3da4ea350e25a768f753f0c4e8f292f5b254959",
+      "classes": [],
+      "functions": [
+        "acc",
+        "load_everything",
+        "centroids",
+        "centroid_pick",
+        "run_split",
+        "main",
+        "write_md"
+      ]
+    },
+    {
+      "path": "禾医910B/model/baseline_significance.py",
+      "lines": 156,
+      "sha256_lf_utf8": "3700a57259bc8c453b4a41c6b8266cb1044cca2e53edadba20eccdd2b5be43d5",
+      "classes": [],
+      "functions": [
+        "mcnemar_exact",
+        "paired_boot",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/baseline_significance_val.py",
+      "lines": 91,
+      "sha256_lf_utf8": "a0f5398a8742d8abf1e4544b827cb7c79388c1a801e3e8132fed2d8f842e5078",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/clean_val_sensitivity.py",
+      "lines": 135,
+      "sha256_lf_utf8": "1b70a486a3458ff595fbd629eb2f8dc41d36e0587937cec214d92f417d3a14e0",
+      "classes": [],
+      "functions": [
+        "scan_val",
+        "acc",
+        "grid",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/clip_features.py",
+      "lines": 207,
+      "sha256_lf_utf8": "bd302fc2df2f0244797595f32bb4e4b863a19d14352914a173845e30f940c66e",
+      "classes": [
+        "S"
+      ],
+      "functions": [
+        "build_prompts",
+        "load_clip",
+        "image_feats",
+        "text_feats",
+        "fit_probe",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/compute_hr.py",
+      "lines": 113,
+      "sha256_lf_utf8": "d35a4281a4b56b524862b5e9d68ac628d48904415888f43e204e79100a2a4efd",
+      "classes": [],
+      "functions": [
+        "load_net",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/crop_constrained.py",
+      "lines": 179,
+      "sha256_lf_utf8": "8943342b8f71c8b1c9b64be7cda974c5778195399bf8fa111570d4b34a559474",
+      "classes": [],
+      "functions": [
+        "acc",
+        "norm",
+        "constrained",
+        "grid",
+        "search",
+        "boot",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/crop_constrained2.py",
+      "lines": 181,
+      "sha256_lf_utf8": "16a537092fc20839b6dfa5720c4a0865a3c4f34164644f32fae1e9be970f897d",
+      "classes": [],
+      "functions": [
+        "acc",
+        "norm",
+        "grid",
+        "search",
+        "boot",
+        "crop_marginal",
+        "constrained_by_crop",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/crop_pairwise.py",
+      "lines": 183,
+      "sha256_lf_utf8": "3161af1202f0f932ee91a66ab993bb370c9c4c29f53733b98c23fd25b52266ff",
+      "classes": [],
+      "functions": [
+        "l2n",
+        "fit_lr",
+        "crop_of",
+        "decide",
+        "boot_ci",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/cross_arch_ensemble.py",
+      "lines": 176,
+      "sha256_lf_utf8": "974f5aa4bf788248028942755560606d1f4f7c49bffffbc7ecc9468200ec33d0",
+      "classes": [],
+      "functions": [
+        "build_net",
+        "norm_keys",
+        "load",
+        "probs_of",
+        "acc_of",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/cv_fuse_sets.py",
+      "lines": 178,
+      "sha256_lf_utf8": "ce16a984a1e1e00990f74475650fbd037826d6140e1d6adb472261b2158718bd",
+      "classes": [],
+      "functions": [
+        "acc",
+        "folds",
+        "grid",
+        "fit_weights",
+        "cv_set",
+        "boot",
+        "main",
+        "_wilson"
+      ]
+    },
+    {
+      "path": "禾医910B/model/cv_head_capacity.py",
+      "lines": 173,
+      "sha256_lf_utf8": "139f5eb77ae68be3a7b7e9feecde57aa96a5630f17a6fccd3539d0f18d53754a",
+      "classes": [],
+      "functions": [
+        "acc",
+        "load_all",
+        "folds",
+        "fit_predict",
+        "boot_paired",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/cv_no_test_leak.py",
+      "lines": 189,
+      "sha256_lf_utf8": "1831d9155576ab77910e952d6b12c3afdbb4f6a1532b80237f7cc33ee84c0632",
+      "classes": [],
+      "functions": [
+        "acc",
+        "predict",
+        "fit",
+        "folds",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/cv_set_swap.py",
+      "lines": 182,
+      "sha256_lf_utf8": "c11b18ceb545a4b3b92ec37429ffe8f2c4cd1fe81d832c6eb182d733938eb105",
+      "classes": [],
+      "functions": [
+        "load_pools",
+        "eval_set",
+        "paired_stats",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/decision_rules.py",
+      "lines": 196,
+      "sha256_lf_utf8": "b83277ffd8d5fe1beda1515b523cb628903a0e16f8723b777e89c9f5efd9da07",
+      "classes": [],
+      "functions": [
+        "norm",
+        "acc",
+        "boot",
+        "fused",
+        "majority",
+        "two_of_three_class",
+        "gated",
+        "strongest_single",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/deploy/infer_om.py",
+      "lines": 91,
+      "sha256_lf_utf8": "4583e2d8e0b50c558c90b1b2af7b12612fad10b61fd1d6bd9f26caedd99888ab",
+      "classes": [],
+      "functions": [
+        "preprocess",
+        "softmax",
+        "main",
+        "json_load"
+      ]
+    },
+    {
+      "path": "禾医910B/model/deploy_verify_batch.py",
+      "lines": 263,
+      "sha256_lf_utf8": "1560d5682fac64a41347380b633ddef32ddf1bae32cacdc1f4602b5c8743ae1b",
+      "classes": [
+        "Raw"
+      ],
+      "functions": [
+        "mkdl",
+        "acc",
+        "v7_probs",
+        "dino_probs",
+        "pn_probs",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/dino_features_ablation.py",
+      "lines": 238,
+      "sha256_lf_utf8": "0f1510e063a2165d8cccaf7d0acce03389c5456eaf9093a90f999ead31f0e660",
+      "classes": [
+        "PDSet"
+      ],
+      "functions": [
+        "_load_backbone",
+        "_is_timm",
+        "extract_multi",
+        "pmean_n",
+        "fit_probe",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/dinov2_features.py",
+      "lines": 159,
+      "sha256_lf_utf8": "07fd95acb48d92898b6370f51ee02d8c36f56eb7a3c23eaaf7eb078e4eecc775",
+      "classes": [
+        "PDSet"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/dinov2L_ablation.py",
+      "lines": 192,
+      "sha256_lf_utf8": "0dd1778821db1cf307a5aa2cf0dbcc38ac420e5d79e686c767af831074b7b81b",
+      "classes": [
+        "S"
+      ],
+      "functions": [
+        "load_dinov2L",
+        "feats_at",
+        "fit_probe",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/dump_probs.py",
+      "lines": 62,
+      "sha256_lf_utf8": "ccfcfac55bfbb1816552d7940a1ca9807eb055e7fde294baa91730cec3ee6398",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys"
+      ]
+    },
+    {
+      "path": "禾医910B/model/error_anatomy.py",
+      "lines": 175,
+      "sha256_lf_utf8": "74af100a32d69bc0aed65c226be1a65dca157ba9d3ae56df77af46939dcb520a",
+      "classes": [],
+      "functions": [
+        "crop_of",
+        "is_healthy",
+        "norm",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/eval_cond_decode.py",
+      "lines": 109,
+      "sha256_lf_utf8": "e29ff39dd13df1fe43bdfa463d7cf8ca1e410baf263b1a1e0e74a1a3c7d9814c",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "collect",
+        "hr"
+      ]
+    },
+    {
+      "path": "禾医910B/model/eval_dinov2.py",
+      "lines": 162,
+      "sha256_lf_utf8": "0efc473632cb2a164de2bb2889598834de19168bd706a892ed78fafaa60e87fe",
+      "classes": [
+        "PLSet"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/eval_ensemble.py",
+      "lines": 136,
+      "sha256_lf_utf8": "b421a3153d428734d02e6cb8849724b66d79cd4f871b71faec365ded7d4fc024",
+      "classes": [],
+      "functions": [
+        "load_net",
+        "run_ensemble",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/eval_ext.py",
+      "lines": 83,
+      "sha256_lf_utf8": "75addeb4e2a7474c9ae4b29d0961ac6f1d9df94be8bfc82687ce48a63bad3503",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys"
+      ]
+    },
+    {
+      "path": "禾医910B/model/eval_router.py",
+      "lines": 63,
+      "sha256_lf_utf8": "85275efde883e01f93aef23f3a2814f226cf0005d18fba60b7d0d5e94dd61c48",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys"
+      ]
+    },
+    {
+      "path": "禾医910B/model/eval_safety.py",
+      "lines": 365,
+      "sha256_lf_utf8": "a561f72b7d7a2d2bd927af505bda46f0191f66dc8f1f54a0909c7fd1f9d00fc0",
+      "classes": [],
+      "functions": [
+        "pick_device",
+        "hr_metrics",
+        "ece",
+        "fit_temperature",
+        "apply_temperature",
+        "extract_features",
+        "feat_cached",
+        "train_probe",
+        "binary_metrics",
+        "select_threshold",
+        "conf_curve",
+        "policy_frontier",
+        "main",
+        "roc_auc"
+      ]
+    },
+    {
+      "path": "禾医910B/model/eval_v3.py",
+      "lines": 211,
+      "sha256_lf_utf8": "8c08e257fc5dd238ae92db38e0a58bdb1c813785176a4d6007be23098c840ac7",
+      "classes": [
+        "CropSet"
+      ],
+      "functions": [
+        "crop_of",
+        "unwrap_mixstyle_keys",
+        "build_net",
+        "make_tf",
+        "run",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/export_dinov2_probe.py",
+      "lines": 139,
+      "sha256_lf_utf8": "5201f08f0b0647a0a713d36b86ee720c2a313eb2d0fc34a263281bda435a3257",
+      "classes": [
+        "PDSet"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/export_members_extra.py",
+      "lines": 154,
+      "sha256_lf_utf8": "4389aeb87da62082f93ca0affb137216931cf5dc2a5d39b2a1a7754f23e2c7a0",
+      "classes": [],
+      "functions": [
+        "probs_tta",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/export_portable.py",
+      "lines": 68,
+      "sha256_lf_utf8": "6f9f98fd198904caece9ef194f77690542d438c64b289693f51b44af673f1809",
+      "classes": [],
+      "functions": [
+        "digest",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/extract_src_features.py",
+      "lines": 164,
+      "sha256_lf_utf8": "b7dc726c5883c4cb5fefe56a12cf2748d169e64e574f870c2c74ca7698f085d4",
+      "classes": [
+        "ListDS"
+      ],
+      "functions": [
+        "log",
+        "scan",
+        "build_net",
+        "extract",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/features.py",
+      "lines": 62,
+      "sha256_lf_utf8": "2f96aa9534a2761cd2815607ab1bfafb3d712391c4c0c4434690d1811ae0c477",
+      "classes": [],
+      "functions": [
+        "extract",
+        "pretty"
+      ]
+    },
+    {
+      "path": "禾医910B/model/four_way_fusion.py",
+      "lines": 381,
+      "sha256_lf_utf8": "44cc862e42d43b43160af892ce3baa3b362163e658e1932008eb24ad5fb1804b",
+      "classes": [
+        "Raw"
+      ],
+      "functions": [
+        "mkdl",
+        "nk",
+        "get_v7",
+        "get_dinos",
+        "get_pn_frozen",
+        "get_pn_ft",
+        "get_d2l",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/fusion_classwise.py",
+      "lines": 216,
+      "sha256_lf_utf8": "8779d3805ff1a490ac2f318c8f3c979bb08395bff149756df158ff065dfef898",
+      "classes": [],
+      "functions": [
+        "acc",
+        "global_fuse",
+        "classwise_fuse",
+        "grid_weights",
+        "search_global",
+        "fit_classwise",
+        "per_class_acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/fusion_diff_analysis.py",
+      "lines": 200,
+      "sha256_lf_utf8": "bc6dc67083360c59db21b8ce4980dcecb157b0422fb23fec34d1255986a0582d",
+      "classes": [],
+      "functions": [
+        "load_members",
+        "crop_of",
+        "healthy_of",
+        "classify",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/fusion_featurelevel.py",
+      "lines": 382,
+      "sha256_lf_utf8": "7ff5534b8191fde1d932fc0d5e433aee7927fcedfb09b7bbf30dd3ca428a93e7",
+      "classes": [
+        "Raw"
+      ],
+      "functions": [
+        "mkdl",
+        "nk",
+        "feats_v7",
+        "feats_dinos",
+        "feats_pn",
+        "acc",
+        "fit_mlp",
+        "cached",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/fusion_recipes.py",
+      "lines": 213,
+      "sha256_lf_utf8": "0774516ec3558eaace796cb83e422a86aac90719d9754d902e3aa0ea185fc727",
+      "classes": [],
+      "functions": [
+        "acc",
+        "norm",
+        "pearson_err",
+        "grid_weights",
+        "temp_calibrate",
+        "fit_temps",
+        "combine",
+        "search",
+        "bootstrap_delta",
+        "acc_ci",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/fusion_rules.py",
+      "lines": 286,
+      "sha256_lf_utf8": "9825ada7d1e209e6996c5a521aa4816929dacd998a03d79d1c4d7adf62085def",
+      "classes": [
+        "Raw"
+      ],
+      "functions": [
+        "mkdl",
+        "nk",
+        "get_v7",
+        "get_dinos",
+        "get_pn",
+        "fuse",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/fusion_weight_robustness.py",
+      "lines": 169,
+      "sha256_lf_utf8": "6dfe640e70e69a22d75eaabd376432277294733f63060d8d865f5c13105a7f17",
+      "classes": [],
+      "functions": [
+        "acc",
+        "grid",
+        "perturb",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/head_scan_any.py",
+      "lines": 198,
+      "sha256_lf_utf8": "74129fba2d60dc5e1087069eaf093e36948a97b9ffdf014645ddf10d5cb35e90",
+      "classes": [],
+      "functions": [
+        "build",
+        "train_head",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/headdiv_member_ab.py",
+      "lines": 174,
+      "sha256_lf_utf8": "912c134795ab9b5736f405d7d500ff62c16b2439b912618ec52b9f1dc6f7f515",
+      "classes": [],
+      "functions": [
+        "acc",
+        "paired_boot",
+        "mcnemar",
+        "fit_probs",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/hetero_ensemble.py",
+      "lines": 222,
+      "sha256_lf_utf8": "0a69b582a0fae8e43928c34dfc7f6d78e6ae3547e5ccad989d0bf992dbfc6b19",
+      "classes": [
+        "PDSet"
+      ],
+      "functions": [
+        "cnn_net",
+        "nk",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/ingest_field_data.py",
+      "lines": 197,
+      "sha256_lf_utf8": "5c4d9e43ae351c7bbdb5c73be881547e40e9768d3ac82e53ef0e8b638b03894e",
+      "classes": [
+        "FieldSet"
+      ],
+      "functions": [
+        "wilson",
+        "hashes_of_root",
+        "main",
+        "_group"
+      ]
+    },
+    {
+      "path": "禾医910B/model/mcnemar_report.py",
+      "lines": 165,
+      "sha256_lf_utf8": "2516b6df34225cbaa81295bc3fc05810087513282dcb882f126b02f007d6f79d",
+      "classes": [],
+      "functions": [
+        "mcnemar_exact",
+        "paired",
+        "load_pool",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/member_replacement.py",
+      "lines": 152,
+      "sha256_lf_utf8": "3ebf18d7121cc5c2f0b1dcfe4d111b026be6025d1fe7cb0db803ecc643cb7f41",
+      "classes": [],
+      "functions": [
+        "acc",
+        "grid_search",
+        "applyw",
+        "boot",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/member_select.py",
+      "lines": 184,
+      "sha256_lf_utf8": "7682d41cd81aa7e2d904c0670edbfb1122925da182aa9207f7db7e68b9f0db83",
+      "classes": [],
+      "functions": [
+        "_add",
+        "collect",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/mix_ratio_probe.py",
+      "lines": 166,
+      "sha256_lf_utf8": "90e40e179c36fe7b008f879d80dbbafde20f88842e796d37946142784eb53b2b",
+      "classes": [],
+      "functions": [
+        "load",
+        "l2n",
+        "softmax_reg",
+        "acc",
+        "boot",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/mixstyle_sweep.py",
+      "lines": 69,
+      "sha256_lf_utf8": "ba6fe9013c8276f7c82b43edd438887346060cafd92ff6f0d573ebf836f04039",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/mlp256_replicate.py",
+      "lines": 187,
+      "sha256_lf_utf8": "3d71d6572c0208c306ef52301484192fbf3fc3df92728e092ac9f8f60e1a5228",
+      "classes": [],
+      "functions": [
+        "acc",
+        "paired_boot",
+        "mcnemar",
+        "fit_probs",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/mlp_delivery_cached.py",
+      "lines": 238,
+      "sha256_lf_utf8": "e743c1a8659e7f33e71fce26e3b98fa1026ef5457ec5b744260571c6c2c560a0",
+      "classes": [],
+      "functions": [
+        "log",
+        "acc",
+        "boot_ci",
+        "grid_fuse",
+        "load_caches",
+        "fit_head",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/model_health.py",
+      "lines": 148,
+      "sha256_lf_utf8": "4fdd19a4e825059f35c3d9ff2f802e8ad384711db22674c92e3e39fb9b40957f",
+      "classes": [],
+      "functions": [
+        "build_net",
+        "norm_keys",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/multicrop_tta.py",
+      "lines": 159,
+      "sha256_lf_utf8": "e9e2a68299cb4a9c250b0b8266819a06e740fadf1454437e6afc264c15b9672e",
+      "classes": [],
+      "functions": [
+        "build_net",
+        "norm_keys",
+        "load",
+        "baseline_tta",
+        "five_crop",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/nested_select_cv.py",
+      "lines": 262,
+      "sha256_lf_utf8": "24d1455d43df07350b4646eb3463261bc9dc968961b768c6a9eea47f1508019b",
+      "classes": [],
+      "functions": [
+        "grid",
+        "best_on",
+        "greedy",
+        "apply_w",
+        "load",
+        "boot_bool",
+        "acc_of",
+        "strat_split",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/norm_scaler_ab.py",
+      "lines": 226,
+      "sha256_lf_utf8": "ed1a31f435a85ed24f818459ff528c8b6f3fd1b226d9ec2d2d22843fea783040",
+      "classes": [],
+      "functions": [
+        "acc",
+        "wilson",
+        "paired_boot",
+        "mcnemar",
+        "apply_scaler",
+        "fit_predict",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/npu_bs_bench.py",
+      "lines": 54,
+      "sha256_lf_utf8": "195bb741c776ae575e9475d463f24a14896d8b4b658e3bce70bd2a8c5bf19871",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys"
+      ]
+    },
+    {
+      "path": "禾医910B/model/npu_precision_bench.py",
+      "lines": 103,
+      "sha256_lf_utf8": "cabb98b49b0deaa1a44da4f87119438549ac9e192faad8a2fd55f34d9ec703da",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/ood_field_validation.py",
+      "lines": 190,
+      "sha256_lf_utf8": "ef525946a7c83df7c6819c1a7513dc12e4e42f21b8b4c62b2f70e5d0109dac09",
+      "classes": [],
+      "functions": [
+        "find_parquets",
+        "build_net",
+        "norm_keys",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/ood_probe.py",
+      "lines": 112,
+      "sha256_lf_utf8": "776dc743f56159530a375417417a6a2409eb99549fbcc80c03700807d7b1e2bf",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "feats_dir",
+        "feats_flat",
+        "scores"
+      ]
+    },
+    {
+      "path": "禾医910B/model/ood_probe2.py",
+      "lines": 115,
+      "sha256_lf_utf8": "6198d5fd7598d6475c0d74b081302e4dc046d622280d5d6695e406afd75fe84e",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "feats_dir",
+        "feats_unknown",
+        "score"
+      ]
+    },
+    {
+      "path": "禾医910B/model/ood_threshold_field_sweep.py",
+      "lines": 179,
+      "sha256_lf_utf8": "2bf941ecac4ae71c7ce4ef40f10180fcbd0194adb3a7edcb267c85b62d5d9a55",
+      "classes": [],
+      "functions": [
+        "build_net",
+        "norm_keys",
+        "sims_of_bytes",
+        "sims_of_dir",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/overnight_cond_decode.py",
+      "lines": 348,
+      "sha256_lf_utf8": "fd14783206a5a0d236676857f1bf251d6ef8b1f001d866bb367f4e41ef7ae1db",
+      "classes": [
+        "DS"
+      ],
+      "functions": [
+        "log",
+        "build",
+        "nk",
+        "collect_items",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/pairwise_expert.py",
+      "lines": 213,
+      "sha256_lf_utf8": "e32268ac85f2dca107c6cf3cc92aa6cb50de967323a22e9d256dd4793c3217c0",
+      "classes": [],
+      "functions": [
+        "l2n",
+        "base_fuse",
+        "fit_lr",
+        "expert_prob",
+        "boot_ci",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/plantdoc_citing_screen.py",
+      "lines": 100,
+      "sha256_lf_utf8": "73d0eca8161e10a09892d6b6f4a98da19045477881a370caec9fa8feabb056b1",
+      "classes": [],
+      "functions": [
+        "abstract_of",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/plantnet_finetune.py",
+      "lines": 218,
+      "sha256_lf_utf8": "e5175a60ab160fc8ab4cdb0584226561f297b13586bdfdea0ec94ac02981630e",
+      "classes": [
+        "S",
+        "PatchMeanNet"
+      ],
+      "functions": [
+        "load_pn",
+        "evaluate",
+        "run",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/plantnet_fusion.py",
+      "lines": 308,
+      "sha256_lf_utf8": "fa2d494a9577fd0e088b3a43f90a11e95cffa5de42094fa9f02ecd82d13445f7",
+      "classes": [
+        "PDSet"
+      ],
+      "functions": [
+        "load_timm",
+        "plantnet_feats",
+        "fit_probe_multi",
+        "cnn_probs",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/plantnet_layer_fusion.py",
+      "lines": 229,
+      "sha256_lf_utf8": "32f5d09044256de17e10ed5e4c17205248fd0dc72fd18a0fd0485a2c07689b12",
+      "classes": [
+        "S"
+      ],
+      "functions": [
+        "load_pn",
+        "multi_layer_feats",
+        "fit_probe",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/plantnet_mlp_delivery.py",
+      "lines": 269,
+      "sha256_lf_utf8": "ff8136907a1c0302ef46ab3985b83930e91aea0d56fdf764b9dd7e00ff4f64dd",
+      "classes": [
+        "Raw"
+      ],
+      "functions": [
+        "mkdl",
+        "pn_feats",
+        "acc",
+        "norm",
+        "grid",
+        "search",
+        "boot",
+        "train_mlp",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/policy_fusion_reselect.py",
+      "lines": 309,
+      "sha256_lf_utf8": "a43c7fed25cc70a971877e9acec3fb23abd31f6a0f3db757075b991d4abf92c9",
+      "classes": [
+        "Raw"
+      ],
+      "functions": [
+        "mkdl",
+        "nk",
+        "get_v7",
+        "get_dinos",
+        "get_pn",
+        "gate_p_disease",
+        "apply_policy",
+        "metrics",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/policy_select.py",
+      "lines": 190,
+      "sha256_lf_utf8": "e5bb5fbc4fa0612738ec07edff9d33f756322682b592318f4291360a7910651f",
+      "classes": [],
+      "functions": [
+        "sweep",
+        "pick",
+        "apply_policy",
+        "main",
+        "_pt"
+      ]
+    },
+    {
+      "path": "禾医910B/model/policy_transfer.py",
+      "lines": 198,
+      "sha256_lf_utf8": "888366e87f9baafb9d47570951891cd76c6084aaeea61256f8e7593365a23a54",
+      "classes": [],
+      "functions": [
+        "wilson",
+        "fuse",
+        "tau_for_review_on",
+        "main",
+        "write_md"
+      ]
+    },
+    {
+      "path": "禾医910B/model/pooling_ablation.py",
+      "lines": 257,
+      "sha256_lf_utf8": "2c2056fb5c638c7a4d68b258396cef6b6b36985da5d9e6f50171a9a374f3368d",
+      "classes": [
+        "S"
+      ],
+      "functions": [
+        "load_pn",
+        "dump_patches",
+        "train_pool",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/population_gap.py",
+      "lines": 223,
+      "sha256_lf_utf8": "451b1333f8212a221e6da5dd85f90a280e02285e7a72e853d8432cc056acb841",
+      "classes": [],
+      "functions": [
+        "l2n",
+        "seg_acc",
+        "near_dup_stats",
+        "main",
+        "write_md"
+      ]
+    },
+    {
+      "path": "禾医910B/model/power_required.py",
+      "lines": 110,
+      "sha256_lf_utf8": "a8d1e92b905bc3e3732efeb0f94da357e257f0b8e9468177be926975cd0a5db9",
+      "classes": [],
+      "functions": [
+        "mcnemar_p",
+        "analytic_n",
+        "power_at",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/prepare_plantdoc.py",
+      "lines": 166,
+      "sha256_lf_utf8": "c916e68b8b2106df7041b507c46c7a8058ce5af27bd4e923d6532c595ef25210",
+      "classes": [],
+      "functions": [
+        "iter_rows",
+        "extract_crops",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/probe_capacity.py",
+      "lines": 230,
+      "sha256_lf_utf8": "56f46c85b2e3e3f108af0051059941cf9436febcde4731b573fbc0b5556c4388",
+      "classes": [],
+      "functions": [
+        "acc",
+        "norm",
+        "grid",
+        "search",
+        "boot",
+        "load_feats",
+        "fit_mlp",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/probe_pn.py",
+      "lines": 75,
+      "sha256_lf_utf8": "6c39df589d08a271c70ea2de20f1b1c57fa4821c574767b55bf407975e2ebfaf",
+      "classes": [],
+      "functions": [
+        "hk"
+      ]
+    },
+    {
+      "path": "禾医910B/model/proto_member.py",
+      "lines": 139,
+      "sha256_lf_utf8": "b7df8083dac54860cf5500abfa90ccdd229212b9a366590858b506ee24244a4e",
+      "classes": [],
+      "functions": [
+        "load",
+        "l2n",
+        "acc",
+        "centroid_probs",
+        "softmax_rows",
+        "main",
+        "knn_probs2"
+      ]
+    },
+    {
+      "path": "禾医910B/model/pseudo_label.py",
+      "lines": 103,
+      "sha256_lf_utf8": "fb6c34911fef4e48dded99d257cd820a3779ace77df4f170969b6bc94c2aa7c9",
+      "classes": [
+        "FolderDS"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/random_control_with_hmix.py",
+      "lines": 92,
+      "sha256_lf_utf8": "5face6902197b468d669b9b3663e0b522359ef4a3ccf960d45f85104fc65e4fb",
+      "classes": [],
+      "functions": [
+        "applyw",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/recipe_sweep.py",
+      "lines": 75,
+      "sha256_lf_utf8": "344b8ab6579287fff013ddae9c2a0b2827c2adc7f8bac80025fa9a3697d530e1",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/refit_probe_trainval.py",
+      "lines": 240,
+      "sha256_lf_utf8": "0d9ca0a7415240d950d541a49ab25e20e5b76650888016782e9aafe63c919586",
+      "classes": [],
+      "functions": [
+        "acc",
+        "wilson",
+        "paired_boot",
+        "mcnemar",
+        "split_arrays",
+        "fit_predict",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/router_cost.py",
+      "lines": 139,
+      "sha256_lf_utf8": "02fe8265fb6174c05a17f837e0c3417491798911ffd923fe2f7a9404f2728d9c",
+      "classes": [],
+      "functions": [
+        "build_net",
+        "norm_keys",
+        "load",
+        "probs_of",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/router_push.py",
+      "lines": 260,
+      "sha256_lf_utf8": "9119859020eca7bc5b886cc3bf4189d06c02995b8a2da1a93aa0394a4c4c028d",
+      "classes": [
+        "DS"
+      ],
+      "functions": [
+        "log",
+        "build",
+        "nk",
+        "gather",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/safety_frontier_compare.py",
+      "lines": 208,
+      "sha256_lf_utf8": "d813ad7c182bfc80a156bdda92d55f832187f508a34406772d793b1f9ed6cbc5",
+      "classes": [],
+      "functions": [
+        "healthy",
+        "load_members",
+        "high_risk_classes",
+        "metrics",
+        "pick_tau_for_review",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/same_protocol_baselines.py",
+      "lines": 216,
+      "sha256_lf_utf8": "220742b9f0052666e1a841bc7adf3c081bb10a51c5c20327312b69614ab90f1e",
+      "classes": [],
+      "functions": [
+        "_pretrained",
+        "build",
+        "eval_tta",
+        "eval_single",
+        "train_one",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/second_opinion_headroom.py",
+      "lines": 110,
+      "sha256_lf_utf8": "4c02b4321bc6649718eec73c238f4d5202880f38e4f101881250204d55667ef3",
+      "classes": [],
+      "functions": [
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/select_cv_stopping.py",
+      "lines": 199,
+      "sha256_lf_utf8": "f0d541afbcd6d5a6b7334d6249ad94432d47bc3681bbfc61f9ae16a470768997",
+      "classes": [],
+      "functions": [
+        "l2pool",
+        "combos",
+        "fuse",
+        "acc",
+        "greedy",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/selection_ceiling.py",
+      "lines": 139,
+      "sha256_lf_utf8": "b11d253d059b9dc1d9d69ff544c262ae1220c5afd0128acb180541d5cfdf387f",
+      "classes": [],
+      "functions": [
+        "load_pool",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/selfcheck_mix_probe.py",
+      "lines": 39,
+      "sha256_lf_utf8": "eb0c7836aa99bfa2ff40d5c1160202d440afb022238315142e7ce64e0b6f5c6c",
+      "classes": [],
+      "functions": [
+        "load"
+      ]
+    },
+    {
+      "path": "禾医910B/model/siglip_features.py",
+      "lines": 198,
+      "sha256_lf_utf8": "0e7838a253c55a37b37bafaa635f1baf01e1a9ccd97d61387fd6e00b31442cf3",
+      "classes": [
+        "S"
+      ],
+      "functions": [
+        "build_prompts",
+        "load_clip",
+        "image_feats",
+        "text_feats",
+        "fit_probe",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/siglip_fusion.py",
+      "lines": 153,
+      "sha256_lf_utf8": "1e95d1d85471b1d33ba7afb77bd0e2f0ab30039dda0c66021d0ed686f7dbb4fc",
+      "classes": [],
+      "functions": [
+        "acc",
+        "pair_err_corr",
+        "grid_weights",
+        "fuse",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/species_prior.py",
+      "lines": 245,
+      "sha256_lf_utf8": "c228565992cef5070b95e8a2d12f4532a1a33ddc73d87f34b1fb646b11b11352",
+      "classes": [
+        "Raw"
+      ],
+      "functions": [
+        "mkdl",
+        "build_pn",
+        "species_logits",
+        "build_map",
+        "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/species_prior_delivery.py",
+      "lines": 136,
+      "sha256_lf_utf8": "8a882e7dc7f0be86b5729a5b79d5349864bf3cb36a72bac53ade8fdce5974d16",
+      "classes": [],
+      "functions": [
+        "acc",
+        "norm",
+        "grid",
+        "search",
+        "boot",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/split_field_pool.py",
+      "lines": 141,
+      "sha256_lf_utf8": "6baed01f6a01011adfed5efe8bcd8737b3d2e9bc61eb9a7d2405468ac15729cf",
+      "classes": [],
+      "functions": [
+        "dhash",
+        "hdist",
+        "bucket",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/stacked_combiner.py",
+      "lines": 244,
+      "sha256_lf_utf8": "bae356dc75f1247ec3daa7bb8741072f5ebb70f67ee03a5cf3ed61901d1d5cbd",
+      "classes": [],
+      "functions": [
+        "weights_grid_of",
+        "strat_folds",
+        "stack_features",
+        "fit_logistic",
+        "apply_logistic",
+        "fit_classwise",
+        "oof",
+        "grid_w",
+        "fit_full",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/stats_appendix.py",
+      "lines": 218,
+      "sha256_lf_utf8": "f810ab55970c7ad600a24f13e589e04dd30d29fd8f0ab42484795c97b2865aff",
+      "classes": [],
+      "functions": [
+        "load",
+        "pct",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/swap_a_layer.py",
+      "lines": 118,
+      "sha256_lf_utf8": "f44eaea4b2c36f1cb0b986dff5a533a334be3b4ae9e4d7c1b708af96fc720e07",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/tiebreak_audit.py",
+      "lines": 165,
+      "sha256_lf_utf8": "ed662259c4a803618654f83129de7fb770a6599b45d125522993b7ec5cacda59",
+      "classes": [],
+      "functions": [
+        "acc",
+        "norm",
+        "grid",
+        "boot",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/train_crop_head.py",
+      "lines": 110,
+      "sha256_lf_utf8": "f0500875ad4c4ac2b5a203e305543b3976860427dec05948aa09f43455bbd6aa",
+      "classes": [
+        "CropOnly"
+      ],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "evaluate"
+      ]
+    },
+    {
+      "path": "禾医910B/model/train_crop_router.py",
+      "lines": 125,
+      "sha256_lf_utf8": "2104f9c8d697eff95f3896c237865996ff60df145fcac24159f83746acc05edf",
+      "classes": [
+        "DS"
+      ],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "ev"
+      ]
+    },
+    {
+      "path": "禾医910B/model/train_extend.py",
+      "lines": 254,
+      "sha256_lf_utf8": "055883863cde2244e310303550cd394d82b0665d85635db8f9a9732040aea8b8",
+      "classes": [
+        "FlatSet"
+      ],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "load_robust",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/train_field_v3.py",
+      "lines": 406,
+      "sha256_lf_utf8": "28b98c0f7cedc8517bdc15fe6f4c95f42631f64d0554b3952603382148d856f2",
+      "classes": [
+        "MixStyle",
+        "Net",
+        "ListDS",
+        "_NoOpScaler"
+      ],
+      "functions": [
+        "tf_train",
+        "tf_val",
+        "scan_dir",
+        "amp_ctx",
+        "amp_scaler",
+        "evaluate",
+        "main",
+        "normalize_src"
+      ]
+    },
+    {
+      "path": "禾医910B/model/train_rice.py",
+      "lines": 98,
+      "sha256_lf_utf8": "e262bdc7cc2b2c5e4afb3696261a955ad69baae04c81cc0df7cae1672383091c",
+      "classes": [
+        "DS"
+      ],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "ev"
+      ]
+    },
+    {
+      "path": "禾医910B/model/tta_adapt.py",
+      "lines": 237,
+      "sha256_lf_utf8": "83577dfab80354193f190cf884d7f7fd36516f6d0fbdfb2d741f0e8a2206c0b2",
+      "classes": [],
+      "functions": [
+        "build_net",
+        "norm_keys",
+        "load",
+        "adabn_adapt",
+        "tent_adapt",
+        "evaluate",
+        "_to_tensor",
+        "eval_multicrop",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/tta_equiv.py",
+      "lines": 64,
+      "sha256_lf_utf8": "c2565e478a1c577710c1c41864c2720959a6b5bf12eceafe6cc2e3011704d654",
+      "classes": [],
+      "functions": [
+        "ref_tta"
+      ]
+    },
+    {
+      "path": "禾医910B/model/tta_scale_search.py",
+      "lines": 90,
+      "sha256_lf_utf8": "077d44afbac9b8bd14150fc0c768c6c8591afce434423a7cfb68cc147076e776",
+      "classes": [],
+      "functions": [
+        "build_r50",
+        "norm_keys",
+        "acc",
+        "ece"
+      ]
+    },
+    {
+      "path": "禾医910B/model/uniform_weight_check.py",
+      "lines": 63,
+      "sha256_lf_utf8": "f019e6422324cafc4907332134395c860a74183b775fa75f68116e411d9fcd24",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/verify_deploy.py",
+      "lines": 100,
+      "sha256_lf_utf8": "1fd3bb6f4b5ca7978094e70b869114a510edac42a1ac655ecee55dbbdf4952cb",
+      "classes": [
+        "RawSet"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/verify_fusion.py",
+      "lines": 99,
+      "sha256_lf_utf8": "47826d59dbf6f7a2ef8fe18f16d75ac69cf5c91e85439af86bfe3ba4970e594a",
+      "classes": [
+        "S"
+      ],
+      "functions": [
+        "feats",
+        "cnn",
+        "probs"
+      ]
+    },
+    {
+      "path": "禾医910B/model/vit_res_probe.py",
+      "lines": 244,
+      "sha256_lf_utf8": "986427e5380de375b01d0a9cb73b5b4cc60e3eae8fa12d71da878b4df06388ad",
+      "classes": [
+        "Raw"
+      ],
+      "functions": [
+        "log",
+        "mkcollate",
+        "resample_pos",
+        "build",
+        "member_probs",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/vitmix_mlphead.py",
+      "lines": 129,
+      "sha256_lf_utf8": "747a2c04c77a3b8d08d99fa73850779c71601f9ddcd09df462331306b6146370",
+      "classes": [],
+      "functions": [
+        "make",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/vitmix_push.py",
+      "lines": 545,
+      "sha256_lf_utf8": "1ae8417458ebd555b43f31c2b0116b01c52f97a7660167af16cc677ff4917142",
+      "classes": [
+        "ListDS",
+        "PatchMeanNet"
+      ],
+      "functions": [
+        "log",
+        "tf_train",
+        "tf_eval",
+        "scan_split",
+        "scan_src",
+        "load_pn",
+        "mixstyle_tokens",
+        "probs",
+        "acc",
+        "boot_ci",
+        "grid_fuse",
+        "base_members",
+        "build_mixed",
+        "train_one",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/vitmix_warm.py",
+      "lines": 105,
+      "sha256_lf_utf8": "60f17a86126b942884354c996f9b011e2847b9468ca1ab623e64c88b77ea0992",
+      "classes": [],
+      "functions": [
+        "head_from",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/vitsize_probe.py",
+      "lines": 220,
+      "sha256_lf_utf8": "4628d82fa50489a087f1960c0f4dd2d2bcca117c695165dd977f3d09145f2cb8",
+      "classes": [],
+      "functions": [
+        "log",
+        "tf",
+        "feats",
+        "head",
+        "size_ok",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/weight_tiebreak_and_crop_expert.py",
+      "lines": 253,
+      "sha256_lf_utf8": "8bc9768926bc0e67cf8410ccaffe5a212dfe3fb26c9db3400b1f3b28e0b067bf",
+      "classes": [],
+      "functions": [
+        "acc",
+        "norm",
+        "grid",
+        "to_crop",
+        "constrained",
+        "boot",
+        "fit_probe",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/evaluation/calibrate_threshold.py",
+      "lines": 61,
+      "sha256_lf_utf8": "0f0f4bfd78e3dd2607d6e7ce1fda376c4e11534cbb9f00c0779b915c89e5711d",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/evaluation/eval_field_corn.py",
+      "lines": 80,
+      "sha256_lf_utf8": "ab76d83f197c923c2f61505ae7fe34c27afd2817d5de9e29ba9e62682d183ecd",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/evaluation/eval_functional.py",
+      "lines": 88,
+      "sha256_lf_utf8": "3aa671731b9b005eef1198d4008b7eec244cec429babd3d6714b917d78b68494",
+      "classes": [],
+      "functions": [
+        "via_http",
+        "via_local",
+        "check",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/evaluation/eval_llm_judge.py",
+      "lines": 76,
+      "sha256_lf_utf8": "d67e74385149a8c8f449d1c5ae19ecf747451e40d688d8e9227c925435a9b90c",
+      "classes": [],
+      "functions": [
+        "token_f1",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/evaluation/eval_retrieval.py",
+      "lines": 79,
+      "sha256_lf_utf8": "465aac8587c87663556985baa3a59484fddcc69a40b89a74521892e2f696de2c",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/evaluation/kb_gap_audit.py",
+      "lines": 110,
+      "sha256_lf_utf8": "a5f76943c2ec51c4aa02448c2df9213aec4c468345be4c0926697aaa7947ff80",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/evaluation/run_all.py",
+      "lines": 82,
+      "sha256_lf_utf8": "4c8d78983c4b25cc134e6b25f980e11a1a576942bbbf0e82dc28d1247117acae",
+      "classes": [],
+      "functions": [
+        "run",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/audit_numbers.py",
+      "lines": 159,
+      "sha256_lf_utf8": "cfdec93b5ec677fd0a1eb665642ae3d3568364fe7c22b1b2bee8c6d8bbc3a1f6",
+      "classes": [],
+      "functions": [
+        "fmt",
+        "collect_numbers",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/binary_gate.py",
+      "lines": 121,
+      "sha256_lf_utf8": "7a73267eebd63a26db7f81786921384bd370863a0ed6c2b6517e4a34463b0b06",
+      "classes": [],
+      "functions": [
+        "features",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/build_unified_corpus.py",
+      "lines": 151,
+      "sha256_lf_utf8": "3a7e93b9fe5801f141adcc2392294e6e9855a12e1f93b40562a53dee4ff44814",
+      "classes": [],
+      "functions": [
+        "ensure_dirs",
+        "save_img",
+        "from_parquet",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/download_cassava.py",
+      "lines": 106,
+      "sha256_lf_utf8": "81d6f1c6bc845e1129ffa7caa29417f0142f232606b03644f7fc986882882a05",
+      "classes": [],
+      "functions": [
+        "api_tree",
+        "list_all",
+        "fetch",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/experiment_harness.py",
+      "lines": 170,
+      "sha256_lf_utf8": "da02dd5a2bb24f8626601aad3eb76f3f1074101369ef4be9e86f9199dafaefd3",
+      "classes": [],
+      "functions": [
+        "load_json",
+        "backfill",
+        "summary"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/extract_hf_field.py",
+      "lines": 227,
+      "sha256_lf_utf8": "48e6e1630652192b01827d347c1d24ccc826921a2eeed796979d5f2f4c494c16",
+      "classes": [
+        "HashIndex"
+      ],
+      "functions": [
+        "norm",
+        "map_name",
+        "dhash",
+        "hamming",
+        "build_contam_index",
+        "scan_labels",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/finetune_fieldhealthy.py",
+      "lines": 167,
+      "sha256_lf_utf8": "1c47623a53ec375a5e4e82a78486281a9de097a017a2714ba850d94b6cfccf8e",
+      "classes": [],
+      "functions": [
+        "load_split",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/hpo_optuna.py",
+      "lines": 124,
+      "sha256_lf_utf8": "b971e499f0bad0ecbeb45753a137d36c2bb0ba1ab66deb91f93f32f568b4eb2c",
+      "classes": [],
+      "functions": [
+        "objective",
+        "final_run",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/make_delivery.py",
+      "lines": 114,
+      "sha256_lf_utf8": "b216af29e9aa8a09503ad8a4e81a62b64fda622e40636615291aede4e053c13a",
+      "classes": [],
+      "functions": [
+        "fail",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/measure_app_pipeline.py",
+      "lines": 115,
+      "sha256_lf_utf8": "c7ed0b2f3d8123763e5f7d93c25626bf7877fa3a0756fd9f67fcef247c39aa00",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/npu_check.py",
+      "lines": 105,
+      "sha256_lf_utf8": "1583e51b1ae013051d04015296207b0e2376c04ba7a5922516d6170bb89222b9",
+      "classes": [],
+      "functions": [
+        "_ensure_env",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/probe_hf_field.py",
+      "lines": 139,
+      "sha256_lf_utf8": "d8069a233f06ed5865cf23f919a2a1be63c8e70ad80da8033536541ba9bde89b",
+      "classes": [],
+      "functions": [
+        "norm",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/rebuild_pd_v3.py",
+      "lines": 85,
+      "sha256_lf_utf8": "dbdf8c8fe5981e71991630d54425d6288d747b008073fb305ea6a17ecb4ab530",
+      "classes": [],
+      "functions": [
+        "md5",
+        "index_md5",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/recompute_gate_curve.py",
+      "lines": 38,
+      "sha256_lf_utf8": "292fb13b8f578a3cf907ca2c37e58669cf78ca02ca18afed53b20b9e3250baaa",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/restore_runtime_assets.py",
+      "lines": 92,
+      "sha256_lf_utf8": "b9968beb6a7d3d43bb3f873ac3e9d56c91048562a632d5d46062140960d21ad0",
+      "classes": [],
+      "functions": [
+        "digest",
+        "asset_path",
+        "matches",
+        "restore",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/selftest_ingest_field_data.py",
+      "lines": 137,
+      "sha256_lf_utf8": "0888cfc00ea98972603756031d9a38d6521a8255bab93658b8dc565e35e91ea7",
+      "classes": [
+        "StubEngine"
+      ],
+      "functions": [
+        "mkimg",
+        "build",
+        "expect",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/smoke_app_e2e.py",
+      "lines": 220,
+      "sha256_lf_utf8": "b30aef366c4f8ceaae928e37fd7a2c3531b00b18c9540f69404e1600530f086e",
+      "classes": [],
+      "functions": [
+        "http",
+        "post_json",
+        "free_port",
+        "wait_up",
+        "demo_image",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/technical_audit.py",
+      "lines": 178,
+      "sha256_lf_utf8": "6790ba943a4df4e8789c2e64a095a0838a3c5d7dade35649d6dd4e01f25d40dd",
+      "classes": [],
+      "functions": [
+        "sha256",
+        "save",
+        "source_index",
+        "runtime_manifest",
+        "export_openapi",
+        "check",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/train_on_instance.py",
+      "lines": 182,
+      "sha256_lf_utf8": "b5ada2e6d2a0334f4edefd48af04ad31c13594d676123bf415ee1d4dbbe12edf",
+      "classes": [
+        "ParquetDataset"
+      ],
+      "functions": [
+        "load_all_samples",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/scripts/train_unified.py",
+      "lines": 91,
+      "sha256_lf_utf8": "d9ae321c9212a1f6886618451931a1c7c3312358a78b0235f0ae2595efe09ae8",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/conftest.py",
+      "lines": 44,
+      "sha256_lf_utf8": "aee5bc344cc08df1476158d882b4beb2eb6b3d869b3c5789e5cd9c756684019c",
+      "classes": [],
+      "functions": [
+        "isolate_records"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_agent.py",
+      "lines": 369,
+      "sha256_lf_utf8": "ce01bae485da3c09a8692d56e6b3e6ca4bd6e0db13301102c1defeddeb17fe6d",
+      "classes": [],
+      "functions": [
+        "kb",
+        "test_kb_39_classes",
+        "test_kb_fields_complete",
+        "test_kb_get",
+        "test_kb_get_unknown",
+        "test_hybrid_search",
+        "test_synonym_expansion",
+        "test_dose_calc",
+        "test_dose_calc_invalid",
+        "test_diagnose_has_source_line",
+        "test_escalation_late_blight",
+        "test_escalation_hlb",
+        "test_healthy_no_escalation",
+        "test_anti_hallucination",
+        "test_kb_drug_lexicon_is_live",
+        "test_dose_intent",
+        "test_dose_intent_rejects_negative_values_and_zero_dilution",
+        "test_dose_intent_accepts_milliliter_case_variants",
+        "test_diagnose_reverts_undercovered_llm_answer_to_kb_template",
+        "test_multiturn_context_expand",
+        "test_search_truncates_giant_query_deterministically",
+        "test_session_memory_bounded_and_threadsafe",
+        "test_image_tool_degrade",
+        "test_high_risk_class_escalates",
+        "test_high_risk_classes_subset_of_kb",
+        "test_drug_guard_does_not_reject_generic_medication_questions",
+        "test_drug_guard_still_catches_fake_drugs",
+        "test_secondary_high_risk_candidate_is_surfaced",
+        "test_secondary_high_risk_below_threshold_is_silent",
+        "test_secondary_note_not_added_when_primary_is_high_risk",
+        "test_risk_prior_promotes_high_risk_and_keeps_distribution",
+        "test_risk_prior_never_raises_on_bad_input",
+        "test_secondary_risk_skips_when_top_and_predictions_disagree",
+        "test_out_of_scope_note_only_for_low_similarity",
+        "test_out_of_scope_note_tolerates_missing_ood",
+        "test_ood_suppressed_when_health_gate_is_confident"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_agentarts_contract.py",
+      "lines": 344,
+      "sha256_lf_utf8": "88da6c40d4080124817f4ad5957a7fa345cf63bbd796af1c781b53a2c4e1ac2c",
+      "classes": [],
+      "functions": [
+        "_load",
+        "test_all_agentarts_json_valid",
+        "test_manifest_tools_equal_mcp_server_registration",
+        "test_agent_config_mounts_all_tools",
+        "test_multi_agent_covers_all_tools",
+        "test_workflows_reference_existing_tools",
+        "test_diagnose_workflow_vars_match_tool_schema",
+        "test_image_diagnose_two_forms_share_one_impl",
+        "test_runtime_invocations_pass_image_by_keyword",
+        "test_secondary_risk_single_source_between_forms",
+        "_mcp_tools",
+        "_call",
+        "test_every_mcp_tool_is_actually_callable",
+        "test_platform_guardrails_are_code_not_prompt",
+        "test_mcp_tool_does_not_shadow_module_level_impl",
+        "test_unknown_class_gives_structured_error_in_both_forms",
+        "test_sse_transport_actually_boots",
+        "test_image_diagnose_rejects_bad_input_as_input_error",
+        "test_workflow_diagnose_image_upload_path_is_reachable"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_api_e2e.py",
+      "lines": 503,
+      "sha256_lf_utf8": "e164d4511a495bcedd97b12a7f87a74988497f76b14e45dc05f024f640ece035",
+      "classes": [],
+      "functions": [
+        "_png_bytes",
+        "leaf_png",
+        "oversize_image",
+        "oversize_b64",
+        "_point_records_at",
+        "_records_file",
+        "_never_write_real_records",
+        "_client",
+        "_degrade_ok",
+        "test_root_serves_demo_page",
+        "test_health_reports_llm_classes_and_vision_flags",
+        "test_health_vision_flag_reflects_a_loadable_engine",
+        "test_diagnose_text_only_needs_no_image",
+        "test_diagnose_empty_text_falls_back_to_qa_without_image",
+        "test_chat_oversized_question_is_bounded",
+        "test_health_reports_broken_vision_module_honestly",
+        "test_diagnose_json_with_real_png_base64",
+        "test_diagnose_multipart_with_real_png",
+        "test_diagnose_multipart_accepts_lang_form_field",
+        "test_image_diagnose_actually_returns_predictions",
+        "test_diagnose_multipart_non_image_is_400",
+        "test_diagnose_multipart_image_mime_but_garbage_bytes_is_400",
+        "test_diagnose_json_non_image_base64_is_400",
+        "test_diagnose_json_malformed_base64_is_4xx_not_500",
+        "test_diagnose_multipart_empty_file_is_4xx",
+        "test_diagnose_multipart_oversize_is_413",
+        "test_diagnose_json_oversize_is_413",
+        "test_diagnose_multipart_just_under_limit_is_accepted",
+        "test_followup_two_uploads_returns_verdict",
+        "test_followup_single_upload_is_4xx_not_500",
+        "test_followup_unparsable_image_is_400",
+        "test_followup_oversize_is_413",
+        "test_diagnose_json_does_not_position_shift_image_url_into_bytes",
+        "test_diagnose_json_image_url_is_not_fetched_past_ssrf_guard",
+        "test_image_diagnose_prefers_bytes_over_url",
+        "_seed_records",
+        "test_records_tolerates_truncated_last_line",
+        "test_export_tolerates_truncated_last_line",
+        "test_records_and_export_when_only_corrupt_line",
+        "test_records_missing_file_is_empty_not_500",
+        "test_records_limit_is_clamped",
+        "test_endpoints_open_when_token_unset",
+        "test_token_guard_requires_import_time_reload",
+        "test_concurrent_diagnose_writes_two_complete_records",
+        "test_chat_json_returns_kb_answer",
+        "test_chat_stream_sse_frames_reassemble_answer",
+        "test_chat_high_risk_question_carries_escalation",
+        "test_diagnose_unknown_drug_guardrail_over_http"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_api_public_assets.py",
+      "lines": 146,
+      "sha256_lf_utf8": "811aa663fad85b8b7d3399d61ad2b786f4bb6073efccbf08f1497144b3c883ce",
+      "classes": [],
+      "functions": [
+        "test_service_worker_is_available_at_root_with_site_wide_scope",
+        "test_web_manifest_is_valid_and_its_icons_are_same_origin",
+        "test_static_mount_serves_assets_but_does_not_expose_project_files",
+        "test_records_read_uses_a_bounded_tail_and_skips_invalid_utf8",
+        "test_chat_sse_is_not_buffered_by_reverse_proxy",
+        "test_record_api_does_not_cache_grower_data"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_audit.py",
+      "lines": 68,
+      "sha256_lf_utf8": "493d626203a7ea5466d1fd22ca8462f5fd8a90a1d069419abd29313808850de9",
+      "classes": [],
+      "functions": [
+        "test_clean_output_passes",
+        "test_foreign_drug_flagged",
+        "test_safety_line_whitelisted",
+        "test_unknown_class_fails_closed",
+        "test_empty_answer_fails_closed",
+        "test_unavailable_knowledge_base_fails_closed",
+        "test_source_marker_does_not_whitelist_adjacent_unverified_dose",
+        "test_safety_advisory_does_not_whitelist_extra_drug_claim",
+        "test_confidence_percentage_is_not_a_prescription_dose"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_followup.py",
+      "lines": 44,
+      "sha256_lf_utf8": "b0357429ea42c7fa1544895ddb654d1831eb5b965854eea6ecb1863992d737dd",
+      "classes": [],
+      "functions": [
+        "_f",
+        "test_improved",
+        "test_worsened",
+        "test_stable",
+        "test_class_changed_overrides",
+        "test_zero_signal_edge"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_gate.py",
+      "lines": 51,
+      "sha256_lf_utf8": "747a9013d56ab0b425e2efd9f61b66997a8307a082d3b086441aea463fc8076c",
+      "classes": [],
+      "functions": [
+        "healthy_corn",
+        "diseased_corn",
+        "test_gate_healthy",
+        "test_gate_diseased",
+        "test_image_diagnose_healthy_path",
+        "test_image_diagnose_diseased_path",
+        "test_image_diagnose_gradcam"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_health_gate.py",
+      "lines": 153,
+      "sha256_lf_utf8": "30b340b0656e55ccf79e21d1200f17092c099b6b91c90f0beb64609fad111bb4",
+      "classes": [],
+      "functions": [
+        "_ir",
+        "test_vlm_not_triggered_on_high_conf_disease",
+        "test_vlm_triggered_on_low_conf_high_risk",
+        "test_vlm_not_triggered_on_low_conf_ordinary_class",
+        "test_vlm_triggered_on_health_gate_flag",
+        "test_vlm_needed_tolerates_degraded_result",
+        "test_thresholds_are_the_measured_ones",
+        "test_healthy_conclusion_drops_spray_warning",
+        "test_disease_conclusion_keeps_spray_warning",
+        "test_health_gate_flag_does_not_say_no_action_needed",
+        "test_low_confidence_unclear_wording_unchanged",
+        "test_health_gate_contract_and_val_selected_threshold",
+        "test_health_gate_is_deterministic_and_thread_safe",
+        "test_corn_gate_still_reports_winning_class_confidence",
+        "test_diagnose_attaches_gate_evidence_for_healthy_predictions"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_kb_bridge.py",
+      "lines": 47,
+      "sha256_lf_utf8": "cb374e30c49dc335076926f8a8f0d2e1f5a82286f0c53740c5d84a83366112cb",
+      "classes": [],
+      "functions": [
+        "_load_jsonl",
+        "test_alias_file_exists_and_covers_27",
+        "test_every_model_class_hits_kb_id",
+        "test_high_risk_list_matches_training_config"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_kb_schema.py",
+      "lines": 37,
+      "sha256_lf_utf8": "839048ffc7e6f462b902e279b80d40453329415058d6b3a74e3e75e5fe3d3308",
+      "classes": [],
+      "functions": [
+        "_records",
+        "test_every_entry_has_fields",
+        "test_fields_complete_for_every_entry",
+        "test_no_flat_duplicate_of_field_keys",
+        "test_ids_unique"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_risk_policy.py",
+      "lines": 98,
+      "sha256_lf_utf8": "eaa4009e28cae2b322bdc600c054f849ff68a35ecf8a8b06a4caa7b0d465ebb4",
+      "classes": [],
+      "functions": [
+        "test_risk_policy_single_source",
+        "test_alias_high_risk_matches_policy",
+        "test_virus_escalation_extra_is_wired_in",
+        "test_bridge_identity_and_passthrough",
+        "test_mcp_treatment_plan_escalation_for_corn_nlb",
+        "test_mcp_escalation_check_unknown_class_passthrough",
+        "test_agent_core_diagnose_bridges_model_namespace",
+        "test_severity_high_prefix_escalates_consistently"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_runtime_assets.py",
+      "lines": 55,
+      "sha256_lf_utf8": "a68fcda9d14c1872019246f64156a111b9dd6160f4b0d8519bb6fccba4d53900",
+      "classes": [
+        "RuntimeAssetsTest"
+      ],
+      "functions": []
+    },
+    {
+      "path": "禾医910B/tests/test_second_opinion.py",
+      "lines": 65,
+      "sha256_lf_utf8": "60c422394180cd402ee0df9b25bd48ac022ad0b6724e5fced67909b6a247a22e",
+      "classes": [
+        "FakeLLM"
+      ],
+      "functions": [
+        "test_should_review_threshold",
+        "test_agree_when_vlm_picks_top1",
+        "test_disagree_when_vlm_picks_other",
+        "test_uncertain_when_vlm_undecided",
+        "test_degrade_without_llm",
+        "test_degrade_on_empty_reply",
+        "test_no_candidates"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_tta.py",
+      "lines": 72,
+      "sha256_lf_utf8": "736647ef420dd7afa6dd00ceffad1998856a2a6d45c82f2114f4ce3bc8bac7e5",
+      "classes": [],
+      "functions": [
+        "test_mean_of_softmax_not_equal_softmax_of_mean",
+        "test_tta_views_shape_and_flip_semantics",
+        "test_tta_flag_defaults_by_quality"
+      ]
+    },
+    {
+      "path": "禾医910B/tests/test_vision.py",
+      "lines": 196,
+      "sha256_lf_utf8": "fba7a6cd74e78ec04dc6ed90c548807c3259920405ad43ef54e1626804808e02",
+      "classes": [],
+      "functions": [
+        "_load_average_1m",
+        "img",
+        "test_predict_returns_top3",
+        "test_gradcam_overlay",
+        "test_predict_latency",
+        "test_ensemble_is_optional_and_degrades_cleanly",
+        "test_crop_router_is_optional_and_degrades",
+        "test_dino_fusion_is_optional_and_keeps_contract",
+        "test_dino_load_degrades_on_missing_model",
+        "test_quality_tiers_control_components"
+      ]
+    }
+  ]
+}

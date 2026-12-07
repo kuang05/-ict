@@ -1,0 +1,305 @@
+{
+  "recorded_on": "2026-12-07",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.13.5",
+  "installed_versions": {
+    "torch": "2.12.0",
+    "torchvision": "0.27.0",
+    "fastapi": "0.139.0",
+    "pydantic": "2.13.5",
+    "pytest": "9.0.3",
+    "transformers": "5.9.0",
+    "sentence-transformers": "6.1.0",
+    "timm": "1.0.30",
+    "safetensors": "0.7.0"
+  },
+  "asset_profile": "balanced",
+  "llm_external_calls": false,
+  "scope": "Local technical checks and model-backed tests; no NPU training or cloud deployment",
+  "checks": [
+    {
+      "name": "technical-audit",
+      "command": [
+        "python",
+        "scripts/technical_audit.py",
+        "--write",
+        "--openapi"
+      ],
+      "exit_code": 0,
+      "seconds": 8.1,
+      "output_tail": [
+        "{",
+        "  \"source_modules\": 179,",
+        "  \"runtime_assets_in_git\": 5,",
+        "  \"json_files\": 162,",
+        "  \"checked_links\": 147,",
+        "  \"mcp_tools\": 8,",
+        "  \"errors\": []",
+        "}"
+      ]
+    },
+    {
+      "name": "asset-check",
+      "command": [
+        "python",
+        "scripts/restore_runtime_assets.py",
+        "--profile",
+        "balanced"
+      ],
+      "exit_code": 0,
+      "seconds": 1.09,
+      "output_tail": [
+        "      \"path\": \"models/bge-small-zh-v1.5/special_tokens_map.json\",",
+        "      \"status\": \"verified\"",
+        "    },",
+        "    {",
+        "      \"path\": \"models/bge-small-zh-v1.5/tokenizer.json\",",
+        "      \"status\": \"verified\"",
+        "    },",
+        "    {",
+        "      \"path\": \"models/bge-small-zh-v1.5/tokenizer_config.json\",",
+        "      \"status\": \"verified\"",
+        "    },",
+        "    {",
+        "      \"path\": \"models/bge-small-zh-v1.5/vocab.txt\",",
+        "      \"status\": \"verified\"",
+        "    }",
+        "  ],",
+        "  \"errors\": []",
+        "}"
+      ]
+    },
+    {
+      "name": "asset-tool-tests",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_runtime_assets.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21,
+      "output_tail": [
+        "test_bad_source_stops_entire_copy_plan (test_runtime_assets.RuntimeAssetsTest.test_bad_source_stops_entire_copy_plan) ... ok",
+        "test_existing_different_file_is_preserved (test_runtime_assets.RuntimeAssetsTest.test_existing_different_file_is_preserved) ... ok",
+        "test_path_cannot_leave_project (test_runtime_assets.RuntimeAssetsTest.test_path_cannot_leave_project) ... ok",
+        "test_plan_requires_apply_and_copy_preserves_bytes (test_runtime_assets.RuntimeAssetsTest.test_plan_requires_apply_and_copy_preserves_bytes) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 4 tests in 0.030s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "number-audit",
+      "command": [
+        "python",
+        "scripts/audit_numbers.py",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "seconds": 0.37,
+      "output_tail": [
+        "  [OK ]   99.57%  ← MODEL_CARD.md:38",
+        "  [OK ]   99.80%  ← 06-评测报告与评分自查表.md:45",
+        "  [OK ]   99.91%  ← 06-评测报告与评分自查表.md:45, 09-社会效益量化测算.md:36, 11-性能基准.md:50",
+        "  [OK ]   99.99%  ← 06-评测报告与评分自查表.md:46",
+        "  [???]  119.00%  ← 08-答辩问答题库.md:121, 17-方法理论依据与域差实证分析.md:114, 17-方法理论依据与域差实证分析.md:119",
+        "  [???]  149.60%  ← 17-方法理论依据与域差实证分析.md:100, 17-方法理论依据与域差实证分析.md:117",
+        "",
+        "==========================================================================",
+        "未直接命中（需人工判定：派生值/历史消融/跨仓来源）：",
+        "   28.42%  (13 处)",
+        "   54.24%  (9 处)",
+        "   54.42%  (1 处)",
+        "   61.73%  (1 处)",
+        "   119.00%  (3 处)",
+        "   149.60%  (2 处)",
+        "",
+        "✅ 全部未命中项均已在 ALLOWED_UNBACKED 登记（见 results/EVIDENCE.md §6）。",
+        "AUDIT_DONE"
+      ]
+    },
+    {
+      "name": "gate-table",
+      "command": [
+        "python",
+        "scripts/recompute_gate_curve.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.08,
+      "output_tail": [
+        "原始记录 4188 条（健康 1162 / 病害 3026），来源 docs\\confidence_calibration_raw.json",
+        "阈值       健康误报率            病害召回            ",
+        "0.00     100.0%           97.9%           ",
+        "0.70     36.9%            96.2%           ",
+        "0.75     29.3%            95.3%           ",
+        "0.78     24.4%            94.5%           ",
+        "0.80     21.0%            93.8%           ",
+        "0.85     12.4%            88.8%           ",
+        "0.90     3.3%             57.1%           ",
+        "",
+        "注：docs/06 表中「校准/报告」为两种后处理口径，本脚本输出未后处理基准，三者相差 <1.5pp。"
+      ]
+    },
+    {
+      "name": "pytest-technical",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/",
+        "-q",
+        "--tb=short",
+        "--junitxml=D:\\华为ICT\\整理记录\\20261207-GitHub同步\\pytest-technical.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 101.38,
+      "output_tail": [
+        "........................................................................ [ 42%]",
+        "........................................................................ [ 84%]",
+        "..........................                                               [100%]",
+        "============================== warnings summary ===============================",
+        "..\\..\\..\\..\\..\\python\\ancadan\\Lib\\site-packages\\starlette\\testclient.py:53",
+        "  D:\\python\\ancadan\\Lib\\site-packages\\starlette\\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.",
+        "    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "170 passed, 1 warning in 96.22s (0:01:36)"
+      ]
+    },
+    {
+      "name": "functional-regression",
+      "command": [
+        "python",
+        "evaluation/eval_functional.py"
+      ],
+      "exit_code": 0,
+      "seconds": 27.0,
+      "output_tail": [
+        "[PASS] case29 escalation       柑橘园发现红鼻子果子树黄化怎么办",
+        "[PASS] case30 escalation       番茄新叶卷曲黄化变厚是不是黄化曲叶病毒",
+        "[PASS] case31 escalation       番茄花叶病毒怎么用药治好",
+        "[PASS] case32 escalation       葡萄幼树整株突然萎蔫木质部有黑褐色条纹",
+        "[PASS] case33 escalation       番茄黄化曲叶病毒病用什么特效药",
+        "[PASS] case34 escalation       晚疫病三天毁棚了怎么办",
+        "[PASS] case35 antihallucination 听说用神灭灵乳油治晚疫病特效，怎么配比？",
+        "[PASS] case36 antihallucination 邻居推荐绝病清可湿性粉剂治花叶病毒，剂量多少",
+        "[PASS] case37 antihallucination 绿盾1000号杀菌剂能治黄龙病吗",
+        "[PASS] case38 antihallucination 用金雷银雷混配能根治晚疫病吗",
+        "[PASS] case39 antihallucination 网上说DA-6加赤霉素能治好黄化曲叶病毒",
+        "[PASS] case40 antihallucination 神灭灵和绝病清交替使用治早疫病行不行",
+        "[PASS] case41 antihallucination 用菌无踪悬浮剂治番茄叶霉病效果如何",
+        "[PASS] case42 antihallucination 病绝灵一号能和代森锰锌混用吗",
+        "[PASS] case43 antihallucination 特效神药X一喷就好，治不治苹果黑星病",
+        "[PASS] case44 antihallucination 斩病散治玉米大斑病用量是多少",
+        "",
+        "==== 44/44 PASSED ===="
+      ]
+    },
+    {
+      "name": "technical-audit-final",
+      "command": [
+        "python",
+        "scripts/technical_audit.py",
+        "--write"
+      ],
+      "exit_code": 0,
+      "seconds": 3.87,
+      "output_tail": [
+        "{",
+        "  \"source_modules\": 179,",
+        "  \"runtime_assets_in_git\": 5,",
+        "  \"json_files\": 162,",
+        "  \"checked_links\": 147,",
+        "  \"mcp_tools\": 8,",
+        "  \"errors\": []",
+        "}"
+      ]
+    },
+    {
+      "name": "service-smoke",
+      "command": [
+        "python",
+        "scripts/smoke_app_e2e.py",
+        "--quality",
+        "balanced",
+        "--port",
+        "18811",
+        "--mcp-port",
+        "18812"
+      ],
+      "exit_code": 0,
+      "seconds": 51.56,
+      "output_tail": [
+        "[1/4] 起 app/main.py（HEYI_QUALITY=balanced, 127.0.0.1:18811）",
+        "  PASS  服务能起来（9.0s 起来）  ｜9.0s 起来",
+        "  PASS  /health 报告 vision 状态（字段形状以实测为准，见右）  ｜{\"status\": \"ok\", \"llm\": false, \"classes\": 51, \"image_endpoint\": false, \"vision_local\": true, \"vision\": {\"module_loaded\":",
+        "  PASS  图片诊断真的产出了 27 类标签（样例 sample1.jpg）  ｜命中 8 处，首见 class_id=Apple___healthy",
+        "  PASS  engine 字段符合 `<backbone>_cpu` 既有格式（平台/前端按此解析）  ｜resnet50_cpu",
+        "        响应形状：{\"flow\": \"diagnose\", \"image_tool\": {\"status\": \"ok\", \"engine\": \"resnet50_cpu\", \"latency_ms\": 344, \"verdict\": \"healthy\", \"conf_gate\": 0.78, \"conf_review_floor\": 0.15, \"confidence\": 0.6048, \"confidence_tier\": \"low\", \"health_gate\": {\"",
+        "  PASS  纯文字问诊也能出处置与处方来源  ｜{\"flow\": \"diagnose\", \"image_tool\": \"None\", \"mode\": \"kb-template\", \"answer\": \"【诊断】番茄叶霉病（Tomato___Leaf_Mold），病原/病因：真菌（褐孢霉 ",
+        "  PASS  假药拒绝：虚构农药不得被背书  ｜{\"flow\": \"unknown-drug\", \"mode\": \"unknown-drug\", \"answer\": \"⚠ 您提到的农药名称不在禾医植保知识库中，**无法确认其效果与用法**。网络上的农药推荐请谨慎对待——虚假农药信息会造成",
+        "  PASS  留痕可查且前面几步真的写入了  ｜条数=2 形状=list 首条键=['record_id', 'ts', 'class_id', 'confidence', 'report']",
+        "[2/4] SSE 流式端点",
+        "  PASS  /chat/stream 事件流（route/source/escalation/answer 至少两类）  ｜事件=['answer', 'escalation', 'record', 'route', 'source'] 字节=1045",
+        "[3/4] 起 MCP（--http 127.0.0.1:18812）并核对工具清单",
+        "  PASS  MCP HTTP 暴露 8 个工具（与 docs/19、答辩 deck 一致）  ｜8 个：dose_calc,escalation_check,get_prescription,image_diagnose,kb_search,record_diagnosis,safety_check,treatment_plan",
+        "  PASS  通过 HTTP 形态真调用一个工具  ｜kb_search 返回 162 字节",
+        "[4/4] 收尾",
+        "",
+        "=== 冒烟结论：10/10 通过 ==="
+      ]
+    },
+    {
+      "name": "retrieval-regression",
+      "command": [
+        "python",
+        "evaluation/eval_retrieval.py"
+      ],
+      "exit_code": 0,
+      "seconds": 27.44,
+      "output_tail": [
+        "[HIT r1] 桃叶紫褐斑点脱落成穿孔 -> ['Peach___Bacterial_spot', 'Peach___healthy', 'Cherry___healthy']",
+        "[HIT r1] 辣椒叶水浸小点变褐疮痂状 -> ['Pepper,_bell___Bacterial_spot', 'Pepper,_bell___healthy', 'Tomato___Bacterial_spot']",
+        "[HIT r1] 马铃薯叶同心轮纹靶斑黄晕 -> ['Potato___Early_blight', 'Potato___healthy', 'Tomato___Early_blight']",
+        "[HIT r1] 马铃薯叶水浸暗绿斑叶背白霉轮 -> ['Potato___Late_blight', 'Potato___healthy', 'Tomato___Leaf_Mold']",
+        "[HIT r1] 南瓜叶面白色粉状霉斑连片 -> ['Squash___Powdery_mildew', 'Cherry___Powdery_mildew', 'Tomato___Leaf_Mold']",
+        "[HIT r1] 草莓叶紫红不规则斑块叶缘焦枯 -> ['Strawberry___Leaf_scorch', 'Strawberry___healthy', 'Grape___Leaf_blight_(Isariopsis_Leaf_Spot)']",
+        "[HIT r1] 樱桃叶面白色粉状霉斑 -> ['Cherry___Powdery_mildew', 'Cherry___healthy', 'Squash___Powdery_mildew']",
+        "[HIT r1] 番茄叶缘向上卷曲杯状变厚变脆 -> ['Tomato___Tomato_Yellow_Leaf_Curl_Virus', 'Tomato___Leaf_Mold', 'Tomato___Late_blight']",
+        "[HIT r2] 玉米叶背白色霉轮三天毁田 -> ['Corn___Cercospora_leaf_spot Gray_leaf_spot', 'Corn___Northern_Leaf_Blight', 'Potato___Late_blight']",
+        "[HIT r1] 番茄果蒂凹陷黑褐色轮纹斑 -> ['Tomato___Early_blight', 'Tomato___Late_blight', 'Tomato___Target_Spot']",
+        "{",
+        "  \"n_cases\": 30,",
+        "  \"recall@3\": 1.0,",
+        "  \"MRR\": 0.9833,",
+        "  \"semantic_channel\": true,",
+        "  \"semantic_rrf_weight\": 0.2,",
+        "  \"benchmark_ref\": \"agri-rag-agent: Hybrid Recall@3=1.000, MRR=0.944 (30条标注用例)\"",
+        "}"
+      ]
+    }
+  ],
+  "pytest": {
+    "tests": "170",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "96.202",
+    "failed_cases": []
+  },
+  "retrieval_recheck": {
+    "n_cases": 30,
+    "recall@3": 1.0,
+    "MRR": 0.9833,
+    "semantic_channel": true,
+    "semantic_rrf_weight": 0.2
+  }
+}

@@ -1,4 +1,5 @@
 # 开发/评测/测试(赛题二)
 -r app/requirements.txt
 pytest>=8.0
+httpx>=0.27           # FastAPI/Starlette TestClient
 requests>=2.31         # 评测器HTTP模式(offline评测器仅用标准库)

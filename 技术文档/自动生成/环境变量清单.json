@@ -1,0 +1,452 @@
+[
+  {
+    "name": "HEYI_IMAGE_ENDPOINT",
+    "path": "禾医910B/app/agent_core.py",
+    "line": 30,
+    "default_expression": "''"
+  },
+  {
+    "name": "HEYI_RISK_PRIOR",
+    "path": "禾医910B/app/agent_core.py",
+    "line": 577,
+    "default_expression": "'0.6'"
+  },
+  {
+    "name": "HEYI_RECORDS_PATH",
+    "path": "禾医910B/app/agent_core.py",
+    "line": 755,
+    "default_expression": "None"
+  },
+  {
+    "name": "HEYI_LLM_API_KEY",
+    "path": "禾医910B/app/llm_client.py",
+    "line": 9,
+    "default_expression": "''"
+  },
+  {
+    "name": "HEYI_LLM_MODEL",
+    "path": "禾医910B/app/llm_client.py",
+    "line": 10,
+    "default_expression": "'DeepSeek-V3'"
+  },
+  {
+    "name": "HEYI_LLM_VISION_MODEL",
+    "path": "禾医910B/app/llm_client.py",
+    "line": 11,
+    "default_expression": "''"
+  },
+  {
+    "name": "HEYI_LLM_BASE_URL",
+    "path": "禾医910B/app/llm_client.py",
+    "line": 8,
+    "default_expression": "''"
+  },
+  {
+    "name": "HEYI_API_TOKEN",
+    "path": "禾医910B/app/main.py",
+    "line": 59,
+    "default_expression": "''"
+  },
+  {
+    "name": "HOST",
+    "path": "禾医910B/app/main.py",
+    "line": 372,
+    "default_expression": "'127.0.0.1'"
+  },
+  {
+    "name": "PORT",
+    "path": "禾医910B/app/main.py",
+    "line": 373,
+    "default_expression": "'8001'"
+  },
+  {
+    "name": "HEYI_PRELOAD",
+    "path": "禾医910B/app/main.py",
+    "line": 25,
+    "default_expression": "'1'"
+  },
+  {
+    "name": "HEYI_VISION_CKPT",
+    "path": "禾医910B/app/vision.py",
+    "line": 112,
+    "default_expression": "'best_v7_portable.pt'"
+  },
+  {
+    "name": "HEYI_ROUTER_MIN_CONF",
+    "path": "禾医910B/app/vision.py",
+    "line": 187,
+    "default_expression": "'0.70'"
+  },
+  {
+    "name": "HEYI_DINO_W",
+    "path": "禾医910B/app/vision.py",
+    "line": 221,
+    "default_expression": "'0.5'"
+  },
+  {
+    "name": "HEYI_PLANTNET_LAYER",
+    "path": "禾医910B/app/vision.py",
+    "line": 226,
+    "default_expression": "'9'"
+  },
+  {
+    "name": "HEYI_PLANTNET_SIZE",
+    "path": "禾医910B/app/vision.py",
+    "line": 227,
+    "default_expression": "'518'"
+  },
+  {
+    "name": "HEYI_W_V7",
+    "path": "禾医910B/app/vision.py",
+    "line": 232,
+    "default_expression": "'0.3'"
+  },
+  {
+    "name": "HEYI_W_DINO",
+    "path": "禾医910B/app/vision.py",
+    "line": 233,
+    "default_expression": "'0.4'"
+  },
+  {
+    "name": "HEYI_W_PN",
+    "path": "禾医910B/app/vision.py",
+    "line": 234,
+    "default_expression": "'0.3'"
+  },
+  {
+    "name": "HEYI_OOD_THRESHOLD",
+    "path": "禾医910B/app/vision.py",
+    "line": 744,
+    "default_expression": "'0.50'"
+  },
+  {
+    "name": "HEYI_QUALITY",
+    "path": "禾医910B/app/vision.py",
+    "line": 207,
+    "default_expression": "'balanced'"
+  },
+  {
+    "name": "HEYI_DEVICE",
+    "path": "禾医910B/app/vision.py",
+    "line": 57,
+    "default_expression": "'cpu'"
+  },
+  {
+    "name": "HEYI_ENSEMBLE",
+    "path": "禾医910B/app/vision.py",
+    "line": 151,
+    "default_expression": "'0'"
+  },
+  {
+    "name": "HEYI_ROUTER",
+    "path": "禾医910B/app/vision.py",
+    "line": 181,
+    "default_expression": "'0'"
+  },
+  {
+    "name": "HEYI_PLANTNET",
+    "path": "禾医910B/app/vision.py",
+    "line": 209,
+    "default_expression": "_PN_DEFAULT"
+  },
+  {
+    "name": "HEYI_DINO",
+    "path": "禾医910B/app/vision.py",
+    "line": 212,
+    "default_expression": "'0' if _QUALITY == 'fast' else '1'"
+  },
+  {
+    "name": "HEYI_TTA",
+    "path": "禾医910B/app/vision.py",
+    "line": 218,
+    "default_expression": "'1' if _QUALITY == 'best' else '0'"
+  },
+  {
+    "name": "HEYI_IMAGE_ENDPOINT",
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "line": 20,
+    "default_expression": "''"
+  },
+  {
+    "name": "HEYI_RECORDS_PATH",
+    "path": "禾医910B/agentarts/mcp_server.py",
+    "line": 22,
+    "default_expression": "None"
+  },
+  {
+    "name": "PORT",
+    "path": "禾医910B/agentarts/runtime_app.py",
+    "line": 86,
+    "default_expression": "'8090'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/audit_extra_leakage.py",
+    "line": 26,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/baseline_significance.py",
+    "line": 36,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/baseline_significance_val.py",
+    "line": 28,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/clean_val_sensitivity.py",
+    "line": 26,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/clip_features.py",
+    "line": 45,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "HEYI_DEV",
+    "path": "禾医910B/model/deploy_verify_batch.py",
+    "line": 42,
+    "default_expression": "'cpu'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/deploy_verify_batch.py",
+    "line": 50,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "DVB_WORKERS",
+    "path": "禾医910B/model/deploy_verify_batch.py",
+    "line": 76,
+    "default_expression": "'4'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/dino_features_ablation.py",
+    "line": 44,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/dinov2_features.py",
+    "line": 75,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/dinov2L_ablation.py",
+    "line": 42,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/eval_dinov2.py",
+    "line": 90,
+    "default_expression": "'C:/Users/27740/Desktop/华为ICT/new/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/extract_src_features.py",
+    "line": 43,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/four_way_fusion.py",
+    "line": 45,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/fusion_featurelevel.py",
+    "line": 49,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/fusion_rules.py",
+    "line": 49,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/hetero_ensemble.py",
+    "line": 41,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/ood_threshold_field_sweep.py",
+    "line": 48,
+    "default_expression": "os.path.join(HOME, 'work', 'data')"
+  },
+  {
+    "name": "RESUME_ROUTER",
+    "path": "禾医910B/model/overnight_cond_decode.py",
+    "line": 145,
+    "default_expression": "'1'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/plantnet_finetune.py",
+    "line": 43,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/plantnet_fusion.py",
+    "line": 43,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/plantnet_layer_fusion.py",
+    "line": 46,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/plantnet_mlp_delivery.py",
+    "line": 48,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/policy_fusion_reselect.py",
+    "line": 47,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/pooling_ablation.py",
+    "line": 48,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "HEYI_DEV",
+    "path": "禾医910B/model/probe_capacity.py",
+    "line": 52,
+    "default_expression": "'cpu'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/same_protocol_baselines.py",
+    "line": 46,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/siglip_features.py",
+    "line": 45,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/species_prior.py",
+    "line": 66,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/split_field_pool.py",
+    "line": 31,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "HEYI_QUALITY",
+    "path": "禾医910B/model/verify_deploy.py",
+    "line": 60,
+    "default_expression": "'balanced'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/model/vitmix_push.py",
+    "line": 45,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "VITMIX_FRESH",
+    "path": "禾医910B/model/vitmix_push.py",
+    "line": 326,
+    "default_expression": "None"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/scripts/extract_hf_field.py",
+    "line": 36,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "HPO_TRIALS",
+    "path": "禾医910B/scripts/hpo_optuna.py",
+    "line": 25,
+    "default_expression": "'12'"
+  },
+  {
+    "name": "HPO_TRIAL_EPOCHS",
+    "path": "禾医910B/scripts/hpo_optuna.py",
+    "line": 26,
+    "default_expression": "'12'"
+  },
+  {
+    "name": "HPO_FINAL_EPOCHS",
+    "path": "禾医910B/scripts/hpo_optuna.py",
+    "line": 27,
+    "default_expression": "'40'"
+  },
+  {
+    "name": "HEYI_APP_DIR",
+    "path": "禾医910B/scripts/measure_app_pipeline.py",
+    "line": 16,
+    "default_expression": "None"
+  },
+  {
+    "name": "ASCEND_HOME_PATH",
+    "path": "禾医910B/scripts/npu_check.py",
+    "line": 31,
+    "default_expression": "None"
+  },
+  {
+    "name": "LD_LIBRARY_PATH",
+    "path": "禾医910B/scripts/npu_check.py",
+    "line": 34,
+    "default_expression": "''"
+  },
+  {
+    "name": "LD_LIBRARY_PATH",
+    "path": "禾医910B/scripts/npu_check.py",
+    "line": 35,
+    "default_expression": "''"
+  },
+  {
+    "name": "ASCEND_VISIBLE_DEVICES",
+    "path": "禾医910B/scripts/npu_check.py",
+    "line": 64,
+    "default_expression": "'未设置'"
+  },
+  {
+    "name": "PD_DATA",
+    "path": "禾医910B/scripts/probe_hf_field.py",
+    "line": 17,
+    "default_expression": "'/home/ma-user/work/data'"
+  },
+  {
+    "name": "HEYI_API_TOKEN",
+    "path": "禾医910B/tests/test_api_e2e.py",
+    "line": 415,
+    "default_expression": "None"
+  },
+  {
+    "name": "HEYI_API_TOKEN",
+    "path": "禾医910B/tests/test_api_e2e.py",
+    "line": 425,
+    "default_expression": "None"
+  }
+]

@@ -1,0 +1,8 @@
+# Additional libraries imported by semantic retrieval and visual fusion.
+-r app/requirements.txt
+numpy
+Pillow
+transformers
+sentence-transformers
+safetensors
+timm

@@ -11,6 +11,13 @@ model/checkpoints/*
 *.onnx
 *.om
 
+# Small inference parameters are versioned; backbone weights stay external.
+!model/checkpoints/corn_gate.pt
+!model/checkpoints/health_gate_v3hr.pt
+!model/checkpoints/class_centers_v7.npz
+!model/checkpoints/dinov2_probe.npz
+!model/checkpoints/plantnet9_probe.npz
+
 # Credentials and runtime output.
 .env
 .env.*
@@ -19,6 +26,7 @@ model/checkpoints/*
 *.key
 records.jsonl
 *.progress
+logs/
 __pycache__/
 *.pyc
 .pytest_cache/
