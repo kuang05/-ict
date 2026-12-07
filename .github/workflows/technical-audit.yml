@@ -26,5 +26,7 @@ jobs:
         run: python 禾医910B/scripts/technical_audit.py
       - name: Verify restoration does not overwrite local files
         run: python -m unittest discover -s 禾医910B/tests -p test_runtime_assets.py -v
+      - name: Verify source index portability
+        run: python -m unittest discover -s 禾医910B/tests -p test_technical_index.py -v
       - name: Audit reported numbers
         run: python 禾医910B/scripts/audit_numbers.py --strict

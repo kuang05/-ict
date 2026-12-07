@@ -235,14 +235,14 @@
   },
   {
     "name": "PD_DATA",
-    "path": "禾医910B/model/dinov2_features.py",
-    "line": 75,
+    "path": "禾医910B/model/dinov2L_ablation.py",
+    "line": 42,
     "default_expression": "'/home/ma-user/work/data'"
   },
   {
     "name": "PD_DATA",
-    "path": "禾医910B/model/dinov2L_ablation.py",
-    "line": 42,
+    "path": "禾医910B/model/dinov2_features.py",
+    "line": 75,
     "default_expression": "'/home/ma-user/work/data'"
   },
   {

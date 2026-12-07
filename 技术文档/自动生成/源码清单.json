@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "module_count": 179,
+  "module_count": 180,
   "modules": [
     {
       "path": "禾医910B/app/agent_core.py",
@@ -534,17 +534,6 @@
       ]
     },
     {
-      "path": "禾医910B/model/dinov2_features.py",
-      "lines": 159,
-      "sha256_lf_utf8": "07fd95acb48d92898b6370f51ee02d8c36f56eb7a3c23eaaf7eb078e4eecc775",
-      "classes": [
-        "PDSet"
-      ],
-      "functions": [
-        "main"
-      ]
-    },
-    {
       "path": "禾医910B/model/dinov2L_ablation.py",
       "lines": 192,
       "sha256_lf_utf8": "0dd1778821db1cf307a5aa2cf0dbcc38ac420e5d79e686c767af831074b7b81b",
@@ -556,6 +545,17 @@
         "feats_at",
         "fit_probe",
         "acc",
+        "main"
+      ]
+    },
+    {
+      "path": "禾医910B/model/dinov2_features.py",
+      "lines": 159,
+      "sha256_lf_utf8": "07fd95acb48d92898b6370f51ee02d8c36f56eb7a3c23eaaf7eb078e4eecc775",
+      "classes": [
+        "PDSet"
+      ],
+      "functions": [
         "main"
       ]
     },
@@ -2120,8 +2120,8 @@
     },
     {
       "path": "禾医910B/scripts/technical_audit.py",
-      "lines": 178,
-      "sha256_lf_utf8": "6790ba943a4df4e8789c2e64a095a0838a3c5d7dade35649d6dd4e01f25d40dd",
+      "lines": 179,
+      "sha256_lf_utf8": "801f0018ed674c77cf7c61f3b248c5e80af5997a6df5153cbcd3a1c4dbd18e9e",
       "classes": [],
       "functions": [
         "sha256",
@@ -2439,6 +2439,15 @@
         "test_degrade_on_empty_reply",
         "test_no_candidates"
       ]
+    },
+    {
+      "path": "禾医910B/tests/test_technical_index.py",
+      "lines": 33,
+      "sha256_lf_utf8": "9ae4a6022d83ffad106f8c6f12dbe56aaf26efc12a812e738382a80979a2ee7f",
+      "classes": [
+        "TechnicalIndexTest"
+      ],
+      "functions": []
     },
     {
       "path": "禾医910B/tests/test_tta.py",

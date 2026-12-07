@@ -45,7 +45,8 @@ def save(name, value):
 def source_index():
     modules, environments, routes = [], [], []
     for directory in ("app", "agentarts", "retrieval", "model", "evaluation", "scripts", "tests"):
-        for path in sorted((PROJECT / directory).rglob("*.py")):
+        # Path ordering uses different case rules on Windows and Linux.
+        for path in sorted((PROJECT / directory).rglob("*.py"), key=lambda item: item.as_posix()):
             if "__pycache__" in path.parts:
                 continue
             text = path.read_text(encoding="utf-8-sig")

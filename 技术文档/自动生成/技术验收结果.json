@@ -285,6 +285,50 @@
         "  \"benchmark_ref\": \"agri-rag-agent: Hybrid Recall@3=1.000, MRR=0.944 (30条标注用例)\"",
         "}"
       ]
+    },
+    {
+      "name": "technical-audit-portable",
+      "command": [
+        "python",
+        "scripts/technical_audit.py",
+        "--write"
+      ],
+      "exit_code": 0,
+      "seconds": 2.19,
+      "output_tail": [
+        "{",
+        "  \"source_modules\": 180,",
+        "  \"runtime_assets_in_git\": 5,",
+        "  \"json_files\": 162,",
+        "  \"checked_links\": 148,",
+        "  \"mcp_tools\": 8,",
+        "  \"errors\": []",
+        "}"
+      ]
+    },
+    {
+      "name": "source-index-portability",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_technical_index.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.27,
+      "output_tail": [
+        "test_filename_order_and_checksums_are_portable (test_technical_index.TechnicalIndexTest.test_filename_order_and_checksums_are_portable) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 1 test in 0.019s",
+        "",
+        "OK"
+      ]
     }
   ],
   "pytest": {
@@ -301,5 +345,6 @@
     "MRR": 0.9833,
     "semantic_channel": true,
     "semantic_rrf_weight": 0.2
-  }
+  },
+  "index_portability": "Explicit POSIX filename ordering and LF-normalized UTF-8 checksums"
 }
